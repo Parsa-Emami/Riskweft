@@ -10,3 +10,8 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+  - package-ecosystem: composer
+    directory: /apps/control-plane
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

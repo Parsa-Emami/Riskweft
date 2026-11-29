@@ -56,6 +56,11 @@ jobs:
           key: composer-${{ hashFiles('apps/control-plane/composer.lock') }}
           restore-keys: composer-
 
+      - name: Validate and audit Composer lockfile
+        run: |
+          composer validate --no-check-publish --check-lock
+          composer audit --locked --no-interaction
+
       - name: composer install
         run: composer install --no-interaction --no-progress --prefer-dist
 
