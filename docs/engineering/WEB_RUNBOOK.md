@@ -2,7 +2,7 @@
 
 ## Local checkout
 
-Use Node 24.19.0 and npm 11.9.0 from the tested toolchain. From the repository root:
+Use Node 24.19.0 and npm 11.17.0 from the tested toolchain. From the repository root:
 
 ```sh
 npm ci --ignore-scripts
@@ -25,9 +25,9 @@ Built URL: http://127.0.0.1:4302. Browser routing uses hashes and hosting at the
 
 ## What is runnable
 
-The responsive React workspace, forty-step product roadmap, local bounded JSON structure preview, Node static server and its health endpoints are implemented. Preview uses tab memory, does not persist files and does not send them to the server. Reload clears the preview. This is not a domain import or a security assessment. The PWA manifest supplies install metadata; there is no service worker or offline claim. Cache rules retain only fingerprinted static assets; HTML and runtime configuration are no-store.
+The responsive React workspace, forty-step product roadmap, local bounded JSON structure preview, browser-local C03 topology Worker, Node static server and its health endpoints are implemented. See [engine launch](ENGINE_LAUNCH.md). Preview uses tab memory, does not persist files and does not send them to the server. Reload clears the preview. This is not a domain import or a security assessment. The PWA manifest supplies install metadata; there is no service worker or offline claim. Cache rules retain only fingerprinted static assets; HTML and runtime configuration are no-store.
 
-`GET /healthz` covers the web process; `GET /readyz` covers web assets and valid startup configuration. Neither proves engine/provider/database health. `/api` and all `/api/` routes return 503 while the engine is unavailable. No upload endpoint or authentication service is created. Engine admission cannot be enabled by a public config flag.
+`GET /healthz` covers the web process; `GET /readyz` covers web assets and valid startup configuration. Neither proves engine/provider/database health. `/api` and all `/api/` routes return 503 because no server engine is admitted. No upload endpoint or authentication service is created. Engine admission cannot be enabled by a public config flag.
 
 ## Build an artifact
 
@@ -64,7 +64,7 @@ Build/test/package from a clean source commit; verify SHA256SUMS before switchin
 
 Profile: `browser-local-web`. Retained engine choices: TypeScript domain engine, React UI, Web Worker evaluation, PWA static hosting. Implement the first vertical slice in IMPLEMENTATION_BLUEPRINT.md and W06, then authenticated negative tests in W07. Route only explicitly supported endpoints through a same-origin authenticated service. Keep secrets exclusively on the server/provider. Add real engine readiness, bounded jobs, cancellation, redacted audit, operational metrics, alerts and retention/restore proof alongside the domain implementation. Public marketing/static demonstrations must use synthetic data; they cannot admit arbitrary runtime work.
 
-For KeyHelix, no plaintext secrets may enter browser file preview; import only synthetic nonsecret metadata. For RiftRange/MirageMesh, orchestration/sensors stay on isolated private hosts. Existing RiskWeft Laravel source is preserved and has not been connected to this shell or certified by web tests.
+For KeyHelix, no plaintext secrets may enter browser file preview; import only synthetic nonsecret metadata. For RiftRange/MirageMesh, orchestration/sensors stay on isolated private hosts. Existing RiskWeft Laravel source remains optional and separate; web tests do not certify its API. C03 local topology inspection is distinct from W06/W07 and full domain acceptance.
 
 ## Reproduce source evidence
 

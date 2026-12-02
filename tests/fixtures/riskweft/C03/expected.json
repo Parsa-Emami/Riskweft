@@ -1,0 +1,24 @@
+{
+  "project_id": "project-c03",
+  "revision_id": "revision-c03",
+  "component_ids": [
+    "api",
+    "client",
+    "store"
+  ],
+  "flow_ids": [
+    "persist",
+    "request"
+  ],
+  "boundary_ids": [
+    "service"
+  ],
+  "crossing_flow_ids": [
+    "request"
+  ],
+  "counts": {
+    "components": 3,
+    "flows": 2,
+    "boundaries": 1
+  }
+}

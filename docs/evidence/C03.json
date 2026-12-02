@@ -1,0 +1,13 @@
+{
+  "planning_template": false,
+  "commit_id": "C03",
+  "scope": "Actual C03 topology bootstrap, worker lifecycle and clean-clone launch",
+  "passed": false,
+  "source_identity": null,
+  "base_commit": "dfffeacda2445fa6346a0cda21615d8f16b90a63",
+  "commands": [],
+  "results": [],
+  "observed_limitations": [
+    "Awaiting actual CI results; full domain engine and durable data remain future phases."
+  ]
+}

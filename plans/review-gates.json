@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checkpoints": [
+    "C05",
+    "C10",
+    "C15",
+    "C20",
+    "C25",
+    "C30",
+    "C35",
+    "C40"
+  ],
+  "required_areas": [
+    "architecture",
+    "correctness",
+    "security",
+    "dependency_integrity",
+    "tests",
+    "performance",
+    "accessibility",
+    "documentation",
+    "rollback_recovery"
+  ],
+  "policy": "Review all source changed since previous checkpoint plus cumulative cross-module invariants. Record actual source-bound findings and fix/retest all critical/high findings before verification. Do not claim independent external review unless performed.",
+  "record_path": "docs/reviews/Cxx.json"
+}

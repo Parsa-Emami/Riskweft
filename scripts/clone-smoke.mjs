@@ -65,8 +65,29 @@ try {
     throw new Error('Incorrect readiness boundary');
   }
   if (!(await fetch(base)).ok) throw new Error('Workspace unavailable');
+  let browserEngine = false;
+  if (process.argv.includes('--engine')) {
+    const script = `
+      import { chromium } from 'playwright';
+      const browser=await chromium.launch({headless:true,...(process.env.WEB_TEST_CHROMIUM?{executablePath:process.env.WEB_TEST_CHROMIUM,args:['--no-sandbox']}:{})});
+      try {
+        const page=await browser.newPage();
+        await page.goto(process.argv[1]);
+        await page.getByTestId('engine-version').waitFor();
+        await page.getByRole('button',{name:'Inspect revision'}).click();
+        await page.getByTestId('topology-result').waitFor();
+        const result=await page.getByTestId('topology-result').innerText();
+        if(!result.includes('Crossing flows: request'))throw new Error('Unexpected cloned engine result');
+        await page.getByRole('button',{name:'Stop engine'}).click();
+        if(!(await page.getByTestId('engine-state').innerText()).startsWith('stopped:'))throw new Error('Engine did not stop');
+        console.log('Real cloned browser engine inspected topology and stopped.');
+      } finally {await browser.close();}
+    `;
+    console.log(run(process.execPath,['--input-type=module','-e',script,base],checkout));
+    browserEngine=true;
+  }
   console.log(JSON.stringify({
-    passed: true, stagedTree: tree,
+    passed: true, stagedTree: tree, browserEngine,
     proof: 'real git clone -> npm run setup -> web startup', coreReady: false,
   }));
 } finally {

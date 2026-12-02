@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { validateRuntimeConfig } from '../apps/web/src/lib/runtime-config.mjs';
 
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
+const csp = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 export function createWebServer({ root, config, projectId }) {
   const valid = validateRuntimeConfig(config, projectId);
   const publicRoot = resolve(root);
@@ -35,7 +35,7 @@ export function createWebServer({ root, config, projectId }) {
       catch { send(503, '{"status":"not_ready","scope":"web-shell"}'); }
       return;
     }
-    if (path === '/api' || path.startsWith('/api/')) { send(503, '{"error":"engine_not_integrated"}'); return; }
+    if (path === '/api' || path.startsWith('/api/')) { send(503, '{"error":"server_engine_not_enabled"}'); return; }
     if (path === '/runtime-config.json') { send(200, JSON.stringify(valid)); return; }
     const asset = path.startsWith('/assets/');
     if (!(asset || ['/', '/index.html', '/icon.svg', '/manifest.webmanifest', '/robots.txt'].includes(path))) { send(404, '{"error":"not_found"}'); return; }
@@ -65,7 +65,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const server = createWebServer({ root: options.root, config, projectId: product.slug });
   server.maxRequestsPerSocket = 1000;
   server.on('error', error => { console.error(error.message); process.exitCode = 1; });
-  server.listen(+options.port, options.host, () => console.log(JSON.stringify({ service: product.slug + '-web', host: options.host, port: +options.port, engineReady: false })));
+  server.listen(+options.port, options.host, () => console.log(JSON.stringify({ service: product.slug + '-web', host: options.host, port: +options.port, engineReady: false, engineRuntime: 'browser-local' })));
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
     server.close(() => process.exit(0));
     setTimeout(() => { server.closeAllConnections(); process.exit(1); }, 10000).unref();

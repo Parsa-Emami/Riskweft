@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "origin": "repository-authored synthetic architecture revision fixtures",
+  "cases": [
+    {
+      "id": "unsupported-version",
+      "path": [
+        "schema_version"
+      ],
+      "value": 2,
+      "code": "UNSUPPORTED_VERSION"
+    },
+    {
+      "id": "dangling-flow",
+      "path": [
+        "flows",
+        0,
+        "target_id"
+      ],
+      "value": "missing",
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "duplicate-component",
+      "path": [
+        "components",
+        1,
+        "id"
+      ],
+      "value": "client",
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "unknown-boundary",
+      "path": [
+        "components",
+        1,
+        "boundary_id"
+      ],
+      "value": "unknown",
+      "code": "UNKNOWN_BOUNDARY"
+    },
+    {
+      "id": "bad-kind",
+      "path": [
+        "components",
+        0,
+        "kind"
+      ],
+      "value": "invalid",
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "invalid-id",
+      "path": [
+        "revision_id"
+      ],
+      "value": "../bad",
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "extra-field",
+      "path": [
+        "unexpected"
+      ],
+      "value": true,
+      "code": "INVALID_REVISION"
+    }
+  ]
+}

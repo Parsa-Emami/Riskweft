@@ -13,7 +13,7 @@ export function setup(args = [], run = spawnSync, version = process.version) {
     const result = run(process.execPath, [process.env.npm_execpath, ...step], { cwd: root, stdio: 'inherit' });
     if (result.error || result.status !== 0) throw new Error('Setup failed at npm ' + step.join(' '));
   }
-  return { executed: !args.includes('--check'), steps, capability: 'web-foundation', engineReady: false };
+  return { executed: !args.includes('--check'), steps, capability: 'browser-local-bootstrap', engineReady: false, workerHealth: 'browser handshake required' };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {

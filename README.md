@@ -5,7 +5,7 @@
 [CI source integrity and dependency updates](docs/engineering/CI_SOURCE_INTEGRITY.md)
 
 
-Open-source local-first web application under [Apache-2.0](LICENSE). **Current implementation: web foundation; complete domain workflow pending.**
+Open-source local-first web application under [Apache-2.0](LICENSE). **Current implementation: web foundation and C03 browser-local topology bootstrap; complete domain workflow pending.**
 
 ## Clone and run the current workspace
 
@@ -18,7 +18,7 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Current features are a roadmap browser and local bounded JSON structure preview. No Python, database, paid/cloud account, public domain or sibling clone is needed for this shell. It does not run the domain engine. [Clone guide](docs/engineering/CLONE_TO_RUN.md).
+Open http://127.0.0.1:4173. Current features are a roadmap browser, bounded JSON structure preview and local topology inspection. No Python, database, paid/cloud account, public domain or sibling clone is needed for this shell. The browser starts the actual C03 topology-inspection Worker; it does not yet evaluate threats or persist revisions. [Clone guide](docs/engineering/CLONE_TO_RUN.md).
 
 ## Full product endpoint
 

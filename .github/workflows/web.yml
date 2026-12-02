@@ -27,8 +27,9 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:domain
       - run: npm run test:browser
-      - run: npm run test:clone
+      - run: npm run test:clone -- --engine
       - run: npm run package:web
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

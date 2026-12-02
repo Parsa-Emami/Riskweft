@@ -18,13 +18,14 @@
     "test": "node --test tests/web/*.test.mjs",
     "test:browser": "playwright test",
     "package:web": "node scripts/package-web.mjs",
-    "validate:plan": "node scripts/roadmap.mjs validate",
+    "validate:plan": "node scripts/roadmap.mjs validate && node scripts/verify-review-gates.mjs",
     "check": "npm run validate:plan && npm run build && npm test",
     "setup": "node scripts/oss-bootstrap.mjs setup",
     "doctor": "node scripts/oss-bootstrap.mjs doctor",
     "plan": "node scripts/roadmap.mjs",
-    "release:check": "node scripts/roadmap.mjs release-check",
-    "test:clone": "node scripts/clone-smoke.mjs"
+    "release:check": "node scripts/verify-review-gates.mjs && node scripts/roadmap.mjs release-check",
+    "test:clone": "node scripts/clone-smoke.mjs",
+    "test:domain": "node --test tests/domain/*.test.mjs && playwright test tests/browser/engine.spec.ts"
   },
   "dependencies": {
     "react": "19.3.1",

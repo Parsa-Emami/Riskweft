@@ -1,0 +1,31 @@
+import { useEffect, useRef, useState } from 'react';
+import { EngineClient, type EngineState } from './client';
+import sample from '../../../../tests/fixtures/riskweft/C03/positive.json';
+
+const initial: EngineState = {phase:'stopped',health:null,projection:null,message:'Local worker stopped.'};
+export function EnginePanel() {
+  const [state,setState]=useState<EngineState>(initial);
+  const [input,setInput]=useState(JSON.stringify(sample,null,2));
+  const client=useRef<EngineClient|null>(null);
+  useEffect(()=>{
+    const engine=new EngineClient(setState);client.current=engine;engine.start();
+    return()=>{engine.dispose();client.current=null;};
+  },[]);
+  return <section className="panel" aria-label="Local engine">
+    <div className="eyebrow">Browser-local runtime · C03</div>
+    <h2>Architecture topology inspection</h2>
+    <p>Run the local TypeScript worker on a bounded bootstrap revision. This is not a security assessment or persistent import.</p>
+    <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>
+    {state.health&&<p data-testid="engine-version" className="muted">Engine {state.health.version} · protocol {state.health.protocol} · core not ready</p>}
+    <div className="filters"><button type="button" onClick={()=>client.current?.start()} disabled={state.phase==='starting'||state.phase==='inspecting'||state.phase==='ready'}>Start engine</button><button type="button" onClick={()=>client.current?.stop()} disabled={state.phase==='stopped'}>Stop engine</button></div>
+    <label htmlFor="engine-input">Bootstrap architecture revision JSON</label>
+    <textarea id="engine-input" rows={7} value={input} onChange={event=>setInput(event.target.value)} style={{display:'block',width:'100%',boxSizing:'border-box',marginBlock:'0.75rem'}} />
+    <div className="filters"><button type="button" onClick={()=>setInput(JSON.stringify(sample,null,2))}>Load synthetic revision</button><button type="button" onClick={()=>client.current?.inspect(input)} disabled={state.phase!=='ready'}>Inspect revision</button></div>
+    {state.projection&&<div className="preview" aria-label="Topology result" data-testid="topology-result">
+      <h3>{state.projection.revision_id}</h3>
+      <p>Project: {state.projection.project_id}</p>
+      <p>{state.projection.counts.components} components · {state.projection.counts.flows} flows · {state.projection.counts.boundaries} boundaries</p>
+      <p>Crossing flows: {state.projection.crossing_flow_ids.join(', ')||'None'}</p>
+    </div>}
+  </section>;
+}

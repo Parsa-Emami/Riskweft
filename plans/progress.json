@@ -25,9 +25,11 @@
     {
       "id": "C03",
       "status": "in_progress",
-      "evidence": [],
+      "evidence": [
+        "docs/evidence/C03.json"
+      ],
       "source_identity": null,
-      "notes": "Web foundation implemented in W01-W05. Remaining domain/runtime acceptance and earlier prerequisite evidence still pending."
+      "notes": "Real browser-local bootstrap worker and topology inspection implemented; source-bound CI acceptance pending."
     },
     {
       "id": "C04",
