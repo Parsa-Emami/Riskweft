@@ -1,13 +1,289 @@
 {
   "planning_template": false,
   "commit_id": "C03",
-  "scope": "Actual C03 topology bootstrap, worker lifecycle and clean-clone launch",
-  "passed": false,
-  "source_identity": null,
+  "requirement": "N03",
+  "scope": "Actual TypeScript browser-local topology bootstrap and worker lifecycle; full domain engine not complete",
+  "passed": true,
   "base_commit": "dfffeacda2445fa6346a0cda21615d8f16b90a63",
-  "commands": [],
-  "results": [],
+  "verified_git_commit": "9b7d5b110a7992a609b869cb9003337c8e65d29a",
+  "verified_git_tree": "649278c0b0a312db4b8b2274953e1210444f6ae2",
+  "source_identity": "sha256:04d5524697fb2c5fb6bcb645776623966c8daa5a6b297e325727fcb1cd1e0145",
+  "environment": {
+    "os": "Ubuntu GitHub-hosted runner",
+    "platform": {
+      "os": "linux",
+      "arch": "x64",
+      "libc": "glibc"
+    },
+    "versions": {
+      "node": "v24.19.0",
+      "npm": "11.17.0",
+      "typescript": "Version 7.0.2",
+      "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+      "playwright": "Version 1.64.1"
+    },
+    "provider": "none required for local browser engine",
+    "hardware": "Exact runner hardware unmeasured; C28 performance acceptance remains pending"
+  },
+  "fixture_license": "Apache-2.0",
+  "fixture_sha256": {
+    "tests/fixtures/riskweft/C03/positive.json": "dc78f619d6cb4e6bf477fd1ee7415a4e7067c8f25faeaed8c0b24f6734cc4596",
+    "tests/fixtures/riskweft/C03/expected.json": "29f5bd9f16d92655073856a898ecd2d6eb32e7db73be3ae54a690cc6c7f5c2a1",
+    "tests/fixtures/riskweft/C03/negative.json": "194d95289089d93e4aee98730d9b88a69b6045de7736c3c631d28064a2f61cbc",
+    "tests/fixtures/riskweft/C03/README.md": "dab8b1bb4039406dda36fd9ac689faf86607c13fb53dc44e3810926b490f636b"
+  },
+  "commands": [
+    {
+      "command": "npm ci --ignore-scripts --cache \"$RUNNER_TEMP/riskweft-c02-clean-npm-cache\"",
+      "exit_code": 0,
+      "output": "Clean-cache installation succeeded.",
+      "run_id": 46852079260
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "output": {
+        "status": "locked",
+        "versions": {
+          "node": "v24.19.0",
+          "npm": "11.17.0",
+          "typescript": "Version 7.0.2",
+          "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+          "playwright": "Version 1.64.1"
+        },
+        "platform": {
+          "os": "linux",
+          "arch": "x64",
+          "libc": "glibc"
+        },
+        "upstream": {
+          "node_sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647",
+          "npm_integrity": "sha512-PurxiZexEHDTE4SSaLI3ZrnbAGiZfeyUcQcxcP5D+hfytNAze/D1IzDuInTn9XVLIbAQUnQuSPXJx02LHjLvQw==",
+          "official_registry_entries": 70,
+          "node_binary_matches_official_archive": true,
+          "npm_archive_checksum_verified": true
+        }
+      },
+      "run_id": 46852079260
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "40 tasks and mandatory review gates validated.",
+      "run_id": 46852079260
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "TypeScript/Vite build including actual module Worker succeeded.",
+      "run_id": 46852079260
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "55 tests passed, 0 failed; includes local-launch and review-gate regressions.",
+      "run_id": 46852079260
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "output": {
+        "node_tests_passed": 12,
+        "browser_tests_passed": 4,
+        "fixture_sha256": {
+          "tests/fixtures/riskweft/C03/positive.json": "dc78f619d6cb4e6bf477fd1ee7415a4e7067c8f25faeaed8c0b24f6734cc4596",
+          "tests/fixtures/riskweft/C03/expected.json": "29f5bd9f16d92655073856a898ecd2d6eb32e7db73be3ae54a690cc6c7f5c2a1",
+          "tests/fixtures/riskweft/C03/negative.json": "194d95289089d93e4aee98730d9b88a69b6045de7736c3c631d28064a2f61cbc",
+          "tests/fixtures/riskweft/C03/README.md": "dab8b1bb4039406dda36fd9ac689faf86607c13fb53dc44e3810926b490f636b"
+        },
+        "health": {
+          "version": "0.0.3",
+          "protocol": 1,
+          "capability": "topology-inspection",
+          "coreReady": false
+        },
+        "projection": {
+          "project_id": "project-c03",
+          "revision_id": "revision-c03",
+          "component_ids": [
+            "api",
+            "client",
+            "store"
+          ],
+          "flow_ids": [
+            "persist",
+            "request"
+          ],
+          "boundary_ids": [
+            "service"
+          ],
+          "crossing_flow_ids": [
+            "request"
+          ],
+          "counts": {
+            "components": 3,
+            "flows": 2,
+            "boundaries": 1
+          }
+        }
+      },
+      "run_id": 46852079260
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "output": "6 tests passed including 4 engine tests and 2 existing workspace tests.",
+      "run_id": 46852079260
+    },
+    {
+      "command": "npm run test:clone -- --engine",
+      "exit_code": 0,
+      "output": {
+        "passed": true,
+        "stagedTree": "649278c0b0a312db4b8b2274953e1210444f6ae2",
+        "browserEngine": true,
+        "proof": "real git clone -> npm run setup -> web startup",
+        "coreReady": false
+      },
+      "run_id": 46852079260
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "output": "Packaged browser-local bootstrap release.",
+      "run_id": 46852079260
+    },
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "output": "Plan-consistency succeeded.",
+      "run_id": 46852079223
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": {
+        "commit": "9b7d5b110a7992a609b869cb9003337c8e65d29a",
+        "git_tree": "649278c0b0a312db4b8b2274953e1210444f6ae2",
+        "current_source_identity": "sha256:04d5524697fb2c5fb6bcb645776623966c8daa5a6b297e325727fcb1cd1e0145"
+      },
+      "run_id": 46852079209
+    }
+  ],
+  "results": [
+    {
+      "engine_health": {
+        "version": "0.0.3",
+        "protocol": 1,
+        "capability": "topology-inspection",
+        "coreReady": false
+      },
+      "observed_projection": {
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "component_ids": [
+          "api",
+          "client",
+          "store"
+        ],
+        "flow_ids": [
+          "persist",
+          "request"
+        ],
+        "boundary_ids": [
+          "service"
+        ],
+        "crossing_flow_ids": [
+          "request"
+        ],
+        "counts": {
+          "components": 3,
+          "flows": 2,
+          "boundaries": 1
+        }
+      },
+      "engine_execution": "actual browser-local topology inspection"
+    },
+    {
+      "domain_tests": 12,
+      "web_tests": 55,
+      "browser_tests": 6,
+      "browser_engine_tests": 4,
+      "failed_tests": 0,
+      "review_gate_regression": "passed",
+      "clean_clone_browser_engine": true
+    },
+    {
+      "lifecycle_cases": [
+        "real browser worker startup and version",
+        "typed topology inspection",
+        "invalid input rejection",
+        "layout and collection order invariant",
+        "actual worker termination",
+        "restart and reload with repeated output",
+        "injected actual worker script failure and recovery",
+        "stalled worker request cancellation and real restart",
+        "startup deadline failure and restart",
+        "missing Node prerequisite rejection",
+        "partial setup failure",
+        "actual occupied port rejection"
+      ],
+      "optional_control_plane": "existing separate CI passed",
+      "server_api": "blocked (503)"
+    },
+    {
+      "workflow_runs": [
+        {
+          "name": "contracts",
+          "id": 46852079209,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46852079209"
+        },
+        {
+          "name": "plan-consistency",
+          "id": 46852079223,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46852079223"
+        },
+        {
+          "name": "Scorecard supply-chain security",
+          "id": 46852079366,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46852079366"
+        },
+        {
+          "name": "web-foundation",
+          "id": 46852079260,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46852079260"
+        },
+        {
+          "name": "control-plane",
+          "id": 46852079191,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46852079191"
+        }
+      ]
+    }
+  ],
+  "initial_regression": {
+    "commit": "1b2668455bfa432e0415f4b463932dd031e0b866",
+    "run_id": 46851850020,
+    "issue": "Playwright compared innerText with textContent; mismatch in whitespace formatting despite identical rendered projection.",
+    "resolved_by": "9b7d5b110a7992a609b869cb9003337c8e65d29a",
+    "retest": "all five workflows and all browser tests passed"
+  },
   "observed_limitations": [
-    "Awaiting actual CI results; full domain engine and durable data remain future phases."
-  ]
+    "C03 contract is bootstrap-only; final typed C04 wire contracts, canonical hashing, STRIDE, persistence, export and full recovery remain future tasks.",
+    "Restart/reload proves repeatability with synthetic input; no durable state is claimed.",
+    "Browser fault injection tests create controlled crash/stall scenarios; subsequent real worker inspection verifies recovery.",
+    "Missing-tool and partial-setup branches use injected setup runner tests; actual clean installation and occupied-port behavior were also executed.",
+    "Server readiness remains web-only, engineReady false; actual browser worker health is independently demonstrated.",
+    "Linux x64 Chromium verified; hardware capacity, other browsers and production/release acceptance remain future gates.",
+    "Evidence refers to the exact tested implementation commit, not this later acceptance metadata commit.",
+    "The mandatory review gate checks evidence metadata; it does not substitute for actual future code reviews."
+  ],
+  "rollback_or_recovery_observation": "No persistent application data, schema, migration, environment or Dockerfile changed. Stop the local Worker or revert isolated C03 commits to restore the prior web foundation; full durable recovery belongs to later phases.",
+  "core_ready": false,
+  "market_validation": "UNVALIDATED"
 }

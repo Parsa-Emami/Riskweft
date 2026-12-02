@@ -1,3 +1,5 @@
 # C03 bootstrap evidence
 
 The implementation includes an actual browser module Worker and a pure TypeScript topology domain module. The acceptance sequence is `npm run validate:plan`, `npm run test:domain`, `npm run test:browser`, `npm run test:clone -- --engine`, and source integrity CI. The domain tests emit fixture hashes and observed typed projection/version; browser tests observe real Worker health, invalid input, actual termination, restart and worker script failure/recovery. The clean clone test installs/builds/launches from the staged Git tree and performs actual browser inspection when `--engine` is supplied. The local-launch regressions exercise missing Node, partial setup and real occupied port rejection. No results are claimed here before recorded CI evidence in `docs/evidence/C03.json`. The hardware target remains unmeasured until C28.
+
+C03 acceptance was observed on implementation commit `9b7d5b110a7992a609b869cb9003337c8e65d29a`; see [C03 evidence](../evidence/C03.json) for exact source identity, fixture hashes, command results, CI runs and limitations.

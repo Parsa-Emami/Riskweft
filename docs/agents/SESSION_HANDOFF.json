@@ -2,19 +2,32 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "dfffeacda2445fa6346a0cda21615d8f16b90a63",
-  "scope": "C03 actual browser worker bootstrap and mandatory five-phase review gates",
+  "scope": "C03 topology engine and source-bound cumulative review gates verified",
   "core_tasks_verified": [
     "C01",
-    "C02"
+    "C02",
+    "C03"
   ],
-  "commands": [],
+  "commands": [
+    "npm ci --ignore-scripts --cache \"$RUNNER_TEMP/riskweft-c02-clean-npm-cache\"",
+    "node scripts/verify-resources.mjs --online",
+    "npm run validate:plan",
+    "npm run build",
+    "npm test",
+    "npm run test:domain",
+    "npm run test:browser",
+    "npm run test:clone -- --engine",
+    "npm run package:web",
+    "python3 scripts/plan.py validate",
+    "python3 scripts/verify_ci_source.py"
+  ],
   "validation_results": "docs/evidence/C03.json",
-  "final_source_identity": "sha256:242d46b8aa2b7909d604ca988f6ee850df403a05246400d46d2e980652b26e21",
+  "final_source_identity": "sha256:04d5524697fb2c5fb6bcb645776623966c8daa5a6b297e325727fcb1cd1e0145",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C03",
+  "next_task": "C04",
   "next_command": "npm run plan -- next",
-  "continuation": "Verify real browser worker and clean clone; capture fixture hashes, exact source and observed results before C03 acceptance. Mandatory reviews C05/C10/C15/C20/C25/C30/C35/C40.",
+  "continuation": "C01-C03 verified. Read plans/commits/C04.md and implement the typed versioned contracts without regressing actual browser Worker behavior. Complete cumulative review at C05 and every five phases thereafter, using the source-bound gate.",
   "optional_api": {
     "changes": [
       "Pint-compatible unary spacing",
@@ -72,9 +85,13 @@
     "docs/agents/EXECUTION_CONTRACT.md",
     "plans/progress.json",
     "docs/evidence/C03.json",
-    "docs/agents/SESSION_HANDOFF.json"
+    "docs/agents/SESSION_HANDOFF.json",
+    "scripts/roadmap.mjs",
+    "plans/project-state.json",
+    "product/project.json",
+    "START_HERE.md"
   ],
-  "verified_implementation_commit": "5fb67f6dc4d415b091e99386c1ae7ef56f2dabeb",
-  "verified_implementation_tree": "8d4b5ae6967257f9015643907c927c2ff383ddf1",
+  "verified_implementation_commit": "9b7d5b110a7992a609b869cb9003337c8e65d29a",
+  "verified_implementation_tree": "649278c0b0a312db4b8b2274953e1210444f6ae2",
   "source_identity_scope": "Tested implementation commit only; acceptance metadata commit is separate"
 }

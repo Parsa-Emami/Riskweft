@@ -87,13 +87,22 @@
     "status": "foundation_implemented",
     "deployment_profile": "browser-local-web",
     "frontend": "React + TypeScript + Vite",
-    "web_runtime": "Node.js static shell; no engine proxy",
+    "web_runtime": "Node.js static shell with actual browser-local Worker; no engine proxy",
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "existing_backend_unverified",
+    "engine_status": "C03_BROWSER_LOCAL_BOOTSTRAP_VERIFIED",
     "source": "apps/web/src/main.tsx",
-    "existing_backend": "apps/control-plane"
+    "existing_backend": "apps/control-plane",
+    "local_engine": {
+      "version": "0.0.3",
+      "protocol": 1,
+      "capability": "topology-inspection",
+      "worker": true,
+      "core_ready": false,
+      "storage": "ephemeral only",
+      "server_api_enabled": false
+    }
   },
   "web_version": "0.0.1",
   "open_source": {

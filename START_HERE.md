@@ -1,6 +1,6 @@
 # Continue RiskWeft
 
-Current: web foundation; full domain workflow pending.
+Current: verified C03 browser-local topology bootstrap; full domain workflow pending.
 
 ```sh
 npm run setup
