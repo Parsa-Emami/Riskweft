@@ -21,5 +21,25 @@
   "full_engine_platform_target": "Linux x86_64; other platforms need their own installed evidence",
   "paid_or_cloud_account_required": false,
   "owned_domain_required": false,
-  "versions": "Web versions are locked now; resolve exact engine/provider pins from official sources at C02."
+  "versions": "Exact reference build pins and artifact provenance in docs/engineering/toolchain-lock.json; C02 does not certify the future engine.",
+  "verified_profile_target": {
+    "os": "linux",
+    "arch": "x64",
+    "libc": "glibc",
+    "node": "24.19.0",
+    "npm": "11.17.0"
+  },
+  "required_providers": [],
+  "optional_providers": [
+    {
+      "id": "laravel-control-plane",
+      "required_for_core": false,
+      "requirements": [
+        "PHP and Composer as specified in apps/control-plane/composer.json",
+        "Existing compatible PostgreSQL deployment for optional API"
+      ],
+      "privileges": "Separate operator-managed service; no root privileges needed for core. No automatic migrations or environment changes in C02."
+    }
+  ],
+  "installation_privileges": "Ordinary local user, writable checkout and cache, network access to official sources for initial setup; no paid account. Browser test dependencies may need CI administrator privileges; not required for normal launch."
 }

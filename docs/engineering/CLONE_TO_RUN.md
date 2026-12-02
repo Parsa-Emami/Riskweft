@@ -23,6 +23,10 @@ Local resources: none beyond the selected runtime. Hardware target: 2 vCPU / 409
 
 `local-demo` uses synthetic fixtures and isolated development providers; `local-private` requires real identity/permission, provider durability, revocation and restore evidence before sensitive use. A development provider mode never becomes a production vault/gateway by relabeling it.
 
+## Reproducible reference profile
+
+Use Linux x86_64 glibc, Node 24.19.0 and npm 11.17.0 for C02 evidence. The existing compatible shell range is not a claim of verification on every version. Run `node scripts/verify-resources.mjs` for offline lock metadata and installed-tool probes, or `node scripts/verify-resources.mjs --online` for upstream artifact verification. Initial installation uses `npm ci --ignore-scripts` and `npm run build`; no provider daemon or elevated privileges are required for the default profile. Browser-test OS packages are a separate CI prerequisite. See `docs/engineering/toolchain-lock.json` for license and immutable pins.
+
 ## Checks
 
 ```sh

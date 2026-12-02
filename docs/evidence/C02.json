@@ -1,0 +1,13 @@
+{
+  "planning_template": false,
+  "commit_id": "C02",
+  "scope": "Resource locking only",
+  "passed": false,
+  "source_identity": null,
+  "base_commit": "b978e4503155d2b1d9d3d0cd76aee3b96c4669ac",
+  "commands": [],
+  "results": [],
+  "observed_limitations": [
+    "Official upstream digest collection and CI pending."
+  ]
+}

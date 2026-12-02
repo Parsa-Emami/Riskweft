@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "origin": "repository-authored synthetic resource-validator mutations",
+    "license": "Apache-2.0",
+    "contains_real_data": false
+  },
+  "cases": [
+    {
+      "id": "floating-version",
+      "target": "runtime.node.version",
+      "value": "latest",
+      "expected": "reject"
+    },
+    {
+      "id": "floating-image",
+      "target": "engine_toolchain.external_provider",
+      "value": {
+        "required": true,
+        "image": "example.invalid/provider:latest"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "missing-license",
+      "target": "npm_inventory.0.license",
+      "value": null,
+      "expected": "reject"
+    },
+    {
+      "id": "missing-source",
+      "target": "runtime.node.source",
+      "value": null,
+      "expected": "reject"
+    },
+    {
+      "id": "unsupported-platform",
+      "target": "platform.arch",
+      "value": "arm64",
+      "expected": "reject"
+    },
+    {
+      "id": "mandatory-paid",
+      "target": "engine_toolchain.external_provider",
+      "value": {
+        "required": true,
+        "paid": true
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "checksum-mismatch",
+      "target": "artifact_sha256",
+      "value": "corrupt bytes",
+      "expected": "reject"
+    },
+    {
+      "id": "missing-integrity",
+      "target": "npm_inventory.0.integrity",
+      "value": null,
+      "expected": "reject"
+    },
+    {
+      "id": "unavailable-tool",
+      "target": "version_probe",
+      "value": "exit 1",
+      "expected": "reject"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Third-party inventory
 
-Updated 2026-10-16. These current web facts come from the committed npm lockfile. Complete distributed notices/license texts and SBOM are C31 work; this index is not compliance certification.
+Updated 2026-12-02. The complete npm and optional Composer inventories are machine-readable in docs/engineering/toolchain-lock.json. Existing declarations come from committed lockfiles. Complete distributed notices/license texts and SBOM are C31 work; this index is not compliance certification.
 
 | Resource | Version | Declared license |
 |---|---|---|
@@ -80,7 +80,7 @@ Updated 2026-10-16. These current web facts come from the committed npm lockfile
 - https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API
 - https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API
 
-Resolve exact pins and licenses at C02; upstream resources are not claimed installed by this document.
+The browser-local engine uses the pinned TypeScript compiler and native browser APIs; no external provider/image/grammar/dataset is mandatory. The reference rules and fixtures are repository-authored Apache-2.0. C02 records the official npm metadata and artifact integrity checks separately; C14 implements actual rule packs.
 
 ## Preserved optional Laravel API dependencies
 
@@ -200,3 +200,11 @@ The Composer lock records the exact versions, source references and license decl
 | sebastian/version | 6.0.1 | BSD-3-Clause | packages-dev |
 | staabm/side-effects-detector | 1.0.5 | MIT | packages-dev |
 | theseer/tokenizer | 2.0.1 | BSD-3-Clause | packages-dev |
+
+## Runtime and redistribution
+
+- Node.js 24.19.0 (MIT, with bundled third-party licenses); official release archive and SHA-256 list are pinned in the toolchain lock.
+- npm 11.17.0 (Artistic-2.0); official registry release and SHA-512 integrity are pinned in the toolchain lock.
+- MIT, ISC and BSD-3-Clause: retain original notices and applicable non-endorsement conditions. Apache-2.0: retain license, applicable NOTICE and modification notices. MPL-2.0: preserve covered-file source availability and notices upon redistribution. Artistic-2.0: comply with redistribution terms for standard and modified versions. C31 must package actual license texts and SBOM; C02 is not a legal certification.
+- Optional Composer packages remain separately inventoried; choose BSD-3-Clause where nette packages provide that alternative. Source/dist commit references are not a claim of independently checked archive hashes.
+- Playwright Chromium is a test-only browser, not a bundled mandatory provider; browser redistribution is outside C02.
