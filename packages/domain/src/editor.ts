@@ -1,4 +1,4 @@
-import {MAX_REVISION_BYTES,validRevision,type ArchitectureRevision,type ArchitectureComponent,type ArchitectureFlow,type ErrorCode} from './contracts.ts';
+import {MAX_REVISION_BYTES,validRevision,type ArchitectureRevision,type ArchitectureComponent,type ArchitectureFlow,type TrustBoundary,type ErrorCode} from './contracts.ts';
 import {ArchitectureModel,DomainError} from './model.ts';
 import {parseStrictJson,JsonInputError} from './strict-json.ts';
 
@@ -9,8 +9,11 @@ export type EditorCommand=
   {type:'flow.create';flow:ArchitectureFlow}|
   {type:'flow.update';id:string;flow:ArchitectureFlow}|
   {type:'flow.delete';id:string}|
+  {type:'boundary.create';boundary:TrustBoundary}|
+  {type:'boundary.update';id:string;boundary:TrustBoundary}|
+  {type:'boundary.delete';id:string}|
   {type:'revision.rename';id:string};
-export type EditorCode=ErrorCode|'INVALID_COMMAND'|'DEPENDENT_FLOWS'|'UNKNOWN_FLOW'|'DRAFT_CHANGED';
+export type EditorCode=ErrorCode|'INVALID_COMMAND'|'DEPENDENT_FLOWS'|'UNKNOWN_FLOW'|'DRAFT_CHANGED'|'DEPENDENT_COMPONENTS';
 type Failure={ok:false;code:EditorCode;message:string};
 export type DraftResult={ok:true;revision:ArchitectureRevision}|Failure;
 export type EditResult={ok:true;text:string;revision:ArchitectureRevision}|Failure;
@@ -56,6 +59,11 @@ function flow(value:unknown):ArchitectureFlow{
   demand(idValid(value.id),'INVALID_COMMAND','Invalid flow identifier.');
   return value as ArchitectureFlow;
 }
+function boundary(value:unknown):TrustBoundary{
+  demand(shape(value,['id'],['name','owner']),'INVALID_COMMAND','Invalid boundary command fields.');
+  demand(idValid(value.id),'INVALID_COMMAND','Invalid boundary identifier.');
+  return value as TrustBoundary;
+}
 const uses=(r:ArchitectureRevision,id:string)=>r.components.some(c=>c.id===id)||r.flows.some(x=>x.id===id)||r.trust_boundaries.some(b=>b.id===id);
 function updateLayout(r:ArchitectureRevision,oldId:string,newId?:string){
   const layout=r.layout;
@@ -66,7 +74,7 @@ function updateLayout(r:ArchitectureRevision,oldId:string,newId?:string){
 export function applyEditorCommand(text:string,command:unknown):EditResult{
   try{
     const draft=validated(text);
-    demand(shape(command,['type'],['id','component','flow']),'INVALID_COMMAND','Invalid editor command.');
+    demand(shape(command,['type'],['id','component','flow','boundary']),'INVALID_COMMAND','Invalid editor command.');
     switch(command.type){
       case 'component.create':{
         demand(shape(command,['type','component']),'INVALID_COMMAND','Invalid create component command.');
@@ -111,6 +119,32 @@ export function applyEditorCommand(text:string,command:unknown):EditResult{
         demand(shape(command,['type','id'])&&idValid(command.id),'INVALID_COMMAND','Invalid delete flow command.');
         const id=command.id;demand(draft.flows.some(f=>f.id===id),'UNKNOWN_FLOW','Flow no longer exists.');
         draft.flows=draft.flows.filter(f=>f.id!==id);updateLayout(draft,id);break;
+      }
+      case 'boundary.create':{
+        demand(shape(command,['type','boundary']),'INVALID_COMMAND','Invalid create boundary command.');
+        const next=boundary(command.boundary);
+        demand(!draft.trust_boundaries.some(b=>b.id===next.id),'DUPLICATE_ID','Boundary identifier already exists.');
+        draft.trust_boundaries.push({...next});break;
+      }
+      case 'boundary.update':{
+        demand(shape(command,['type','id','boundary'])&&idValid(command.id),'INVALID_COMMAND','Invalid update boundary command.');
+        const id=command.id,next=boundary(command.boundary),index=draft.trust_boundaries.findIndex(b=>b.id===id);
+        demand(index>=0,'UNKNOWN_BOUNDARY','Boundary no longer exists.');
+        demand(id===next.id||!draft.trust_boundaries.some(b=>b.id===next.id),'DUPLICATE_ID','Boundary identifier already exists.');
+        draft.trust_boundaries[index]={...next};
+        if(id!==next.id){
+          draft.components=draft.components.map(c=>c.boundary_id===id?{...c,boundary_id:next.id}:c);
+          updateLayout(draft,id,next.id);
+        }
+        break;
+      }
+      case 'boundary.delete':{
+        demand(shape(command,['type','id'])&&idValid(command.id),'INVALID_COMMAND','Invalid delete boundary command.');
+        const id=command.id;
+        demand(draft.trust_boundaries.some(b=>b.id===id),'UNKNOWN_BOUNDARY','Boundary no longer exists.');
+        const members=draft.components.filter(c=>c.boundary_id===id).map(c=>c.id).sort();
+        demand(members.length===0,'DEPENDENT_COMPONENTS','Reassign members before deleting this boundary: '+members.join(', '));
+        draft.trust_boundaries=draft.trust_boundaries.filter(b=>b.id!==id);updateLayout(draft,id);break;
       }
       case 'revision.rename':{
         demand(shape(command,['type','id'])&&idValid(command.id),'INVALID_COMMAND','Invalid revision identifier.');

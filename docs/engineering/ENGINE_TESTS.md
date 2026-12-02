@@ -29,3 +29,5 @@ C10 extends discovery with strict portable import domain and browser tests, and 
 C11 adds typed editor command and browser suites. Run `npm run test:editor` after build and locked Chromium setup; independent runtime discovery requires both test files and checks the complete collection. Editor actions validate shared draft only; explicit storage commit remains authoritative.
 
 C12 adds deterministic diagram projection and layout-only command tests, plus actual pointer, keyboard, Worker hash and IndexedDB browser integration. Run `npm run test:canvas` after build and Chromium install. Independent discovery requires the dedicated suites.
+
+C13 adds boundary command and keyboard/browser regression suites, including actual tab navigation, accessible row semantics, 320/360px reflow and immutable history. Run `npm run test:keyboard` after build and locked Chromium setup.

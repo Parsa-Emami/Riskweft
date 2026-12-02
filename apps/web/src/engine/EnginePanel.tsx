@@ -22,7 +22,7 @@ export function EnginePanel() {
     return()=>{engine.dispose();client.current=null;};
   },[]);
   return <section className="panel" aria-label="Local engine">
-    <div className="eyebrow">Browser-local runtime · C12</div>
+    <div className="eyebrow">Browser-local runtime · C13</div>
     <h2>Architecture topology inspection</h2>
     <p>Run the local TypeScript worker on a bounded version 1 architecture revision with typed components, flows and trust boundaries. Inspection is separate from explicit local storage; this is not a security assessment.</p>
     <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>
@@ -33,6 +33,7 @@ export function EnginePanel() {
     <textarea id="engine-input" rows={7} value={input} onChange={event=>setInput(event.target.value)} style={{display:'block',width:'100%',boxSizing:'border-box',marginBlock:'0.75rem'}} />
     <div className="filters"><button type="button" onClick={()=>setInput(JSON.stringify(sample,null,2))}>Load synthetic revision</button><button type="button" onClick={()=>inspect(input)} disabled={state.phase!=='ready'}>Inspect revision</button></div>
     <ImportPanel epoch={()=>draftEpoch.current} apply={text=>{setInput(text);inspect(text);}}/>
+    <p><a className="editor-skip" href="#architecture-editor-heading" onClick={event=>{event.preventDefault();document.getElementById('architecture-editor-heading')?.focus();}}>Skip diagram to table editor</a></p>
     <Canvas input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={applyDraft} componentSelection={componentSelection} flowSelection={flowSelection} selectComponent={setComponentSelection} selectFlow={setFlowSelection}/>
     <Editor input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={applyDraft} componentSelection={componentSelection} flowSelection={flowSelection} selectComponent={setComponentSelection} selectFlow={setFlowSelection}/>
     <StoragePanel input={input} epoch={()=>draftEpoch.current} restore={text=>{setInput(text);inspect(text);}}/>

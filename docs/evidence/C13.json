@@ -1,0 +1,10 @@
+{
+  "planning_template": false,
+  "commit_id": "C13",
+  "scope": "Accessible table-based architecture editing and keyboard workflow",
+  "passed": false,
+  "base_commit": "5e24634625d1ce9489918afdbcb768c0f2134791",
+  "source_identity": null,
+  "commands": [],
+  "results": []
+}

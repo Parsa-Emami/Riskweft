@@ -114,10 +114,12 @@
     },
     {
       "id": "C13",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C13.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Accessible entity tables and typed boundary operations implemented; awaiting actual CI acceptance."
     },
     {
       "id": "C14",

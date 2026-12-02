@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "duplicate",
+      "command": {
+        "type": "boundary.create",
+        "boundary": {
+          "id": "service"
+        }
+      },
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "dependent",
+      "command": {
+        "type": "boundary.delete",
+        "id": "service"
+      },
+      "code": "DEPENDENT_COMPONENTS"
+    },
+    {
+      "id": "missing",
+      "command": {
+        "type": "boundary.delete",
+        "id": "unknown"
+      },
+      "code": "UNKNOWN_BOUNDARY"
+    },
+    {
+      "id": "unsafe",
+      "command": {
+        "type": "boundary.create",
+        "boundary": {
+          "id": "constructor"
+        }
+      },
+      "code": "INVALID_COMMAND"
+    },
+    {
+      "id": "unexpected",
+      "command": {
+        "type": "boundary.delete",
+        "id": "service",
+        "force": true
+      },
+      "code": "INVALID_COMMAND"
+    }
+  ]
+}
