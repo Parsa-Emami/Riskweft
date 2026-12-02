@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "9e2b3ea023711df20fcf64f84c463fadbc2518d4",
-  "scope": "C19 verified; CR-04 partial review; C20-C23 candidates pending actual source-bound CI",
+  "scope": "C19 verified; C20-C23 candidates; C23 exact renderer blob locally tested, full acceptance pending",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -204,6 +204,21 @@
       "command": "git --version",
       "exit_code": 0,
       "artifact": null
+    },
+    {
+      "command": "node --experimental-strip-types --test renderer.test.mjs (isolated exact renderer, synthetic typed data, Node v22.16.0)",
+      "exit_code": 0,
+      "observed": "5/5 local smoke tests passed after CSS fix; renderer Git blob 13f4436ef502392c8562d621a2820901e0ae4e6a."
+    },
+    {
+      "command": "Chromium 144.0.7559.96 offline content render and PDF print at 360px (Python Playwright)",
+      "exit_code": 0,
+      "observed": "0 HTTP requests; no script/img/iframe/object/form nodes; sentinel not executed; scroll width 360; PDF bytes 60547. Initial width 399, fixed heading wrapping."
+    },
+    {
+      "command": "Chromium direct file navigation (local environment)",
+      "exit_code": 1,
+      "observed": "ERR_BLOCKED_BY_ADMINISTRATOR; local direct file navigation not certified. CI file-open integration remains required."
     }
   ],
   "changed_paths": [
@@ -247,13 +262,15 @@
     "apps/web/tests/report.spec.ts",
     "tests/browser/report.spec.ts",
     "tests/fixtures/riskweft/C23/",
-    "docs/architecture/C23-PRINTABLE-REPORT.md"
+    "docs/architecture/C23-PRINTABLE-REPORT.md",
+    "docs/engineering/C23-LOCAL-RENDERER-CHECK.md"
   ],
   "blockers": [
     "C20 exact-source runtime and mandatory cumulative review outstanding.",
     "C21 blocked by C20 acceptance and exact-source tests.",
     "C22 requires verified C21, runtime tests and source-bound evidence. Imported unsigned reports never replace accepted authority.",
-    "C23 requires verified C22 and actual browser HTML/print/security acceptance. C20-C22 checks not observed; local Node v22.16.0 differs from locked v24.19.0 and GitHub DNS unavailable."
+    "C23 requires verified C22 and actual browser HTML/print/security acceptance. C20-C22 checks not observed; local Node v22.16.0 differs from locked v24.19.0 and GitHub DNS unavailable.",
+    "C23 local renderer smoke passed with non-locked Node/Chromium; does not certify full worker, portable validation, native storage, clean-host file navigation or CI."
   ],
   "next_task": "C20",
   "core_ready": false,
