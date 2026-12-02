@@ -6,8 +6,8 @@ export type Control={id:string;version:number;category:string;owner:string;descr
 export type Requirement={id:string;description:string};
 export type MitigationMapping={threatId:string;mitigationId:string;revisionId:string;evidenceDigest:string;controlId:string;controlVersion:number};
 export type RequirementMapping={controlId:string;requirementId:string};
-export type ControlState={controls:Control[];requirements:Requirement[];mitigations:MitigationMapping[];links:RequirementMapping[];retired:string[]};
-export type Command={kind:'control';control:Control}|{kind:'requirement';requirement:Requirement}|{kind:'remove-control';id:string}|{kind:'map';mapping:MitigationMapping}|{kind:'unmap';mitigationId:string;controlId:string}|{kind:'link'|'unlink';controlId:string;requirementId:string};
+export type ControlState={controls:Control[];requirements:Requirement[];mitigations:MitigationMapping[];links:RequirementMapping[];retired:string[];retiredRequirements:string[]};
+export type Command={kind:'control';control:Control}|{kind:'requirement';requirement:Requirement}|{kind:'update-requirement';requirement:Requirement}|{kind:'remove-requirement';id:string}|{kind:'remove-control';id:string}|{kind:'map';mapping:MitigationMapping}|{kind:'unmap';mitigationId:string;controlId:string}|{kind:'link'|'unlink';controlId:string;requirementId:string};
 export type ControlRequest={operationId:string;expectedSequence:number;command:Command};
 export type ControlEvent={request:ControlRequest;previous:string|null;digest:string};
 export type ControlJournal={version:1;scope:Scope;sequence:number;head:string|null;events:ControlEvent[]};
@@ -24,8 +24,8 @@ function validCommand(v:unknown):v is Command{
  const kind=(v as Record<string,unknown>).kind;
  switch(kind){
  case 'control':return exact(v,['kind','control'])&&validControl(v.control);
- case 'requirement':return exact(v,['kind','requirement'])&&validRequirement(v.requirement);
- case 'remove-control':return exact(v,['kind','id'])&&stableId(v.id);
+ case 'requirement':case 'update-requirement':return exact(v,['kind','requirement'])&&validRequirement(v.requirement);
+ case 'remove-control':case 'remove-requirement':return exact(v,['kind','id'])&&stableId(v.id);
  case 'map':return exact(v,['kind','mapping'])&&validMapping(v.mapping);
  case 'unmap':return exact(v,['kind','mitigationId','controlId'])&&hash(v.mitigationId)&&stableId(v.controlId);
  case 'link':case 'unlink':return exact(v,['kind','controlId','requirementId'])&&stableId(v.controlId)&&stableId(v.requirementId);
@@ -34,7 +34,7 @@ function validCommand(v:unknown):v is Command{
 }
 const validRequest=(v:unknown):v is ControlRequest=>exact(v,['operationId','expectedSequence','command'])&&stableId(v.operationId)&&integer(v.expectedSequence)&&validCommand(v.command);
 export const emptyControls=(scope:Scope):ControlJournal=>({version:1,scope:{...scope},sequence:0,head:null,events:[]});
-const emptyState=():ControlState=>({controls:[],requirements:[],mitigations:[],links:[],retired:[]});
+const emptyState=():ControlState=>({controls:[],requirements:[],mitigations:[],links:[],retired:[],retiredRequirements:[]});
 const requireOperation=(value:unknown,message:string)=>demand(value,'INVALID_OPERATION',message);
 function apply(s:ControlState,c:Command):void{
  switch(c.kind){
@@ -47,7 +47,9 @@ function apply(s:ControlState,c:Command):void{
  if(old&&old.status==='verified'&&n.status==='verified')requireOperation(false,'Reopen verified control before recording new evidence.');
  s.controls=s.controls.filter(x=>x.id!==n.id).concat(n);break;
  }
- case 'requirement':requireOperation(!s.requirements.some(x=>x.id===c.requirement.id),'Duplicate requirement identity.');s.requirements.push(c.requirement);break;
+ case 'requirement':requireOperation(!s.requirements.some(x=>x.id===c.requirement.id)&&!s.retiredRequirements.includes(c.requirement.id),'Duplicate or retired requirement identity.');s.requirements.push(c.requirement);break;
+ case 'update-requirement':requireOperation(s.requirements.some(x=>x.id===c.requirement.id),'Unknown requirement.');requireOperation(!s.links.some(x=>x.requirementId===c.requirement.id),'Unlink referenced requirement before editing.');s.requirements=s.requirements.map(x=>x.id===c.requirement.id?c.requirement:x);break;
+ case 'remove-requirement':requireOperation(s.requirements.some(x=>x.id===c.id),'Unknown requirement.');requireOperation(!s.links.some(x=>x.requirementId===c.id),'Referenced requirement cannot be removed.');s.requirements=s.requirements.filter(x=>x.id!==c.id);s.retiredRequirements.push(c.id);break;
  case 'remove-control':requireOperation(s.controls.some(x=>x.id===c.id),'Unknown control.');requireOperation(!s.mitigations.some(x=>x.controlId===c.id)&&!s.links.some(x=>x.controlId===c.id),'Referenced control cannot be removed.');s.controls=s.controls.filter(x=>x.id!==c.id);s.retired.push(c.id);break;
  case 'map':{const m=c.mapping;requireOperation(s.controls.some(x=>x.id===m.controlId&&x.version===m.controlVersion),'Unknown or stale control version.');requireOperation(!s.mitigations.some(x=>x.mitigationId===m.mitigationId&&x.controlId===m.controlId),'Duplicate mapping; unlink before rebinding.');s.mitigations.push(m);break;}
  case 'unmap':requireOperation(s.mitigations.some(x=>x.mitigationId===c.mitigationId&&x.controlId===c.controlId),'Unknown mitigation mapping.');s.mitigations=s.mitigations.filter(x=>x.mitigationId!==c.mitigationId||x.controlId!==c.controlId);break;
