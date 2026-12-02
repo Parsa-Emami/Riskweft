@@ -15,7 +15,7 @@ export function EnginePanel() {
     return()=>{engine.dispose();client.current=null;};
   },[]);
   return <section className="panel" aria-label="Local engine">
-    <div className="eyebrow">Browser-local runtime · C04</div>
+    <div className="eyebrow">Browser-local runtime · C05</div>
     <h2>Architecture topology inspection</h2>
     <p>Run the local TypeScript worker on a bounded version 1 architecture revision. Inspection is separate from explicit local storage; this is not a security assessment.</p>
     <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>

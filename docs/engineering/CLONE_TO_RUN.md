@@ -11,7 +11,7 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Setup installs the committed web lockfile with lifecycle scripts disabled, stops on errors and builds the workspace. No Python, Go, Rust, PHP, database, cloud account or domain is needed for the current web shell. It previews JSON structure locally, browses the roadmap and launches the C03 browser-local topology Worker. It does not implement the full domain product. See [engine launch](ENGINE_LAUNCH.md).
+Open http://127.0.0.1:4173. Setup installs the committed web lockfile with lifecycle scripts disabled, stops on errors and builds the workspace. No Python, Go, Rust, PHP, database, cloud account or domain is needed for the current web shell. It previews JSON structure locally, browses the roadmap and launches the C04 typed browser-local topology Worker and supports explicit C05 demo storage. It does not implement the full domain product. See [engine launch](ENGINE_LAUNCH.md).
 
 `npm run setup -- --check` shows preparation without changes. `--skip-install` builds using already installed dependencies. `npm run doctor` reports actual web/core state. `npm run release:check` deliberately exits 2 until full evidence is ready. Ctrl+C stops the current web process. Ports can be selected with `npm start -- --port 4301` when running multiple projects.
 
@@ -33,9 +33,10 @@ Use Linux x86_64 glibc, Node 24.19.0 and npm 11.17.0 for C02 evidence. The exist
 npm run check
 npx --no-install playwright install chromium
 npm run test:domain
+npm run test:storage
 npm run test:browser
 npm run test:clone -- --engine
 npm run doctor
 ```
 
-The current test:clone performs a real local Git clone of the staged/committed source, runs setup and verifies web readiness and disabled engine admission. C30 must extend it to the full tests/scenarios/clone-to-value.json workflow and real engine readiness. Current shell checks cannot certify domain functionality. See each C task for future engine commands and prerequisites. Optional hosting/package operations remain in WEB_RUNBOOK.md.
+The current test:clone performs a real local Git clone of the staged/committed source, runs setup and verifies web readiness and disabled server engine admission. With --engine it also exercises the real browser Worker and C05 commit/recovery. C30 must extend it to the full tests/scenarios/clone-to-value.json workflow and real engine readiness. Current shell checks cannot certify domain functionality. See each C task for future engine commands and prerequisites. Optional hosting/package operations remain in WEB_RUNBOOK.md.

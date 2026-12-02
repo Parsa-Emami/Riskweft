@@ -25,7 +25,7 @@ Built URL: http://127.0.0.1:4302. Browser routing uses hashes and hosting at the
 
 ## What is runnable
 
-The responsive React workspace, forty-step product roadmap, local bounded JSON structure preview, browser-local C03 topology Worker, Node static server and its health endpoints are implemented. See [engine launch](ENGINE_LAUNCH.md). Preview uses tab memory, does not persist files and does not send them to the server. Reload clears the preview. This is not a domain import or a security assessment. The PWA manifest supplies install metadata; there is no service worker or offline claim. Cache rules retain only fingerprinted static assets; HTML and runtime configuration are no-store.
+The responsive React workspace, forty-step product roadmap, local bounded JSON structure preview, browser-local C04 typed topology Worker and explicit C05 local-demo IndexedDB storage, Node static server and its health endpoints are implemented. See [engine launch](ENGINE_LAUNCH.md). Preview uses tab memory, does not persist files and does not send them to the server. Reload clears the preview. This is not a domain import or a security assessment. The PWA manifest supplies install metadata; there is no service worker or offline claim. Cache rules retain only fingerprinted static assets; HTML and runtime configuration are no-store.
 
 `GET /healthz` covers the web process; `GET /readyz` covers web assets and valid startup configuration. Neither proves engine/provider/database health. `/api` and all `/api/` routes return 503 because no server engine is admitted. No upload endpoint or authentication service is created. Engine admission cannot be enabled by a public config flag.
 
@@ -58,13 +58,13 @@ Test HTTPS access from an allowed operator and rejection from a disallowed netwo
 
 ## Update and rollback
 
-Build/test/package from a clean source commit; verify SHA256SUMS before switching the current symlink. Retain the previous artifact; switch the symlink and restart the service in a maintenance window. Check both web probes and browser navigation. If either fails, restore the previous symlink and restart. The shell has no durable user data, so it has no data restore operation. Once domain storage/providers are integrated, add backup/restore and schema-compatibility evidence before updates; a frontend rollback does not roll back engine data.
+Build/test/package from a clean source commit; verify SHA256SUMS before switching the current symlink. Retain the previous artifact; switch the symlink and restart the service in a maintenance window. Check both web probes and browser navigation. If either fails, restore the previous symlink and restart. C05 local-demo accepted head is durable within the browser origin, not the server artifact. A frontend rollback does not roll back browser data. Preserve the origin/profile and do not delete IndexedDB. Portable backup and history recovery are later gates.
 
 ## Engine integration and operations still required
 
 Profile: `browser-local-web`. Retained engine choices: TypeScript domain engine, React UI, Web Worker evaluation, PWA static hosting. Implement the first vertical slice in IMPLEMENTATION_BLUEPRINT.md and W06, then authenticated negative tests in W07. Route only explicitly supported endpoints through a same-origin authenticated service. Keep secrets exclusively on the server/provider. Add real engine readiness, bounded jobs, cancellation, redacted audit, operational metrics, alerts and retention/restore proof alongside the domain implementation. Public marketing/static demonstrations must use synthetic data; they cannot admit arbitrary runtime work.
 
-For KeyHelix, no plaintext secrets may enter browser file preview; import only synthetic nonsecret metadata. For RiftRange/MirageMesh, orchestration/sensors stay on isolated private hosts. Existing RiskWeft Laravel source remains optional and separate; web tests do not certify its API. C03 local topology inspection is distinct from W06/W07 and full domain acceptance.
+For KeyHelix, no plaintext secrets may enter browser file preview; import only synthetic nonsecret metadata. For RiftRange/MirageMesh, orchestration/sensors stay on isolated private hosts. Existing RiskWeft Laravel source remains optional and separate; web tests do not certify its API. C03-C05 browser-local topology and storage are distinct from W06/W07 and full domain acceptance.
 
 ## Reproduce source evidence
 

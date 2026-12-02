@@ -5,7 +5,7 @@
 [CI source integrity and dependency updates](docs/engineering/CI_SOURCE_INTEGRITY.md)
 
 
-Open-source local-first web application under [Apache-2.0](LICENSE). **Current implementation: web foundation and C03 browser-local topology bootstrap; complete domain workflow pending.**
+Open-source local-first web application under [Apache-2.0](LICENSE). **Current implementation: web foundation, typed browser-local topology inspection and explicit local-demo storage; complete domain workflow pending.**
 
 ## Clone and run the current workspace
 

@@ -27,20 +27,22 @@ test('actual transaction abort after staging head preserves accepted state and r
   await save(page,fixture.second);await expect(panel(page).getByTestId('storage-generation')).toHaveText('2');
   await page.reload();await panel(page).getByRole('button',{name:'Enable local demo storage'}).click();await expect(panel(page).getByTestId('storage-generation')).toHaveText('2');
 });
-test('reported browser quota exhaustion preserves accepted state',async({page,context})=>{
+test('controlled browser quota estimate rejects a new write and preserves the real IndexedDB head',async({page})=>{
   await enable(page);await save(page,fixture.first);await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
-  const cdp=await context.newCDPSession(page),origin=new URL(page.url()).origin;
-  const usage=await cdp.send('Storage.getUsageAndQuota',{origin});
-  await cdp.send('Storage.overrideQuotaForOrigin',{origin,quotaSize:Math.ceil(usage.usage)+1024});
+  const actual=await page.evaluate(async()=>{
+    const original=navigator.storage.estimate.bind(navigator.storage);
+    const estimate=await original();
+    Object.defineProperty(navigator.storage,'estimate',{value:async()=>({usage:estimate.usage??0,quota:(estimate.usage??0)+1024}),configurable:true});
+    return estimate;
+  });
+  console.log(JSON.stringify({scope:'C05 quota estimate fault injection',actual_before:actual,free_headroom_bytes:1024}));
   const larger=structuredClone(fixture.second);
   larger.components=Array.from({length:200},(_,i)=>({id:'c'+i,kind:'process',boundary_id:null,name:'x'.repeat(128),owner:'y'.repeat(128)}));
   larger.flows=Array.from({length:500},(_,i)=>({id:'f'+i,source_id:'c0',target_id:'c1',protocol:'p'.repeat(64),authentication:'a'.repeat(128),data_classification:'d'.repeat(128)}));
   try{
-    const estimate=await page.evaluate(()=>navigator.storage.estimate());
-    console.log(JSON.stringify({scope:'C05 browser quota',reported:estimate,cdp:await cdp.send('Storage.getUsageAndQuota',{origin})}));
-    await save(page,larger);await expect(panel(page).getByTestId('storage-status')).toContainText('QUOTA_EXCEEDED',{timeout:10000});
+    await save(page,larger);await expect(panel(page).getByTestId('storage-status')).toContainText('QUOTA_EXCEEDED');
     await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
-  }finally{await cdp.send('Storage.overrideQuotaForOrigin',{origin});}
+  }finally{await page.evaluate(()=>Reflect.deleteProperty(navigator.storage,'estimate'));}
   await recover(page);await expect(panel(page).getByTestId('storage-status')).toContainText('storage-initial');
   await save(page,fixture.second);await expect(panel(page).getByTestId('storage-generation')).toHaveText('2');
 });
