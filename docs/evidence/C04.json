@@ -1,13 +1,304 @@
 {
   "planning_template": false,
   "commit_id": "C04",
-  "scope": "Typed versioned architecture and worker contracts",
-  "passed": false,
-  "source_identity": null,
+  "requirement": "N04",
+  "scope": "Exact typed v1 architecture revision, worker request/response and lifecycle contracts, actual engine validation and compatibility",
+  "passed": true,
   "base_commit": "1dfc9da2a041aed9d9a35a62ccc038e29f605f13",
-  "commands": [],
-  "results": [],
+  "verified_git_commit": "99228691399059716bca8f019f01b4efc1b667bd",
+  "verified_git_tree": "6d64e2f4c4c44494b9032574f78f81b760fb4527",
+  "source_identity": "sha256:13b3a6381d691aadba7bb84a3ae02fad3c54f2509882f4ceb552da9871d6e50d",
+  "environment": {
+    "os": "Ubuntu GitHub-hosted runner",
+    "platform": {
+      "os": "linux",
+      "arch": "x64",
+      "libc": "glibc"
+    },
+    "versions": {
+      "node": "v24.19.0",
+      "npm": "11.17.0",
+      "typescript": "Version 7.0.2",
+      "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+      "playwright": "Version 1.64.1"
+    },
+    "provider": "none required for browser-local domain",
+    "hardware": "Exact runner hardware unmeasured; C28 capacity acceptance remains pending"
+  },
+  "fixture_license": "Apache-2.0",
+  "fixture_sha256": {
+    "tests/fixtures/riskweft/C04/positive.json": "d8cda9fcbb2f2b0f0f4b2fef7b728c5f11e818d0c050c1141a63f9cc1ea2c092",
+    "tests/fixtures/riskweft/C04/expected.json": "bfdeb93678a2634dbbf554fd222a2be4972032fedd313056aff2774d18875061",
+    "tests/fixtures/riskweft/C04/negative.json": "660191b1e3e444484ffab490e93dcdb521316111b5324fb8e20d972c3c4d9d2a",
+    "tests/fixtures/riskweft/C04/README.md": "bffea5bb2c54e6def702ef23f6cdb84f2d905b5fb148307b4578c7ede98f0b27"
+  },
+  "commands": [
+    {
+      "command": "npm ci --ignore-scripts --cache \"$RUNNER_TEMP/riskweft-c02-clean-npm-cache\"",
+      "exit_code": 0,
+      "output": "Clean-cache installation succeeded.",
+      "run_id": 46853183517
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "output": {
+        "status": "locked",
+        "versions": {
+          "node": "v24.19.0",
+          "npm": "11.17.0",
+          "typescript": "Version 7.0.2",
+          "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+          "playwright": "Version 1.64.1"
+        },
+        "platform": {
+          "os": "linux",
+          "arch": "x64",
+          "libc": "glibc"
+        },
+        "upstream": {
+          "node_sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647",
+          "npm_integrity": "sha512-PurxiZexEHDTE4SSaLI3ZrnbAGiZfeyUcQcxcP5D+hfytNAze/D1IzDuInTn9XVLIbAQUnQuSPXJx02LHjLvQw==",
+          "official_registry_entries": 70,
+          "node_binary_matches_official_archive": true,
+          "npm_archive_checksum_verified": true
+        }
+      },
+      "run_id": 46853183517
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "40 tasks and mandatory review gates validated.",
+      "run_id": 46853183517
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "TypeScript and Vite build succeeded.",
+      "run_id": 46853183517
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "55 Web tests passed, 0 failed.",
+      "run_id": 46853183517
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "output": {
+        "node_tests_passed": 32,
+        "c04_contract_tests": 20,
+        "c03_domain_tests": 12,
+        "engine_browser_tests_passed": 5,
+        "fixture_sha256": {
+          "tests/fixtures/riskweft/C04/positive.json": "d8cda9fcbb2f2b0f0f4b2fef7b728c5f11e818d0c050c1141a63f9cc1ea2c092",
+          "tests/fixtures/riskweft/C04/expected.json": "bfdeb93678a2634dbbf554fd222a2be4972032fedd313056aff2774d18875061",
+          "tests/fixtures/riskweft/C04/negative.json": "660191b1e3e444484ffab490e93dcdb521316111b5324fb8e20d972c3c4d9d2a",
+          "tests/fixtures/riskweft/C04/README.md": "bffea5bb2c54e6def702ef23f6cdb84f2d905b5fb148307b4578c7ede98f0b27"
+        },
+        "observed_result": {
+          "protocol": 1,
+          "id": 10,
+          "result": {
+            "ok": true,
+            "projection": {
+              "project_id": "project-c04",
+              "revision_id": "revision-c04",
+              "component_ids": [
+                "api",
+                "client"
+              ],
+              "flow_ids": [
+                "request"
+              ],
+              "boundary_ids": [
+                "service"
+              ],
+              "crossing_flow_ids": [
+                "request"
+              ],
+              "counts": {
+                "components": 2,
+                "flows": 1,
+                "boundaries": 1
+              }
+            }
+          }
+        },
+        "limits": {
+          "bytes": 1048576,
+          "deadline_ms": 5000,
+          "components": 200,
+          "flows": 500,
+          "boundaries": 200
+        }
+      },
+      "run_id": 46853183517
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "output": "7 tests passed including 5 engine tests and 2 workspace tests.",
+      "run_id": 46853183517
+    },
+    {
+      "command": "npm run test:clone -- --engine",
+      "exit_code": 0,
+      "output": {
+        "passed": true,
+        "stagedTree": "6d64e2f4c4c44494b9032574f78f81b760fb4527",
+        "browserEngine": true,
+        "proof": "real git clone -> npm run setup -> web startup",
+        "coreReady": false
+      },
+      "run_id": 46853183517
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "output": "Web packaging succeeded.",
+      "run_id": 46853183517
+    },
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "output": "Plan-consistency succeeded.",
+      "run_id": 46853183523
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": {
+        "commit": "99228691399059716bca8f019f01b4efc1b667bd",
+        "git_tree": "6d64e2f4c4c44494b9032574f78f81b760fb4527",
+        "current_source_identity": "sha256:13b3a6381d691aadba7bb84a3ae02fad3c54f2509882f4ceb552da9871d6e50d"
+      },
+      "run_id": 46853183681
+    }
+  ],
+  "results": [
+    {
+      "contract_version": 1,
+      "engine_version": "0.0.4",
+      "actual_result": {
+        "protocol": 1,
+        "id": 10,
+        "result": {
+          "ok": true,
+          "projection": {
+            "project_id": "project-c04",
+            "revision_id": "revision-c04",
+            "component_ids": [
+              "api",
+              "client"
+            ],
+            "flow_ids": [
+              "request"
+            ],
+            "boundary_ids": [
+              "service"
+            ],
+            "crossing_flow_ids": [
+              "request"
+            ],
+            "counts": {
+              "components": 2,
+              "flows": 1,
+              "boundaries": 1
+            }
+          }
+        }
+      },
+      "limits": {
+        "bytes": 1048576,
+        "deadline_ms": 5000,
+        "components": 200,
+        "flows": 500,
+        "boundaries": 200
+      },
+      "compatibility": "valid C03 minimal v1 revisions retained; v0 planning draft and unknown versions rejected"
+    },
+    {
+      "contract_tests": 20,
+      "domain_regression_tests": 12,
+      "web_tests": 55,
+      "browser_tests": 7,
+      "engine_browser_tests": 5,
+      "failed_tests": 0,
+      "clean_clone_browser_engine": true
+    },
+    {
+      "cases": [
+        "exact request/response/revision schemas consumed by runtime",
+        "optional typed metadata",
+        "11 negative fixture mutations",
+        "UTF-8 exact limit and overflow",
+        "unknown versions and fields",
+        "invalid correlation",
+        "sparse arrays and unsafe layout keys",
+        "duplicate entity IDs and invalid references",
+        "forged response and inconsistent counts",
+        "layout independence",
+        "typed cancellation and deadline",
+        "actual Worker restart after protocol error"
+      ],
+      "optional_control_plane": "separate CI succeeded"
+    },
+    {
+      "workflow_runs": [
+        {
+          "name": "contracts",
+          "id": 46853183681,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46853183681"
+        },
+        {
+          "name": "plan-consistency",
+          "id": 46853183523,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46853183523"
+        },
+        {
+          "name": "Scorecard supply-chain security",
+          "id": 46853183543,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46853183543"
+        },
+        {
+          "name": "web-foundation",
+          "id": 46853183517,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46853183517"
+        },
+        {
+          "name": "control-plane",
+          "id": 46853183721,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46853183721"
+        }
+      ]
+    }
+  ],
+  "initial_regression": {
+    "commit": "0ec4586fab0f27bcb165c35a011ab04b1a93f2a9",
+    "run_id": 46853009930,
+    "issue": "TypeScript inferred mutually exclusive properties in JSON Schema union; TS2352 assertion failed build.",
+    "resolved_by": "99228691399059716bca8f019f01b4efc1b667bd",
+    "retest": "all five workflows succeeded"
+  },
   "observed_limitations": [
-    "Actual CI acceptance pending."
-  ]
+    "Runtime uses a deliberately limited keyword evaluator for the checked-in schema subset, not a full general JSON Schema implementation.",
+    "Valid C03 coordinate layout fixtures remain compatible; arbitrary or malformed layout is now rejected. Draft v0 is not migrated.",
+    "Rule pack digest is syntax-validated only; rule pack verification, semantic hashing, durable storage and STRIDE are not implemented by C04.",
+    "The 1 MiB limit applies to the current local revision inspection, not the future 10 MiB full import target.",
+    "Five-second deadline and one concurrent request are client lifecycle limits, not measured performance or hard real-time guarantees.",
+    "Browser fault injection verifies failure and recovery; actual positive worker execution and real clone also tested.",
+    "Linux x64 Chromium reference profile; other platforms, hardware performance and full product acceptance remain pending.",
+    "Evidence refers to tested source commit, not this later acceptance metadata commit."
+  ],
+  "rollback_or_recovery_observation": "No durable writes or protected files changed. Revert isolated C04 commits if required, preserve earlier valid C03 inputs and source-bound evidence; persistent recovery belongs to C05 and later.",
+  "core_ready": false,
+  "market_validation": "UNVALIDATED"
 }

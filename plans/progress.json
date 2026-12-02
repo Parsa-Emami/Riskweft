@@ -33,12 +33,12 @@
     },
     {
       "id": "C04",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C04.json"
       ],
-      "source_identity": null,
-      "notes": "Typed runtime schemas, validators and regression tests implemented; awaiting actual CI."
+      "source_identity": "sha256:13b3a6381d691aadba7bb84a3ae02fad3c54f2509882f4ceb552da9871d6e50d",
+      "notes": "Verified on 9922869: strict v1 typed revision and worker contracts, lifecycle errors, 20 C04 contract tests, 12 C03 regressions, 55 Web and 7 browser tests; all five workflows and clean clone succeeded."
     },
     {
       "id": "C05",

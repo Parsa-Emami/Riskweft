@@ -91,17 +91,18 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C03_BROWSER_LOCAL_BOOTSTRAP_VERIFIED",
+    "engine_status": "C04_TYPED_CONTRACTS_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
-      "version": "0.0.3",
+      "version": "0.0.4",
       "protocol": 1,
       "capability": "topology-inspection",
       "worker": true,
       "core_ready": false,
       "storage": "ephemeral only",
-      "server_api_enabled": false
+      "server_api_enabled": false,
+      "contract_version": 1
     }
   },
   "web_version": "0.0.1",
