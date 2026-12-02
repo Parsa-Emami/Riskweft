@@ -1,5 +1,6 @@
 import { ENGINE_VERSION, PROTOCOL_VERSION, MAX_REVISION_BYTES, validRequest, validResponse, type Health, type Inspection, type Response } from './contracts.ts';
 export * from './contracts.ts';
+import {parseStrictJson} from './strict-json.ts';
 
 import { ArchitectureModel, DomainError, requireValue } from './model.ts';
 export { ArchitectureModel } from './model.ts';
@@ -12,7 +13,7 @@ export function inspectRevision(text: string): Inspection {
     requireValue(typeof text === 'string', 'INVALID_REQUEST', 'Expected revision JSON text.');
     requireValue(text.length <= MAX_REVISION_BYTES && new TextEncoder().encode(text).byteLength <= MAX_REVISION_BYTES, 'INPUT_TOO_LARGE', 'Revision exceeds the bootstrap input limit.');
     let parsed: unknown;
-    try { parsed = JSON.parse(text); } catch { throw new DomainError('INVALID_JSON', 'Invalid revision JSON.'); }
+    try { parsed = parseStrictJson(text); } catch { throw new DomainError('INVALID_JSON', 'Invalid revision JSON.'); }
     return {ok:true,projection:ArchitectureModel.from(parsed).projection()};
   } catch (error) {
     if (error instanceof DomainError) return {ok:false,error:{code:error.code,message:error.message}};

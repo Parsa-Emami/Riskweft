@@ -13,9 +13,9 @@ export class EngineClient {
   private update(patch: Partial<EngineState>) { this.state={...this.state,...patch};this.publish(this.state); }
   private clearPending() { if(this.timer!==null)clearTimeout(this.timer);this.timer=null;this.pending=null; }
   private terminate() { this.clearPending();const worker=this.worker;this.worker=null;if(worker){worker.onmessage=null;worker.onerror=null;worker.onmessageerror=null;worker.terminate();} }
-  private fail(code:LifecycleCode,message:string) { this.terminate();const lifecycleError={code,message};if(!validLifecycleError(lifecycleError)){this.update({phase:'failed',health:null,projection:null,message:'Local worker error contract mismatch.',lifecycleError:{code:'WORKER_PROTOCOL_MISMATCH',message:'Local worker error contract mismatch.'}});return;}this.update({phase:'failed',health:null,projection:null,message,lifecycleError}); }
+  private fail(code:LifecycleCode,message:string) { this.terminate();const lifecycleError={code,message};if(!validLifecycleError(lifecycleError)){this.update({phase:'failed',health:null,projection:null,semanticHash:null,message:'Local worker error contract mismatch.',lifecycleError:{code:'WORKER_PROTOCOL_MISMATCH',message:'Local worker error contract mismatch.'}});return;}this.update({phase:'failed',health:null,projection:null,semanticHash:null,message,lifecycleError}); }
   start() {
-    this.terminate();this.update({phase:'starting',health:null,projection:null,message:'Starting local worker.',lifecycleError:null});
+    this.terminate();this.update({phase:'starting',health:null,projection:null,semanticHash:null,message:'Starting local worker.',lifecycleError:null});
     try {
       const worker=new Worker(new URL('./worker.ts',import.meta.url),{type:'module',name:'riskweft-engine'});
       this.worker=worker;
@@ -34,8 +34,8 @@ export class EngineClient {
   }
   inspect(text:string) {
     if(this.state.phase!=='ready')return;
-    if(text.length>MAX_REVISION_BYTES||new TextEncoder().encode(text).byteLength>MAX_REVISION_BYTES){this.update({projection:null,message:'INPUT_TOO_LARGE: Revision exceeds the bootstrap input limit.'});return;}
-    this.update({phase:'inspecting',projection:null,message:'Inspecting architecture revision locally.'});
+    if(text.length>MAX_REVISION_BYTES||new TextEncoder().encode(text).byteLength>MAX_REVISION_BYTES){this.update({projection:null,semanticHash:null,message:'INPUT_TOO_LARGE: Revision exceeds the bootstrap input limit.'});return;}
+    this.update({phase:'inspecting',projection:null,semanticHash:null,message:'Inspecting architecture revision locally.'});
     this.send({protocol:1,id:++this.sequence,operation:'inspect',text});
   }
   private receive(value:unknown) {
@@ -50,7 +50,7 @@ export class EngineClient {
     }
     if(!result.ok){
       if(!result.error||typeof result.error.code!=='string'||typeof result.error.message!=='string'){this.fail('WORKER_PROTOCOL_MISMATCH','Malformed local worker error.');return;}
-      this.update({phase:'ready',projection:null,message:result.error.code+': '+result.error.message});return;
+      this.update({phase:'ready',projection:null,semanticHash:null,message:result.error.code+': '+result.error.message});return;
     }
     if(!('projection' in result)||!result.semantic_hash){this.fail('WORKER_PROTOCOL_MISMATCH','Malformed local worker projection.');return;}
     this.update({phase:'ready',projection:result.projection,semanticHash:result.semantic_hash,message:'Topology inspection complete.'});

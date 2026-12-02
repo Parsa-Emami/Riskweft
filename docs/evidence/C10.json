@@ -1,0 +1,10 @@
+{
+  "planning_template": false,
+  "commit_id": "C10",
+  "scope": "Portable model import and CR-02",
+  "passed": false,
+  "base_commit": "9e78e6ab08c9f3f62d46b185da69a93207ce6800",
+  "source_identity": null,
+  "commands": [],
+  "results": []
+}

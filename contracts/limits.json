@@ -15,7 +15,8 @@
     "INVALID_REVISION",
     "DUPLICATE_ID",
     "UNKNOWN_COMPONENT",
-    "UNKNOWN_BOUNDARY"
+    "UNKNOWN_BOUNDARY",
+    "HASH_UNAVAILABLE"
   ],
   "lifecycle_errors": [
     "WORKER_UNAVAILABLE",

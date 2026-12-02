@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "malformed",
+      "code": "INVALID_JSON"
+    },
+    {
+      "id": "encoding",
+      "code": "INVALID_ENCODING"
+    },
+    {
+      "id": "oversize",
+      "code": "INPUT_TOO_LARGE"
+    },
+    {
+      "id": "traversal",
+      "code": "UNSAFE_FILE"
+    },
+    {
+      "id": "archive",
+      "code": "UNSAFE_FILE"
+    },
+    {
+      "id": "duplicate_key",
+      "code": "DUPLICATE_KEY"
+    },
+    {
+      "id": "unsafe_key",
+      "code": "UNSAFE_KEY"
+    },
+    {
+      "id": "depth",
+      "code": "JSON_DEPTH_EXCEEDED"
+    },
+    {
+      "id": "unsupported",
+      "code": "UNSUPPORTED_VERSION"
+    },
+    {
+      "id": "dangling",
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "duplicate",
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "boundary",
+      "code": "UNKNOWN_BOUNDARY"
+    },
+    {
+      "id": "hash",
+      "code": "HASH_MISMATCH"
+    },
+    {
+      "id": "extra",
+      "code": "INVALID_DOCUMENT"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Continue RiskWeft
 
-Current: C08 verified canonical identity; C09 adds bounded local immutable revision history. Full domain workflow pending.
+Current: C09 verified atomic revision history; C10 adds portable model import into a draft. Full domain workflow pending.
 
 ```sh
 npm run setup

@@ -87,10 +87,12 @@
     },
     {
       "id": "C10",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C10.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Portable model import and focused cumulative review changes implemented; independent runtime acceptance and CR-02 pending."
     },
     {
       "id": "C11",
