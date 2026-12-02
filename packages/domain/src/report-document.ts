@@ -4,7 +4,8 @@ import type {ReviewRow} from './triage.ts';
 
 export const REPORT_FORMAT='riskweft-printable-html-v1';
 export const MAX_REPORT_BYTES=32*1024*1024;
-export const escapeReportText=(value:unknown):string=>String(value??'Not declared').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+const ESCAPES:Readonly<Record<string,string>>=Object.freeze({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'});
+export const escapeReportText=(value:unknown):string=>String(value??'Not declared').replace(/[&<>"']/g,c=>ESCAPES[c]);
 const e=escapeReportText;
 const text=(v:unknown)=>v===null?'null':v===undefined?'Not declared':String(v);
 const table=(caption:string,headers:string[],rows:unknown[][])=>'<table><caption>'+e(caption)+'</caption><thead><tr>'+headers.map(h=>'<th scope="col">'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+e(text(v))+'</th>':'<td>'+e(text(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
