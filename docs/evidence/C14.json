@@ -1,0 +1,10 @@
+{
+  "planning_template": false,
+  "commit_id": "C14",
+  "scope": "Declarative rule pack compiler",
+  "passed": false,
+  "base_commit": "6942c5c7aece68e8f3c2d23c05d892b0da5ebe66",
+  "source_identity": null,
+  "commands": [],
+  "results": []
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "operator",
+      "condition": {
+        "field": "crossing",
+        "op": "eval",
+        "value": "1+1"
+      },
+      "code": "UNKNOWN_OPERATOR"
+    },
+    {
+      "id": "field",
+      "condition": {
+        "field": "constructor.prototype",
+        "op": "eq",
+        "value": "x"
+      },
+      "code": "UNKNOWN_FIELD"
+    },
+    {
+      "id": "wrong_type",
+      "condition": {
+        "field": "crossing",
+        "op": "eq",
+        "value": "true"
+      },
+      "code": "INVALID_OPERAND"
+    },
+    {
+      "id": "presence_on_required",
+      "condition": {
+        "field": "crossing",
+        "op": "missing"
+      },
+      "code": "INVALID_OPERAND"
+    },
+    {
+      "id": "presence_value",
+      "condition": {
+        "field": "flow.authentication",
+        "op": "missing",
+        "value": "x"
+      },
+      "code": "INVALID_OPERAND"
+    },
+    {
+      "id": "invalid_kind",
+      "condition": {
+        "field": "target.kind",
+        "op": "eq",
+        "value": "server"
+      },
+      "code": "INVALID_OPERAND"
+    },
+    {
+      "id": "extra_expression",
+      "condition": {
+        "field": "crossing",
+        "op": "eq",
+        "value": true,
+        "expression": "globalThis.sentinel=1"
+      },
+      "code": "INVALID_PACK"
+    }
+  ]
+}

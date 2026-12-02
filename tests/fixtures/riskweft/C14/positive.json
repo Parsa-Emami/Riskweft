@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "revision": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "revision-c03",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": "service"
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api"
+      },
+      {
+        "id": "persist",
+        "source_id": "api",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "client": {
+        "x": 10,
+        "y": 30
+      },
+      "api": {
+        "x": 100,
+        "y": 30
+      }
+    }
+  },
+  "pack": {
+    "schema_version": 1,
+    "id": "reference-pack",
+    "version": 1,
+    "rules": [
+      {
+        "id": "RW-REF-SPOOF-001",
+        "version": 1,
+        "title": "Unauthenticated crossing into process",
+        "category": "spoofing",
+        "severity": "high",
+        "mitigation": "Require authenticated requests at the trust boundary.",
+        "target": "flow",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "crossing",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "process"
+          },
+          {
+            "field": "flow.authentication",
+            "op": "missing"
+          }
+        ]
+      },
+      {
+        "id": "RW-REF-INFO-001",
+        "version": 1,
+        "title": "Crossing with restricted classification",
+        "category": "information-disclosure",
+        "severity": "medium",
+        "mitigation": "Protect classified data in transit.",
+        "target": "flow",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "crossing",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "flow.data_classification",
+            "op": "eq",
+            "value": "restricted"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "ordered_rule_ids": [
+      "RW-REF-INFO-001",
+      "RW-REF-SPOOF-001"
+    ],
+    "reference_match": true,
+    "authenticated_match": false
+  }
+}
