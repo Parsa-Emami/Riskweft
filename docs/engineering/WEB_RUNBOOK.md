@@ -69,3 +69,7 @@ For KeyHelix, no plaintext secrets may enter browser file preview; import only s
 ## Reproduce source evidence
 
 Run `python3 scripts/source_identity.py --check` against the committed checkout. The digest covers tracked and deliverable untracked files, excluding only the self-referential evidence JSON and SHA256SUMS.txt. Build/test output directories are ignored. Verification evidence records web-only checks and the exact tested runtime; it does not certify the domain engine.
+
+## Architecture editing (C11)
+
+Use the Architecture editor in the Local engine panel to create, update, rename and remove typed components and data flows. Rename rewrites flow references; delete requires resolving dependent flows. Existing boundary membership is editable. Use a new draft revision ID before committing an already accepted revision. Edits are not automatically persisted. See [editor architecture](../architecture/EDITOR.md) and `npm run test:editor` after build.

@@ -96,12 +96,12 @@
     },
     {
       "id": "C11",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C11.json"
       ],
-      "source_identity": null,
-      "notes": "Editor implementation and regression tests committed; final acceptance awaits actual CI."
+      "source_identity": "sha256:0ce7c6615e8bd0cd60f79c1003ed1e9bf280ed2dfaa006dd1f3324dcfe83f452",
+      "notes": "Verified on 7f07d75: typed component/flow editor, reference-safe rename/delete, explicit revision identity, real Worker/IndexedDB integration, stale recovery fencing and 360px/keyboard/inert input regressions. All six workflows and 231 distinct tests passed."
     },
     {
       "id": "C12",

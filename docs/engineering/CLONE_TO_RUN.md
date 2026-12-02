@@ -40,3 +40,5 @@ npm run doctor
 ```
 
 The current test:clone performs a real local Git clone of the staged/committed source, runs setup and verifies web readiness and disabled server engine admission. With --engine it also exercises the real browser Worker and C05 commit/recovery. C30 must extend it to the full tests/scenarios/clone-to-value.json workflow and real engine readiness. Current shell checks cannot certify domain functionality. See each C task for future engine commands and prerequisites. Optional hosting/package operations remain in WEB_RUNBOOK.md.
+
+C11 adds the architecture component/data-flow editor for the shared draft. See [editor guide](../architecture/EDITOR.md). The separate explicit local-demo storage commit remains the authoritative write.

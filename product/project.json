@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C10_PORTABLE_IMPORT_VERIFIED",
+    "engine_status": "C11_ARCHITECTURE_EDITOR_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -110,7 +110,10 @@
       "storage_history_legacy_gaps": true,
       "import": "bounded UTF-8 JSON raw v1 or semantic-hash envelope; draft only",
       "import_max_bytes": 1048576,
-      "import_deadline_ms": 5000
+      "import_deadline_ms": 5000,
+      "editor": "typed v1 component and flow commands, shared draft, explicit revision commit",
+      "editor_auto_commit": false,
+      "editor_delete_policy": "reject dependent component deletion until flows reassigned or removed"
     }
   },
   "web_version": "0.0.1",
