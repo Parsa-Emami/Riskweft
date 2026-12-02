@@ -78,10 +78,12 @@
     },
     {
       "id": "C09",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C09.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Immutable revision records and atomic history, head and ledger transactions implemented; CI pending."
     },
     {
       "id": "C10",

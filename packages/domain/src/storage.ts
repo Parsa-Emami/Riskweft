@@ -3,7 +3,7 @@ import {inspectRevision,validRevision,MAX_REVISION_BYTES,type ArchitectureRevisi
 
 export const MAX_OPERATIONS=64;
 export const SESSION_MS=900000;
-export type StorageCode='INVALID_REVISION'|'SCOPE_DENIED'|'IDENTITY_REQUIRED'|'IDENTITY_EXPIRED'|'IDENTITY_REPLAYED'|'PROVIDER_UNAVAILABLE'|'INVALID_OPERATION'|'STALE_GENERATION'|'REPLAY_CONFLICT'|'BUSY'|'CAPACITY_EXCEEDED'|'QUOTA_EXCEEDED'|'INTERRUPTED'|'INTEGRITY_MISMATCH'|'STORAGE_UNAVAILABLE';
+export type StorageCode='INVALID_REVISION'|'SCOPE_DENIED'|'IDENTITY_REQUIRED'|'IDENTITY_EXPIRED'|'IDENTITY_REPLAYED'|'PROVIDER_UNAVAILABLE'|'INVALID_OPERATION'|'STALE_GENERATION'|'REPLAY_CONFLICT'|'BUSY'|'CAPACITY_EXCEEDED'|'QUOTA_EXCEEDED'|'INTERRUPTED'|'INTEGRITY_MISMATCH'|'STORAGE_UNAVAILABLE'|'PARENT_MISMATCH'|'STORAGE_BLOCKED';
 export class StorageError extends Error {
   readonly code:StorageCode;
   constructor(code:StorageCode,message:string){super(message);this.code=code;}
@@ -13,10 +13,10 @@ export function demand(condition:unknown,code:StorageCode,message:string):assert
 }
 export const stableId=(v:unknown):v is string=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(v);
 export type Scope={owner:string;project:string};
-export type Head={version:1|2;scope:Scope;generation:number;revisionId:string;text:string;digest:string;semanticHash?:SemanticHash};
+export type Head={version:1|2|3;historyStart?:number;scope:Scope;generation:number;revisionId:string;text:string;digest:string;semanticHash?:SemanticHash};
 export type Receipt={operationId:string;generation:number;revisionId:string;digest:string;semanticHash?:SemanticHash};
 export type Snapshot={head:Head|null;receipts:Receipt[]};
-export type CommitRequest={operationId:string;expectedGeneration:number;text:string};
+export type CommitRequest={operationId:string;expectedGeneration:number;expectedParentRevisionId?:string|null;text:string};
 export type CommitResult={receipt:Receipt;replayed:boolean};
 export type Session=object;
 export interface StoragePort {
@@ -66,7 +66,8 @@ export async function verifySnapshot(snapshot:Snapshot,scope:Scope):Promise<void
   const {head,receipts}=snapshot;
   demand(Array.isArray(receipts)&&receipts.length<=MAX_OPERATIONS,'INTEGRITY_MISMATCH','Invalid receipt ledger.');
   if(head===null){demand(receipts.length===0,'INTEGRITY_MISMATCH','Orphan receipt ledger.');return;}
-  demand(record(head)&&optionalHash(head,['version','scope','generation','revisionId','text','digest'])&&(head.version===1&&head.semanticHash===undefined||head.version===2&&validSemanticHash(head.semanticHash))&&record(head.scope)&&exact(head.scope,['owner','project'])&&scopesEqual(head.scope,scope)&&Number.isSafeInteger(head.generation)&&head.generation>0&&head.generation===receipts.length&&stableId(head.revisionId)&&hash(head.digest)&&typeof head.text==='string','INTEGRITY_MISMATCH','Invalid stored head.');
+  demand(record(head)&&optionalHash(head,['version','scope','generation','revisionId','text','digest',...(head.version===3?['historyStart']:[])])&&(head.version===1&&head.semanticHash===undefined||(head.version===2||head.version===3)&&validSemanticHash(head.semanticHash))&&record(head.scope)&&exact(head.scope,['owner','project'])&&scopesEqual(head.scope,scope)&&Number.isSafeInteger(head.generation)&&head.generation>0&&head.generation===receipts.length&&stableId(head.revisionId)&&hash(head.digest)&&typeof head.text==='string','INTEGRITY_MISMATCH','Invalid stored head.');
+  demand(head.version!==3||Number.isSafeInteger(head.historyStart)&&head.historyStart!>=1&&head.historyStart!<=head.generation,'INTEGRITY_MISMATCH','Invalid history anchor.');
   const seen=new Set<string>(),revisions=new Set<string>();
   let hasSemanticReceipt=false;
   for(let i=0;i<receipts.length;i++){
@@ -92,7 +93,7 @@ export function planCommit(snapshot:Snapshot,scope:Scope,request:CommitRequest,p
     demand((existing.semanticHash?!!identity&&equalSemanticHash(existing.semanticHash,identity):existing.digest===digest)&&existing.revisionId===prepared.revision.revision_id&&existing.generation===request.expectedGeneration+1,'REPLAY_CONFLICT','Operation ID belongs to another write.');
     return {snapshot,result:{receipt:existing,replayed:true}};
   }
-  demand(snapshot.head?.version!==2||identity!==undefined,'INVALID_OPERATION','Semantic hash required for new writes.');
+  demand((!snapshot.head||snapshot.head.version===1)||identity!==undefined,'INVALID_OPERATION','Semantic hash required for new writes.');
   const generation=snapshot.head?.generation??0;
   demand(generation===request.expectedGeneration,'STALE_GENERATION','Stored revision changed; reload before writing.');
   demand(snapshot.receipts.length<MAX_OPERATIONS,'CAPACITY_EXCEEDED','Local ledger full; no data overwritten.');
