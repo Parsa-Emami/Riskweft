@@ -182,10 +182,10 @@
     },
     {
       "id": "C21",
-      "status": "planned",
+      "status": "blocked",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Three-way merge candidate on isolated stacked branch; C20 verification and cumulative CR-04 required before entry. No runtime acceptance claimed."
     },
     {
       "id": "C22",

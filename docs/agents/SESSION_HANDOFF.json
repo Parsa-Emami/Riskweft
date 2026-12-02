@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "9e2b3ea023711df20fcf64f84c463fadbc2518d4",
-  "scope": "C19 corrected candidate; isolated C20 revision diff candidate prepared on stacked branch; acceptance pending",
+  "scope": "C19 runtime suite passed on equivalent PR tree and code fast-forwarded to main; C20 and independent C21 candidate acceptance pending",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -64,15 +64,23 @@
     "apps/web/src/storage/StoragePanel.tsx",
     "tests/browser/diff.spec.ts",
     "tests/fixtures/riskweft/C20/",
-    "docs/architecture/C20-REVISION-DIFF.md"
+    "docs/architecture/C20-REVISION-DIFF.md",
+    "packages/domain/src/merge.ts",
+    "packages/domain/tests/conflicts.test.ts",
+    "apps/web/src/storage/RevisionMergePanel.tsx",
+    "tests/browser/conflicts.spec.ts",
+    "tests/fixtures/riskweft/C21/",
+    "docs/architecture/C21-REVISION-MERGE.md"
   ],
   "blockers": [
     "Prior build failure addressed in 2871fc3; latest candidate 95e7b26 has no observed completed CI yet.",
     "Full C19 evidence required before C20 entry and cumulative review gate.",
-    "C20 read-only candidate requires actual new build, domain/browser suite and cumulative source review; C19 remains unverified. No C20 evidence is claimed."
+    "C20 read-only candidate requires actual new build, domain/browser suite and cumulative source review; C19 remains unverified. No C20 evidence is claimed.",
+    "C21 requires exact-source CI and verified C20/CR-04. C19 runtime proof on PR merge tree passed; formal source-bound metadata still pending."
   ],
   "next_task": "C19",
   "core_ready": false,
   "candidate_source": "95e7b26c7aacefaecf5e777d7d84ce9a39bebdda",
-  "c20_candidate_base": "53edcec885f9e0876e3daf24aaff1832edba259c"
+  "c20_candidate_base": "53edcec885f9e0876e3daf24aaff1832edba259c",
+  "c21_candidate_base": "fbd562d4b55e5c967ef603339c2fc4a53bfc081a"
 }
