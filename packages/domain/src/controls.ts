@@ -20,8 +20,9 @@ const validControl=(v:unknown):v is Control=>exact(v,['id','version','category',
 const validRequirement=(v:unknown):v is Requirement=>exact(v,['id','description'])&&stableId(v.id)&&text(v.description);
 const validMapping=(v:unknown):v is MitigationMapping=>exact(v,['threatId','mitigationId','revisionId','evidenceDigest','controlId','controlVersion'])&&hash(v.threatId)&&hash(v.mitigationId)&&stableId(v.revisionId)&&hash(v.evidenceDigest)&&stableId(v.controlId)&&integer(v.controlVersion)&&v.controlVersion>0;
 function validCommand(v:unknown):v is Command{
- if(!v||typeof v!=='object'||!('kind' in v))return false;
- switch(v.kind){
+ if(!v||typeof v!=='object'||Object.getPrototypeOf(v)!==Object.prototype||!Object.hasOwn(v,'kind'))return false;
+ const kind=(v as Record<string,unknown>).kind;
+ switch(kind){
  case 'control':return exact(v,['kind','control'])&&validControl(v.control);
  case 'requirement':return exact(v,['kind','requirement'])&&validRequirement(v.requirement);
  case 'remove-control':return exact(v,['kind','id'])&&stableId(v.id);
