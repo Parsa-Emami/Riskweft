@@ -51,10 +51,12 @@
     },
     {
       "id": "C06",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C06.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent runtime workflow, source binding, test collection, signed report integrity and browser integration implemented; CI acceptance pending."
     },
     {
       "id": "C07",

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "license": "Apache-2.0",
+    "contains_real_data": false
+  },
+  "cases": [
+    {
+      "id": "stale",
+      "code": "STALE_GENERATION"
+    },
+    {
+      "id": "duplicate",
+      "code": "REPLAY_CONFLICT"
+    },
+    {
+      "id": "expired",
+      "code": "IDENTITY_EXPIRED"
+    },
+    {
+      "id": "interrupted",
+      "code": "INTERRUPTED"
+    },
+    {
+      "id": "invalid_revision",
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "modified_evidence",
+      "code": "EVIDENCE_INTEGRITY"
+    },
+    {
+      "id": "missing_evidence",
+      "code": "EVIDENCE_MISSING"
+    },
+    {
+      "id": "wrong_signer",
+      "code": "EVIDENCE_SIGNER"
+    },
+    {
+      "id": "wrong_source",
+      "code": "EVIDENCE_SOURCE"
+    }
+  ]
+}

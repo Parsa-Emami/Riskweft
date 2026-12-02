@@ -1,0 +1,49 @@
+import {readdirSync,lstatSync} from 'node:fs';
+import {join} from 'node:path';
+export const groups=[
+  {name:'domain',dir:'tests/domain',pattern:/\.test\.mjs$/,minimum:{'tests/domain/bootstrap.test.mjs':12}},
+  {name:'contracts',dir:'tests/contracts',pattern:/\.test\.mjs$/,minimum:{'tests/contracts/domain-contracts.test.mjs':20,'tests/contracts/runtime-evidence.test.mjs':5}},
+  {name:'storage',dir:'packages/domain/tests',pattern:/\.test\.ts$/,minimum:{'packages/domain/tests/storage.test.ts':7}},
+  {name:'browser',dir:'tests/browser',pattern:/\.spec\.ts$/,minimum:{'tests/browser/engine.spec.ts':6,'tests/browser/storage.spec.ts':7,'tests/browser/runtime-integration.spec.ts':3,'tests/browser/workspace.spec.ts':2}}
+];
+const demand=(ok,message)=>{if(!ok)throw Error(message);};
+export function discover(root,group){
+  const files=[];
+  const scan=dir=>{
+    for(const entry of readdirSync(join(root,dir),{withFileTypes:true})){
+      const path=dir+'/'+entry.name;
+      demand(!lstatSync(join(root,path)).isSymbolicLink(),'Symlink in runtime test directory: '+path);
+      if(entry.isDirectory())scan(path);
+      else if(entry.isFile()&&group.pattern.test(path))files.push(path);
+    }
+  };
+  scan(group.dir);files.sort();
+  demand(files.length>0&&Object.keys(group.minimum).every(path=>files.includes(path)),'Missing required tests: '+group.name);
+  return files;
+}
+export function tapCounts(output,minimum=1){
+  const count=key=>{const rows=[...output.matchAll(new RegExp('^# '+key+' (\\d+)\\s*$','gm'))];demand(rows.length===1,'Missing or ambiguous TAP count: '+key);return Number(rows[0][1]);};
+  const tests=count('tests'),passed=count('pass'),failed=count('fail'),cancelled=count('cancelled'),skipped=count('skipped'),todo=count('todo');
+  demand(tests>=minimum&&passed===tests&&failed===0&&cancelled===0&&skipped===0&&todo===0,'Incomplete or unsuccessful Node test collection.');
+  return {tests,passed,failed,cancelled,skipped,todo};
+}
+export function browserCounts(report,files,minimum){
+  const counts=new Map();
+  function walk(suite,parent=''){
+    const file=suite.file||parent;
+    for(const spec of suite.specs??[]){
+      const name='tests/browser/'+(spec.file||file).replace(/^tests\/browser\//,'');
+      demand(files.includes(name)&&spec.ok===true&&spec.tests?.length===1,'Unexpected browser test or project: '+name);
+      const test=spec.tests[0];
+      demand(test.expectedStatus==='passed'&&test.status==='expected'&&test.results?.length===1&&test.results[0].status==='passed','Browser test skipped, flaky or failed: '+spec.title);
+      counts.set(name,(counts.get(name)??0)+1);
+    }
+    for(const child of suite.suites??[])walk(child,file);
+  }
+  demand(Array.isArray(report.suites)&&report.suites.length>0&&Array.isArray(report.errors)&&report.errors.length===0,'No successful browser collection.');
+  for(const suite of report.suites)walk(suite);
+  for(const file of files)demand((counts.get(file)??0)>=(minimum[file]??1),'Missing browser tests: '+file);
+  const total=[...counts.values()].reduce((a,b)=>a+b,0);
+  demand(report.stats?.expected===total&&report.stats.unexpected===0&&report.stats.flaky===0&&report.stats.skipped===0,'Browser report count mismatch.');
+  return {tests:total,passed:total,files:Object.fromEntries(counts)};
+}

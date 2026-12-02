@@ -1,0 +1,21 @@
+# C06 actual runtime CI
+
+The independent runtime-engine workflow executes on Ubuntu 24.04 x64 with the C02 locked Node/npm/TypeScript/Vite/Playwright versions, SHA-pinned actions, full Git history and a clean cache installation. Chromium is installed through the locked Playwright package and its actual browser version is compared with the package's browser registry. The hosted image and OS package revisions are not immutable; this is not a hermetic build claim. The existing web-foundation, contracts, plan, control-plane and Scorecard workflows are preserved.
+
+Local reproduction from a clean full-history checkout:
+
+```sh
+npm ci --ignore-scripts
+node scripts/verify-resources.mjs --online
+npm run validate:plan
+npm run validate:reviews
+npm run build
+npx --no-install playwright install --with-deps chromium
+npm run test:runtime
+```
+
+The runtime runner verifies exact source bytes and historical C01-C05 source identities, fixture digests and CR-01 linkage. It recursively discovers tracked tests in tests/domain, tests/contracts, packages/domain/tests and tests/browser; missing baseline files, no collected tests, skipped, failed, todo, cancelled, retried or incomplete results fail. The baseline C03-C05 cases remain unchanged; per-file Node TAP counts and browser JSON counts are checked. All browser tests run against the built real application and actual Chromium Worker/IndexedDB. Runtime-integration exercises topology, storage, concurrent writers, stale/duplicate/invalid writes, transaction abort, expiration and reload/reinspection. The actual clone smoke tests setup, launch, Worker execution and persisted head recovery. Expiration is a C05 capability expiry, not a revision timestamp.
+
+Outputs are ignored files in dist/runtime-ci: source inventories, prerequisite and resource reports, per-file TAP, Playwright JSON, clone log, signed evidence envelope and public key. The runner binds exact bytes to SHA-256 and signs the inventory with an ephemeral Ed25519 key generated within the run. Verification uses a separately supplied trusted key and expected source/required artifacts, not a key inside the envelope. Tests reject one-byte modification, missing reports, wrong signer and wrong source. The key is not a release identity, and the public key bundled with the artifact alone cannot establish signer authenticity; GitHub Actions provenance and out-of-band trust are separate. No private signing key is stored or uploaded. C35 handles durable release signing and trust policy. C06 does not authenticate arbitrary historical evidence against an independent external authority; it checks its binding to recorded Git source and previous acceptance records.
+
+No user data, secrets, external providers, PHP/DB changes or server runtime admission. Browser fault injection is controlled, not physical crash or disk exhaustion. Full engine capacity, multi-user authorization, cross-browser support and full clone-to-value remain later gates. A failed run cannot mark C06 verified. Roll back the CI change without clearing browser storage. The source identity excludes evidence files by established convention; Git tree identity and signed inventory additionally bind exact source/evidence bytes.

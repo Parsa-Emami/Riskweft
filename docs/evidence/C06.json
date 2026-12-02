@@ -1,0 +1,13 @@
+{
+  "planning_template": false,
+  "commit_id": "C06",
+  "scope": "Actual engine CI and clean checkout verification",
+  "passed": false,
+  "source_identity": null,
+  "base_commit": "8b573d9b650551a1ee27e82f2df29745a7fecbb0",
+  "commands": [],
+  "results": [],
+  "observed_limitations": [
+    "Independent runtime workflow acceptance pending."
+  ]
+}

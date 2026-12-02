@@ -1,0 +1,42 @@
+name: runtime-engine
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: runtime-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+      - name: Clean locked install
+        run: npm ci --ignore-scripts --cache "${{ runner.temp }}/riskweft-runtime-npm-cache"
+      - name: Verify pinned resources
+        run: node scripts/verify-resources.mjs --online
+      - name: Validate plan and review gates
+        run: npm run validate:plan && npm run validate:reviews
+      - name: Build actual browser engine
+        run: npm run build
+      - name: Install locked Playwright Chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Execute real engine, contracts and provider integration
+        run: npm run test:runtime
+      - name: Upload source-bound runtime reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runtime-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/runtime-ci/
+          retention-days: 14
+          if-no-files-found: error

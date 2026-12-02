@@ -1,6 +1,6 @@
 # Continue RiskWeft
 
-Current: verified C03 browser-local topology bootstrap; full domain workflow pending.
+Current: C04 typed browser-local topology, C05 recoverable local-demo storage, and C06 independent runtime verification workflow; full domain workflow pending.
 
 ```sh
 npm run setup

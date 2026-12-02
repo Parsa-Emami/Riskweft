@@ -1,5 +1,7 @@
 # RiskWeft
 
+[![Runtime engine](https://github.com/Parsa-Emami/Riskweft/actions/workflows/runtime.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/runtime.yml?query=branch%3Amain) · [Engine test guide](docs/engineering/ENGINE_TESTS.md)
+
 [![Source](https://github.com/Parsa-Emami/Riskweft/actions/workflows/contracts.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/contracts.yml?query=branch%3Amain) [![Plan](https://github.com/Parsa-Emami/Riskweft/actions/workflows/plan.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/plan.yml?query=branch%3Amain) [![Web](https://github.com/Parsa-Emami/Riskweft/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/web.yml?query=branch%3Amain) [![API](https://github.com/Parsa-Emami/Riskweft/actions/workflows/backend.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/backend.yml?query=branch%3Amain)
 
 [CI source integrity and dependency updates](docs/engineering/CI_SOURCE_INTEGRITY.md)
