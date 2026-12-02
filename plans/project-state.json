@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "62e53421f1bf36a67c1edc5134dfa7f1df222aa3",
+  "reviewed_commit": "5a54ce17c07c62761a4ca8247bc1f211c3d868f4",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -22,11 +22,12 @@
     "CR-02 cumulative internal source review with resolved critical/high findings in scope",
     "verified C11 component and data-flow editor, safe reference updates, explicit revision identity, 360px keyboard/invalid-state tests and draft recovery fencing",
     "verified C12 canonical diagram projection, draft-only layout, actual pointer pan/drag and keyboard navigation",
-    "verified C13 native accessible entity tables, typed trust boundary commands, keyboard layout, stable focus and 320/360px regression"
+    "verified C13 native accessible entity tables, typed trust boundary commands, keyboard layout, stable focus and 320/360px regression",
+    "verified C14 bounded strict declarative compiler and actual worker with digest attachment"
   ],
-  "engine": "Verified C13 accessible architecture tables and keyboard editing, C12 SVG projection, C10 import, C08 hashing and C09 immutable archive",
-  "next_task": "C14",
+  "engine": "Verified C14 declarative rule compiler and explicit digest attachment; full evaluation pending",
+  "next_task": "C15",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C13_ACCESSIBLE_EDITOR_VERIFIED"
+  "local_engine_status": "C14_RULE_COMPILER_VERIFIED"
 }

@@ -123,12 +123,12 @@
     },
     {
       "id": "C14",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C14.json"
       ],
-      "source_identity": null,
-      "notes": "Bounded declarative rule compiler and local Worker implemented; actual CI acceptance pending."
+      "source_identity": "sha256:5e1ace4e3eb70fb60dd12fef2685c313a17b04c39e627b87497c770281ac7808",
+      "notes": "Verified 5a54ce1: bounded rule compiler, strict syntax, digest, actual worker, cancel/timeout/tamper and draft attachment. 299 distinct tests, six workflows passed."
     },
     {
       "id": "C15",

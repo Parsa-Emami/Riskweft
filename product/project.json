@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C13_ACCESSIBLE_EDITOR_VERIFIED",
+    "engine_status": "C14_RULE_COMPILER_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -117,7 +117,8 @@
       "canvas": "version-1 SVG projection; deterministic layout, pointer/keyboard, pan/zoom/fit",
       "layout_persistence": "draft only; excluded from accepted semantic history",
       "accessible_editor": "native component, flow and trust boundary tables; keyboard editing and layout alternative; shared draft",
-      "accessibility_scope": "Chromium keyboard/DOM accessibility and scoped WCAG 2.2 review; not full AA certification"
+      "accessibility_scope": "Chromium keyboard/DOM accessibility and scoped WCAG 2.2 review; not full AA certification",
+      "rules": "bounded declarative compiler, versioned digest, explicit draft attachment"
     }
   },
   "web_version": "0.0.1",
