@@ -1,3 +1,4 @@
+import {BundlePanel} from './BundlePanel';
 import {useEffect,useRef,useState} from 'react';
 import {LocalAuthority,StorageError,type Session} from '../../../../packages/domain/src/storage.ts';
 import {emptyJournal,reviewRows,canTransition,REVIEW_STATES,type ReviewRequest,type ReviewState,type ReviewRow} from '../../../../packages/domain/src/triage.ts';
@@ -48,6 +49,7 @@ export function Threats({proof,input,packText,epoch,selectFlow}:Props){
     {row.threat&&<><details><summary>Inspect current threat evidence</summary><ThreatInspector threat={row.threat}/></details><button type="button" onClick={()=>selectFlow(row.binding.flowId)}>Locate reviewed flow</button><label>Review decision <select disabled={busy} value={chosen??''} onChange={e=>{setNext(e.target.value as ReviewState);pending.current=null;}}>{allowed.map(s=><option key={s} value={s}>{s==='proposed'?'Reopen as proposed':s}</option>)}</select></label><label>Reviewer rationale <textarea rows={3} maxLength={2048} disabled={busy} value={rationale} onChange={e=>{setRationale(e.target.value);pending.current=null;}}/></label><button type="button" disabled={busy||!chosen||!rationale.trim()} onClick={save}>Record review decision</button></>}
     <h4>Decision history</h4>{row.history.length===0?<p>No recorded decisions.</p>:<ol data-testid="review-timeline">{row.history.map(d=><li key={d.id}><strong>{d.request.state}</strong> · {d.reviewer} · <time dateTime={d.recordedAt}>{d.recordedAt}</time><p>{d.request.rationale}</p><p>Revision {d.request.binding.revisionId} · {d.request.binding.ruleId} v{d.request.binding.ruleVersion}</p><p>Evidence <code>{d.request.binding.evidenceDigest}</code></p><p>Decision <code>{d.id}</code></p></li>)}</ol>}</section>}
     </>}
+    <BundlePanel input={input} packText={packText} proof={proof} epoch={epoch} enabled={enabled} readReviews={async()=>{if(!session.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo reviews.');return adapter.read(session.current);}}/>
     <ControlsPanel proof={proof} input={input} packText={packText} epoch={epoch} selected={selected}/>
   </section>;
 }
