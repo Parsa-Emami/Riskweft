@@ -191,10 +191,10 @@
     },
     {
       "id": "C22",
-      "status": "planned",
+      "status": "blocked",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Portable unsigned report candidate implemented on C21; verified C21 and actual runtime acceptance still required."
     },
     {
       "id": "C23",

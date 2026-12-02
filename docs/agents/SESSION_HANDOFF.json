@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "9e2b3ea023711df20fcf64f84c463fadbc2518d4",
-  "scope": "C19 verified; C20 review corrections and C21 independent candidate",
+  "scope": "C19 verified; CR-04 partial review and corrections; C20/C21/C22 candidates pending exact-source CI",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -231,11 +231,18 @@
     "tests/browser/conflicts.spec.ts",
     "tests/fixtures/riskweft/C21/README.md",
     "tests/fixtures/riskweft/C21/negative.json",
-    "tests/fixtures/riskweft/C21/positive.json"
+    "tests/fixtures/riskweft/C21/positive.json",
+    "packages/domain/src/export.ts",
+    "packages/domain/tests/roundtrip.test.ts",
+    "apps/web/src/pages/BundlePanel.tsx",
+    "tests/browser/bundle.spec.ts",
+    "tests/fixtures/riskweft/C22/",
+    "docs/architecture/C22-PORTABLE-BUNDLE.md"
   ],
   "blockers": [
     "C20 exact-source runtime and mandatory cumulative review outstanding.",
-    "C21 blocked by C20 acceptance and exact-source tests."
+    "C21 blocked by C20 acceptance and exact-source tests.",
+    "C22 requires verified C21, runtime tests and source-bound evidence. Imported unsigned reports never replace accepted authority."
   ],
   "next_task": "C20",
   "core_ready": false,
