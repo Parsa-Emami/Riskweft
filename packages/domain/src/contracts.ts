@@ -28,7 +28,8 @@ type Schema = {type?:string;const?:unknown;enum?:unknown[];oneOf?:Schema[];prope
 const supported = new Set(['$schema','$id','title','description','type','const','enum','oneOf','properties','required','additionalProperties','propertyNames','items','maxItems','uniqueItems','maxProperties','minLength','maxLength','pattern','minimum','maximum']);
 const plain = (v:unknown):v is Record<string,unknown> => v!==null&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
 const safeKey = (key:string) => !['__proto__','prototype','constructor'].includes(key);
-const length = (text:string) => Array.from(text).length;
+const length = (text:string) => { let count=0; for(const character of text){void character;count++;} return count; };
+const dense = (value:unknown[]) => { for(let i=0;i<value.length;i++)if(!Object.hasOwn(value,i))return false;return Object.keys(value).length===value.length; };
 
 export function matchesContract(value:unknown,schema:Schema):boolean {
   if(Object.keys(schema).some(k=>!supported.has(k)))return false;
@@ -41,11 +42,11 @@ export function matchesContract(value:unknown,schema:Schema):boolean {
     case 'string':return typeof value==='string'&&(schema.minLength===undefined||length(value)>=schema.minLength)&&(schema.maxLength===undefined||length(value)<=schema.maxLength)&&(!schema.pattern||new RegExp(schema.pattern,'u').test(value));
     case 'integer':
     case 'number':return typeof value==='number'&&Number.isFinite(value)&&(schema.type!=='integer'||Number.isSafeInteger(value))&&(schema.minimum===undefined||value>=schema.minimum)&&(schema.maximum===undefined||value<=schema.maximum);
-    case 'array':return Array.isArray(value)&&(schema.maxItems===undefined||value.length<=schema.maxItems)&&(!schema.uniqueItems||new Set(value).size===value.length)&&(!schema.items||value.every(x=>matchesContract(x,schema.items!)));
+    case 'array':return Array.isArray(value)&&(schema.maxItems===undefined||value.length<=schema.maxItems)&&dense(value)&&(!schema.uniqueItems||new Set(value).size===value.length)&&(!schema.items||value.every(x=>matchesContract(x,schema.items!)));
     case 'object':{
       if(!plain(value))return false;
       const keys=Object.keys(value);
-      if((schema.maxProperties!==undefined&&keys.length>schema.maxProperties)||!keys.every(safeKey)||!schema.required?.every(k=>Object.hasOwn(value,k))&&schema.required!==undefined)return false;
+      if((schema.maxProperties!==undefined&&keys.length>schema.maxProperties)||!keys.every(safeKey)||(schema.required!==undefined&&!schema.required.every(k=>Object.hasOwn(value,k))))return false;
       for(const k of keys){
         if(schema.propertyNames&&!matchesContract(k,schema.propertyNames))return false;
         const child=schema.properties&&Object.hasOwn(schema.properties,k)?schema.properties[k]:undefined;
@@ -58,11 +59,11 @@ export function matchesContract(value:unknown,schema:Schema):boolean {
     default:return false;
   }
 }
-export const validRevision = (value:unknown):value is ArchitectureRevision => matchesContract(value,inputSchema as Schema);
-export const validRequest = (value:unknown):value is Request => matchesContract(value,requestSchema as Schema);
-export const validLifecycleError = (value:unknown):value is LifecycleError => matchesContract(value,lifecycleSchema as Schema);
+export const validRevision = (value:unknown):value is ArchitectureRevision => matchesContract(value,inputSchema as unknown as Schema);
+export const validRequest = (value:unknown):value is Request => matchesContract(value,requestSchema as unknown as Schema);
+export const validLifecycleError = (value:unknown):value is LifecycleError => matchesContract(value,lifecycleSchema as unknown as Schema);
 export function validResponse(value:unknown):value is Response {
-  if(!matchesContract(value,resultSchema as Schema))return false;
+  if(!matchesContract(value,resultSchema as unknown as Schema))return false;
   const r=value as Response;
   if(r.result.ok&&'projection' in r.result){
     const p=r.result.projection;

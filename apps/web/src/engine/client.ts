@@ -13,7 +13,7 @@ export class EngineClient {
   private update(patch: Partial<EngineState>) { this.state={...this.state,...patch};this.publish(this.state); }
   private clearPending() { if(this.timer!==null)clearTimeout(this.timer);this.timer=null;this.pending=null; }
   private terminate() { this.clearPending();const worker=this.worker;this.worker=null;if(worker){worker.onmessage=null;worker.onerror=null;worker.onmessageerror=null;worker.terminate();} }
-  private fail(code:LifecycleCode,message:string) { this.terminate();const lifecycleError={code,message};if(!validLifecycleError(lifecycleError))throw new Error('Invalid lifecycle error');this.update({phase:'failed',health:null,projection:null,message,lifecycleError}); }
+  private fail(code:LifecycleCode,message:string) { this.terminate();const lifecycleError={code,message};if(!validLifecycleError(lifecycleError)){this.update({phase:'failed',health:null,projection:null,message:'Local worker error contract mismatch.',lifecycleError:{code:'WORKER_PROTOCOL_MISMATCH',message:'Local worker error contract mismatch.'}});return;}this.update({phase:'failed',health:null,projection:null,message,lifecycleError}); }
   start() {
     this.terminate();this.update({phase:'starting',health:null,projection:null,message:'Starting local worker.',lifecycleError:null});
     try {

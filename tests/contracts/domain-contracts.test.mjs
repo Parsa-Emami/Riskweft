@@ -66,3 +66,25 @@ test('typed lifecycle failures are distinct from domain responses',()=>{
   assert.equal(validLifecycleError({code:'CANCELLED',message:'x',extra:true}),false);
   assert.equal(DEADLINE_MS,5000);
 });
+
+test('rejects sparse arrays, unsafe layout keys and nonfinite coordinates',()=>{
+  const sparse=structuredClone(expected);
+  sparse.result.projection.component_ids=new Array(2);
+  assert.equal(validResponse(sparse),false);
+  const malformed=structuredClone(positive);
+  malformed.layout=JSON.parse('{"__proto__":{"x":1,"y":1}}');
+  assert.equal(validRevision(malformed),false);
+  malformed.layout={api:{x:Infinity,y:0}};
+  assert.equal(validRevision(malformed),false);
+});
+test('limits and schema version constants are aligned with the active engine',async()=>{
+  const input=JSON.parse(await readFile(new URL('../../contracts/input.schema.json',import.meta.url)));
+  const limits=JSON.parse(await readFile(new URL('../../contracts/limits.json',import.meta.url)));
+  assert.equal(input.properties.schema_version.const,limits.schema_version);
+  assert.equal(input.properties.components.maxItems,LIMITS.components);
+  assert.equal(input.properties.flows.maxItems,LIMITS.flows);
+  assert.equal(input.properties.trust_boundaries.maxItems,LIMITS.boundaries);
+  assert.equal(input.properties.layout.maxProperties,limits.max_layout_entries);
+  assert.equal(limits.max_revision_bytes,MAX_REVISION_BYTES);
+  assert.equal(limits.concurrent_requests,1);
+});
