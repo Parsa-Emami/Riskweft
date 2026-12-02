@@ -60,10 +60,12 @@
     },
     {
       "id": "C07",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C07.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Typed immutable model and Worker/storage regressions implemented; CI pending."
     },
     {
       "id": "C08",

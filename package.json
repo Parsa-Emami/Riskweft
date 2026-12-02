@@ -25,11 +25,12 @@
     "plan": "node scripts/roadmap.mjs",
     "release:check": "node scripts/roadmap.mjs release-check",
     "test:clone": "node scripts/clone-smoke.mjs",
-    "test:domain": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/storage.test.ts && playwright test tests/browser/engine.spec.ts tests/browser/storage.spec.ts tests/browser/runtime-integration.spec.ts",
+    "test:domain": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/*.test.ts && playwright test tests/browser/engine.spec.ts tests/browser/storage.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/model.spec.ts",
     "validate:reviews": "node scripts/verify-review-gates.mjs",
     "test:contracts": "node --test tests/contracts/*.test.mjs",
     "test:storage": "node --test packages/domain/tests/storage.test.ts && playwright test tests/browser/storage.spec.ts",
-    "test:runtime": "node scripts/verify-runtime.mjs"
+    "test:runtime": "node scripts/verify-runtime.mjs",
+    "test:model": "node --test packages/domain/tests/model.test.ts && playwright test tests/browser/model.spec.ts"
   },
   "dependencies": {
     "react": "19.3.1",

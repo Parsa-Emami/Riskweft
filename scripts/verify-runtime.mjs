@@ -34,7 +34,7 @@ try{
   const source=lastJSON(run('python3',['scripts/verify_ci_source.py','--output','dist/runtime-ci/source-before.json'],'source-before.log'));
   demand(source.passed&&source.commit===head&&source.git_tree===tree,'Source verifier mismatch.');
   const prereqs=lastJSON(run('python3',['scripts/verify_runtime_prerequisites.py'],'prerequisites.json'));
-  demand(prereqs.passed&&prereqs.phases.length===5&&prereqs.review==='CR-01','Prerequisite proof missing.');
+  demand(prereqs.passed&&prereqs.phases.length===6&&prereqs.review==='CR-01','Prerequisite proof missing.');
   run('node',['scripts/roadmap.mjs','validate'],'plan.log');
   const resources=lastJSON(run('node',['scripts/verify-resources.mjs'],'resources.json'));
   const fixtureDir='tests/fixtures/riskweft/C06/';

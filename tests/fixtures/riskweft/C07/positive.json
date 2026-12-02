@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project_id": "project-c03",
+  "revision_id": "architecture-c07",
+  "components": [
+    {
+      "id": "client",
+      "kind": "external-actor",
+      "boundary_id": null,
+      "name": "Synthetic client"
+    },
+    {
+      "id": "api",
+      "kind": "process",
+      "boundary_id": "service",
+      "owner": "demo-team"
+    },
+    {
+      "id": "store",
+      "kind": "data-store",
+      "boundary_id": "storage"
+    },
+    {
+      "id": "worker",
+      "kind": "process",
+      "boundary_id": "service"
+    },
+    {
+      "id": "peer",
+      "kind": "external-actor",
+      "boundary_id": null
+    }
+  ],
+  "flows": [
+    {
+      "id": "request",
+      "source_id": "client",
+      "target_id": "api",
+      "protocol": "HTTPS",
+      "authentication": "verified-client",
+      "data_classification": "synthetic"
+    },
+    {
+      "id": "persist",
+      "source_id": "api",
+      "target_id": "store"
+    },
+    {
+      "id": "internal",
+      "source_id": "api",
+      "target_id": "worker"
+    },
+    {
+      "id": "external",
+      "source_id": "client",
+      "target_id": "peer"
+    },
+    {
+      "id": "self",
+      "source_id": "worker",
+      "target_id": "worker"
+    },
+    {
+      "id": "return",
+      "source_id": "store",
+      "target_id": "client"
+    }
+  ],
+  "trust_boundaries": [
+    {
+      "id": "service",
+      "owner": "demo-team"
+    },
+    {
+      "id": "storage"
+    },
+    {
+      "id": "empty"
+    }
+  ],
+  "layout": {
+    "api": {
+      "x": 20,
+      "y": 40
+    },
+    "client": {
+      "x": 0,
+      "y": 0
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "contains_real_data": false,
+  "cases": [
+    {
+      "id": "duplicate_component",
+      "path": [
+        "components",
+        1,
+        "id"
+      ],
+      "value": "client",
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "duplicate_flow",
+      "path": [
+        "flows",
+        1,
+        "id"
+      ],
+      "value": "request",
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "duplicate_boundary",
+      "path": [
+        "trust_boundaries",
+        1,
+        "id"
+      ],
+      "value": "service",
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "missing_source",
+      "path": [
+        "flows",
+        0,
+        "source_id"
+      ],
+      "value": "missing",
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "missing_target",
+      "path": [
+        "flows",
+        0,
+        "target_id"
+      ],
+      "value": "missing",
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "wrong_boundary",
+      "path": [
+        "components",
+        1,
+        "boundary_id"
+      ],
+      "value": "missing",
+      "code": "UNKNOWN_BOUNDARY"
+    },
+    {
+      "id": "boundary_is_not_component",
+      "path": [
+        "flows",
+        0,
+        "target_id"
+      ],
+      "value": "service",
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "wrong_kind",
+      "path": [
+        "components",
+        0,
+        "kind"
+      ],
+      "value": "unrecognized",
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "wrong_version",
+      "path": [
+        "schema_version"
+      ],
+      "value": 99,
+      "code": "UNSUPPORTED_VERSION"
+    },
+    {
+      "id": "malformed_collection",
+      "path": [
+        "flows"
+      ],
+      "value": null,
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "unsafe_id",
+      "path": [
+        "components",
+        0,
+        "id"
+      ],
+      "value": "../client",
+      "code": "INVALID_REVISION"
+    }
+  ]
+}

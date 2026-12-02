@@ -1,0 +1,34 @@
+{
+  "project_id": "project-c03",
+  "revision_id": "architecture-c07",
+  "component_ids": [
+    "api",
+    "client",
+    "peer",
+    "store",
+    "worker"
+  ],
+  "flow_ids": [
+    "external",
+    "internal",
+    "persist",
+    "request",
+    "return",
+    "self"
+  ],
+  "boundary_ids": [
+    "empty",
+    "service",
+    "storage"
+  ],
+  "crossing_flow_ids": [
+    "persist",
+    "request",
+    "return"
+  ],
+  "counts": {
+    "components": 5,
+    "flows": 6,
+    "boundaries": 3
+  }
+}

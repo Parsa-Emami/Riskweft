@@ -21,3 +21,5 @@ Outputs are ignored files in dist/runtime-ci: source inventories, prerequisite a
 No user data, secrets, external providers, PHP/DB changes or server runtime admission. Browser fault injection is controlled, not physical crash or disk exhaustion. Full engine capacity, multi-user authorization, cross-browser support and full clone-to-value remain later gates. A failed run cannot mark C06 verified. Roll back the CI change without clearing browser storage. The source identity excludes evidence files by established convention; Git tree identity and signed inventory additionally bind exact source/evidence bytes.
 
 The generated web project view is derived from committed product/plan inputs on every build; its exact output path is ignored and no longer tracked. This prevents a build from dirtying the tested source while keeping the committed inputs under full integrity verification.
+
+C07 extends runtime discovery to require the model tests and browser integration; historical source verification now includes C06. Run `npm run test:model` after building and installing Chromium.

@@ -12,7 +12,7 @@ def verify(root):
     progress = json.loads((root / 'plans/progress.json').read_text())
     phases = {row['id']: row for row in progress['commits']}
     checked = []
-    for number in range(1, 6):
+    for number in range(1, 7):
         phase = f'C{number:02d}'
         row = phases.get(phase, {})
         path = f'docs/evidence/{phase}.json'
@@ -34,7 +34,7 @@ def verify(root):
         checked.append({'id': phase, 'commit': revision, 'tree': tree, 'source_identity': identity, 'fixtures': len(fixtures)})
     review = json.loads((root / 'docs/reviews/C05.json').read_text())
     require(review.get('passed') is True and review.get('review_id') == 'CR-01' and review.get('commit_id') == 'C05', 'CR-01 missing')
-    require(review.get('reviewed_git_commit') == checked[-1]['commit'] and review.get('source_identity') == checked[-1]['source_identity'], 'CR-01 source mismatch')
+    require(review.get('reviewed_git_commit') == checked[4]['commit'] and review.get('source_identity') == checked[4]['source_identity'], 'CR-01 source mismatch')
     require(review.get('critical_high_unresolved') == 0 and all(f.get('status') == 'resolved' for f in review.get('findings', []) if f.get('severity') in ('critical', 'high')), 'CR-01 unresolved findings')
     return {'scope': 'C06 historical prerequisite source binding', 'passed': True, 'phases': checked, 'review': 'CR-01'}
 
