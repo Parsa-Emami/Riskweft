@@ -1,43 +1,213 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "RiskWeft result planning draft",
+  "$id": "urn:parsa:riskweft:result:1",
+  "title": "Correlated worker response v1",
   "type": "object",
-  "additionalProperties": false,
   "properties": {
-    "schema_version": {
-      "const": "0"
+    "protocol": {
+      "const": 1
     },
-    "status": {
-      "enum": [
-        "complete",
-        "partial",
-        "failed",
-        "unverified"
-      ]
-    },
-    "input_digest": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
-    },
-    "engine_version": {
-      "type": "string"
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
     },
     "result": {
-      "type": "object"
-    },
-    "warnings": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "const": true
+            },
+            "health": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "0.0.4"
+                },
+                "protocol": {
+                  "const": 1
+                },
+                "capability": {
+                  "const": "topology-inspection"
+                },
+                "coreReady": {
+                  "const": false
+                }
+              },
+              "required": [
+                "version",
+                "protocol",
+                "capability",
+                "coreReady"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ok",
+            "health"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "const": true
+            },
+            "projection": {
+              "type": "object",
+              "properties": {
+                "project_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "revision_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "component_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "maxItems": 200,
+                  "uniqueItems": true
+                },
+                "flow_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "maxItems": 500,
+                  "uniqueItems": true
+                },
+                "boundary_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "maxItems": 200,
+                  "uniqueItems": true
+                },
+                "crossing_flow_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "maxItems": 500,
+                  "uniqueItems": true
+                },
+                "counts": {
+                  "type": "object",
+                  "properties": {
+                    "components": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 200
+                    },
+                    "flows": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 500
+                    },
+                    "boundaries": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 200
+                    }
+                  },
+                  "required": [
+                    "components",
+                    "flows",
+                    "boundaries"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "project_id",
+                "revision_id",
+                "component_ids",
+                "flow_ids",
+                "boundary_ids",
+                "crossing_flow_ids",
+                "counts"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ok",
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "const": false
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "INVALID_REQUEST",
+                    "INVALID_JSON",
+                    "INPUT_TOO_LARGE",
+                    "UNSUPPORTED_VERSION",
+                    "INVALID_REVISION",
+                    "DUPLICATE_ID",
+                    "UNKNOWN_COMPONENT",
+                    "UNKNOWN_BOUNDARY"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ok",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
     }
   },
   "required": [
-    "schema_version",
-    "status",
-    "input_digest",
-    "engine_version",
-    "result",
-    "warnings"
-  ]
+    "protocol",
+    "id",
+    "result"
+  ],
+  "additionalProperties": false
 }

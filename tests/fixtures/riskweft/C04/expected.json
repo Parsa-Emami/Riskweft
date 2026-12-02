@@ -1,0 +1,29 @@
+{
+  "protocol": 1,
+  "id": 10,
+  "result": {
+    "ok": true,
+    "projection": {
+      "project_id": "project-c04",
+      "revision_id": "revision-c04",
+      "component_ids": [
+        "api",
+        "client"
+      ],
+      "flow_ids": [
+        "request"
+      ],
+      "boundary_ids": [
+        "service"
+      ],
+      "crossing_flow_ids": [
+        "request"
+      ],
+      "counts": {
+        "components": 2,
+        "flows": 1,
+        "boundaries": 1
+      }
+    }
+  }
+}

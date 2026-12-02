@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parsa:riskweft:lifecycle:1",
+  "title": "Local engine lifecycle error v1",
+  "type": "object",
+  "properties": {
+    "code": {
+      "enum": [
+        "WORKER_UNAVAILABLE",
+        "WORKER_CRASHED",
+        "WORKER_DECODE_ERROR",
+        "WORKER_REQUEST_FAILED",
+        "WORKER_PROTOCOL_MISMATCH",
+        "DEADLINE_EXCEEDED",
+        "CANCELLED"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ],
+  "additionalProperties": false
+}

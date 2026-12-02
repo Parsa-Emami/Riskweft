@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "project_id": "project-c04",
+  "revision_id": "revision-c04",
+  "components": [
+    {
+      "id": "client",
+      "kind": "external-actor",
+      "boundary_id": null,
+      "name": "Synthetic client",
+      "owner": "external"
+    },
+    {
+      "id": "api",
+      "kind": "process",
+      "boundary_id": "service",
+      "name": "Synthetic API",
+      "owner": "example"
+    }
+  ],
+  "flows": [
+    {
+      "id": "request",
+      "source_id": "client",
+      "target_id": "api",
+      "protocol": "HTTPS",
+      "authentication": "none",
+      "data_classification": "synthetic"
+    }
+  ],
+  "trust_boundaries": [
+    {
+      "id": "service",
+      "name": "Service",
+      "owner": "example"
+    }
+  ],
+  "layout": {
+    "client": {
+      "x": 0,
+      "y": 0
+    },
+    "api": {
+      "x": 100,
+      "y": 100
+    }
+  }
+}

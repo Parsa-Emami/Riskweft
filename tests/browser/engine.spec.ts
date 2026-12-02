@@ -8,7 +8,7 @@ test('real browser worker version, typed topology, negative input, termination a
   await page.goto('/');
   const panel=page.getByRole('region',{name:'Local engine'});
   await expect(panel.getByTestId('engine-state')).toContainText('ready:');
-  await expect(panel.getByTestId('engine-version')).toContainText('0.0.3');
+  await expect(panel.getByTestId('engine-version')).toContainText('0.0.4');
   await panel.getByRole('button',{name:'Inspect revision'}).click();
   const result=panel.getByTestId('topology-result');
   await expect(result).toContainText('3 components · 2 flows · 1 boundaries');
@@ -61,7 +61,7 @@ test('stalled worker request can be cancelled and a new worker completes real in
   const workerAsset=/\/assets\/worker-[^/]+\.js(?:\?.*)?$/;
   const workers:import('@playwright/test').Worker[]=[];
   page.on('worker',worker=>workers.push(worker));
-  await context.route(workerAsset,route=>route.fulfill({status:200,contentType:'text/javascript',body:'self.onmessage=e=>{if(e.data.operation==="health")self.postMessage({protocol:1,id:e.data.id,result:{ok:true,health:{version:"0.0.3",protocol:1,capability:"topology-inspection",coreReady:false}}});};'}));
+  await context.route(workerAsset,route=>route.fulfill({status:200,contentType:'text/javascript',body:'self.onmessage=e=>{if(e.data.operation==="health")self.postMessage({protocol:1,id:e.data.id,result:{ok:true,health:{version:"0.0.4",protocol:1,capability:"topology-inspection",coreReady:false}}});};'}));
   await page.goto('/');
   const panel=page.getByRole('region',{name:'Local engine'});
   await expect(panel.getByTestId('engine-state')).toContainText('ready:');
@@ -72,6 +72,7 @@ test('stalled worker request can be cancelled and a new worker completes real in
   await expect.poll(()=>closed).toBe(true);
   await expect(panel.getByTestId('engine-state')).toContainText('stopped:');
   await expect(panel.getByTestId('topology-result')).toHaveCount(0);
+  await expect(panel.getByTestId('engine-error-code')).toHaveText('CANCELLED');
   await context.unroute(workerAsset);
   await panel.getByRole('button',{name:'Start engine'}).click();
   await expect(panel.getByTestId('engine-state')).toContainText('ready:');
@@ -84,8 +85,32 @@ test('nonresponding worker expires its startup deadline and can be restarted',as
   await page.goto('/');
   const panel=page.getByRole('region',{name:'Local engine'});
   await expect(panel.getByTestId('engine-state')).toContainText('deadline exceeded',{timeout:8000});
+  await expect(panel.getByTestId('engine-error-code')).toHaveText('DEADLINE_EXCEEDED');
   await expect(panel.getByRole('button',{name:'Inspect revision'})).toBeDisabled();
   await context.unroute(workerAsset);
   await panel.getByRole('button',{name:'Start engine'}).click();
   await expect(panel.getByTestId('engine-state')).toContainText('ready:');
+});
+
+test('versioned input and strict response validation remain effective in actual browser',async({page,context})=>{
+  await page.goto('/');
+  const panel=page.getByRole('region',{name:'Local engine'});
+  await expect(panel.getByTestId('engine-state')).toContainText('ready:');
+  const invalid={...positive,schema_version:2};
+  await panel.getByLabel('Bootstrap architecture revision JSON').fill(JSON.stringify(invalid));
+  await panel.getByRole('button',{name:'Inspect revision'}).click();
+  await expect(panel.getByTestId('engine-state')).toContainText('UNSUPPORTED_VERSION');
+  await panel.getByRole('button',{name:'Load synthetic revision'}).click();
+  await panel.getByRole('button',{name:'Inspect revision'}).click();
+  await expect(panel.getByTestId('topology-result')).toContainText('Crossing flows: request');
+  await panel.getByRole('button',{name:'Stop engine'}).click();
+  const asset=/\/assets\/worker-[^/]+\.js(?:\?.*)?$/;
+  await context.route(asset,route=>route.fulfill({status:200,contentType:'text/javascript',body:'self.onmessage=e=>self.postMessage({protocol:1,id:e.data.id,result:{ok:true,health:{version:"0.0.4",protocol:1,capability:"topology-inspection",coreReady:false},unexpected:true}});'}));
+  await panel.getByRole('button',{name:'Start engine'}).click();
+  await expect(panel.getByTestId('engine-error-code')).toHaveText('WORKER_PROTOCOL_MISMATCH');
+  await context.unroute(asset);
+  await panel.getByRole('button',{name:'Start engine'}).click();
+  await expect(panel.getByTestId('engine-state')).toContainText('ready:');
+  await panel.getByRole('button',{name:'Inspect revision'}).click();
+  await expect(panel.getByTestId('topology-result')).toContainText('Crossing flows: request');
 });

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { EngineClient, type EngineState } from './client';
 import sample from '../../../../tests/fixtures/riskweft/C03/positive.json';
 
-const initial: EngineState = {phase:'stopped',health:null,projection:null,message:'Local worker stopped.'};
+const initial: EngineState = {phase:'stopped',health:null,projection:null,message:'Local worker stopped.',lifecycleError:null};
 export function EnginePanel() {
   const [state,setState]=useState<EngineState>(initial);
   const [input,setInput]=useState(JSON.stringify(sample,null,2));
@@ -12,10 +12,11 @@ export function EnginePanel() {
     return()=>{engine.dispose();client.current=null;};
   },[]);
   return <section className="panel" aria-label="Local engine">
-    <div className="eyebrow">Browser-local runtime · C03</div>
+    <div className="eyebrow">Browser-local runtime · C04</div>
     <h2>Architecture topology inspection</h2>
-    <p>Run the local TypeScript worker on a bounded bootstrap revision. This is not a security assessment or persistent import.</p>
+    <p>Run the local TypeScript worker on a bounded version 1 architecture revision. This is not a security assessment or persistent import.</p>
     <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>
+    {state.lifecycleError&&<p className="muted" data-testid="engine-error-code">{state.lifecycleError.code}</p>}
     {state.health&&<p data-testid="engine-version" className="muted">Engine {state.health.version} · protocol {state.health.protocol} · core not ready</p>}
     <div className="filters"><button type="button" onClick={()=>client.current?.start()} disabled={state.phase==='starting'||state.phase==='inspecting'||state.phase==='ready'}>Start engine</button><button type="button" onClick={()=>client.current?.stop()} disabled={state.phase==='stopped'}>Stop engine</button></div>
     <label htmlFor="engine-input">Bootstrap architecture revision JSON</label>

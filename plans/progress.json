@@ -33,10 +33,12 @@
     },
     {
       "id": "C04",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C04.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Typed runtime schemas, validators and regression tests implemented; awaiting actual CI."
     },
     {
       "id": "C05",

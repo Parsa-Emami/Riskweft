@@ -17,7 +17,8 @@
     "skipLibCheck": true,
     "types": [
       "vite/client"
-    ]
+    ],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "apps/web/src",

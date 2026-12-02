@@ -7,7 +7,7 @@ const dir=new URL('../fixtures/riskweft/C03/',import.meta.url);
 const raw=await Promise.all(['positive.json','expected.json','negative.json','README.md'].map(name=>readFile(new URL(name,dir))));
 const [positive,expected,negative]=raw.slice(0,3).map(bytes=>JSON.parse(bytes));
 test('C03 real domain version, protocol and positive topology',()=>{
-  assert.deepEqual(health(),{version:'0.0.3',protocol:1,capability:'topology-inspection',coreReady:false});
+  assert.deepEqual(health(),{version:'0.0.4',protocol:1,capability:'topology-inspection',coreReady:false});
   assert.deepEqual(inspectRevision(JSON.stringify(positive)),{ok:true,projection:expected});
   console.log(JSON.stringify({scope:'C03 topology bootstrap',fixture_sha256:Object.fromEntries(['positive.json','expected.json','negative.json','README.md'].map((name,i)=>['tests/fixtures/riskweft/C03/'+name,createHash('sha256').update(raw[i]).digest('hex')])),health:health(),projection:expected}));
 });

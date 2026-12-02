@@ -1,0 +1,13 @@
+{
+  "planning_template": false,
+  "commit_id": "C04",
+  "scope": "Typed versioned architecture and worker contracts",
+  "passed": false,
+  "source_identity": null,
+  "base_commit": "1dfc9da2a041aed9d9a35a62ccc038e29f605f13",
+  "commands": [],
+  "results": [],
+  "observed_limitations": [
+    "Actual CI acceptance pending."
+  ]
+}

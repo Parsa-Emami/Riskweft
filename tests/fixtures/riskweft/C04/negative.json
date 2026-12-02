@@ -1,0 +1,108 @@
+{
+  "license": "Apache-2.0",
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "future-version",
+      "path": [
+        "schema_version"
+      ],
+      "value": 2,
+      "code": "UNSUPPORTED_VERSION"
+    },
+    {
+      "id": "string-version",
+      "path": [
+        "schema_version"
+      ],
+      "value": "1",
+      "code": "UNSUPPORTED_VERSION"
+    },
+    {
+      "id": "invalid-id",
+      "path": [
+        "project_id"
+      ],
+      "value": "bad/id",
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "unknown-field",
+      "path": [
+        "unexpected"
+      ],
+      "value": true,
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "bad-owner",
+      "path": [
+        "components",
+        0,
+        "owner"
+      ],
+      "value": {
+        "name": "x"
+      },
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "bad-layout",
+      "path": [
+        "layout",
+        "client",
+        "x"
+      ],
+      "value": "0",
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "unknown-component",
+      "path": [
+        "flows",
+        0,
+        "target_id"
+      ],
+      "value": "missing",
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "duplicate-id",
+      "path": [
+        "components",
+        1,
+        "id"
+      ],
+      "value": "client",
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "unknown-boundary",
+      "path": [
+        "components",
+        1,
+        "boundary_id"
+      ],
+      "value": "missing",
+      "code": "UNKNOWN_BOUNDARY"
+    },
+    {
+      "id": "bad-digest",
+      "path": [
+        "rule_pack_digest"
+      ],
+      "value": "latest",
+      "code": "INVALID_REVISION"
+    },
+    {
+      "id": "bad-protocol",
+      "path": [
+        "flows",
+        0,
+        "protocol"
+      ],
+      "value": 42,
+      "code": "INVALID_REVISION"
+    }
+  ]
+}

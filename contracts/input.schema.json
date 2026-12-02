@@ -1,52 +1,196 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:parsa:riskweft:input:0",
-  "title": "architecture-revision planning draft",
+  "$id": "urn:parsa:riskweft:input:1",
+  "title": "Architecture revision v1",
   "type": "object",
-  "additionalProperties": false,
   "properties": {
+    "schema_version": {
+      "const": 1
+    },
     "project_id": {
       "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
       "minLength": 1,
-      "maxLength": 128
+      "maxLength": 64
     },
     "revision_id": {
       "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
       "minLength": 1,
-      "maxLength": 128
+      "maxLength": 64
     },
     "components": {
       "type": "array",
-      "maxItems": 100000,
       "items": {
-        "type": "object"
-      }
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "kind": {
+            "enum": [
+              "external-actor",
+              "process",
+              "data-store"
+            ]
+          },
+          "boundary_id": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "boundary_id"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200
     },
     "flows": {
       "type": "array",
-      "maxItems": 100000,
       "items": {
-        "type": "object"
-      }
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "target_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "protocol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "authentication": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "data_classification": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id",
+          "source_id",
+          "target_id"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 500
     },
     "trust_boundaries": {
       "type": "array",
-      "maxItems": 100000,
       "items": {
-        "type": "object"
-      }
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200
     },
     "rule_pack_digest": {
       "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "layout": {
+      "type": "object",
+      "maxProperties": 900,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          },
+          "y": {
+            "type": "number",
+            "minimum": -1000000,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
+    "schema_version",
     "project_id",
     "revision_id",
     "components",
     "flows",
-    "trust_boundaries",
-    "rule_pack_digest"
-  ]
+    "trust_boundaries"
+  ],
+  "additionalProperties": false
 }
