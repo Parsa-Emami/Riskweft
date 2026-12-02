@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "ac966f1821b02c96f7203d2e85f0d817b04b8631",
+  "reviewed_commit": "006a7111e29da3a94ac251be14820ad34f829eec",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -14,11 +14,12 @@
     "verified C04 exact schema-backed architecture revision and worker protocol with typed lifecycle errors",
     "verified C05 bounded IndexedDB atomic head and operation ledger, actual reload/abort/replay recovery and controlled quota failures",
     "CR-01 cumulative source review with resolved critical/high findings in scope",
-    "verified C06 independent runtime CI with clean checkout, real provider integration and source-bound artifact"
+    "verified C06 independent runtime CI with clean checkout, real provider integration and source-bound artifact",
+    "verified C07 immutable typed entity model, directed flows and boundary membership/crossing validation in Worker and storage"
   ],
-  "engine": "Verified C04 typed v1 browser-local topology engine and C05 recoverable local-demo current head; optional Laravel remains independent",
-  "next_task": "C07",
+  "engine": "Verified C07 typed immutable architecture model and topology Worker with bounded C05 local-demo storage; optional Laravel independent",
+  "next_task": "C08",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C06_RUNTIME_CI_VERIFIED"
+  "local_engine_status": "C07_ARCHITECTURE_MODEL_VERIFIED"
 }

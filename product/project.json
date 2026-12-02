@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C06_RUNTIME_CI_VERIFIED",
+    "engine_status": "C07_ARCHITECTURE_MODEL_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -105,7 +105,8 @@
       "contract_version": 1,
       "storage_scope": "project-c03",
       "storage_private_auth": false,
-      "storage_max_receipts": 64
+      "storage_max_receipts": 64,
+      "model": "immutable typed v1 entities and boundary topology"
     }
   },
   "web_version": "0.0.1",

@@ -60,12 +60,12 @@
     },
     {
       "id": "C07",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C07.json"
       ],
-      "source_identity": null,
-      "notes": "Typed immutable model and Worker/storage regressions implemented; CI pending."
+      "source_identity": "sha256:be88981bcff4c13bf410da7073f64c8a857484b1f7b9b6b417bcce41c9719819",
+      "notes": "Verified on 006a711: immutable typed architecture model, 18 model tests and 2 browser integration cases, 11 negative fixtures preserve accepted head; 140 distinct tests and all six workflows passed."
     },
     {
       "id": "C08",
