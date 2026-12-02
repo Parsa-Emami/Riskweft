@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C14_RULE_COMPILER_VERIFIED",
+    "engine_status": "C15_CONTEXTUAL_STRIDE_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -118,7 +118,10 @@
       "layout_persistence": "draft only; excluded from accepted semantic history",
       "accessible_editor": "native component, flow and trust boundary tables; keyboard editing and layout alternative; shared draft",
       "accessibility_scope": "Chromium keyboard/DOM accessibility and scoped WCAG 2.2 review; not full AA certification",
-      "rules": "bounded declarative compiler, versioned digest, explicit draft attachment"
+      "rules": "bounded declarative compiler, versioned digest, explicit draft attachment",
+      "stride": "eight versioned contextual rules across six categories; per-rule fixtures and selected-flow preview only",
+      "stride_pack_digest": "f59015e1204393e1a643308f9fc5991bdeab6de398200afd5516a4e9252eee3d",
+      "stride_full_evaluation": false
     }
   },
   "web_version": "0.0.1",

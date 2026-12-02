@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "5a54ce17c07c62761a4ca8247bc1f211c3d868f4",
+  "reviewed_commit": "8133066ad4043e17481b9c2a6c515ba873672fd4",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -23,11 +23,13 @@
     "verified C11 component and data-flow editor, safe reference updates, explicit revision identity, 360px keyboard/invalid-state tests and draft recovery fencing",
     "verified C12 canonical diagram projection, draft-only layout, actual pointer pan/drag and keyboard navigation",
     "verified C13 native accessible entity tables, typed trust boundary commands, keyboard layout, stable focus and 320/360px regression",
-    "verified C14 bounded strict declarative compiler and actual worker with digest attachment"
+    "verified C14 bounded strict declarative compiler and actual worker with digest attachment",
+    "verified C15 eight contextual STRIDE rules with per-rule positive/negative fixtures, digest-bound single-flow Worker and explained outcomes",
+    "CR-03 cumulative focused source review with resolved high findings in scope and captured-input Worker hardening"
   ],
-  "engine": "Verified C14 declarative rule compiler and explicit digest attachment; full evaluation pending",
-  "next_task": "C15",
+  "engine": "Verified C15 contextual STRIDE pack and single-flow preview, C14 compiler, typed architecture, canonical hashing, immutable storage and accessible editing; full evaluation pending",
+  "next_task": "C16",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C14_RULE_COMPILER_VERIFIED"
+  "local_engine_status": "C15_CONTEXTUAL_STRIDE_VERIFIED"
 }

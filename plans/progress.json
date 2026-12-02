@@ -132,12 +132,12 @@
     },
     {
       "id": "C15",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C15.json"
       ],
-      "source_identity": null,
-      "notes": "Bundled contextual STRIDE rules, single-flow Worker inspection and cumulative review hardening; CI and CR-03 acceptance pending."
+      "source_identity": "sha256:54762f927f5d721c2beb16f5d5d99bd5e0bd81e8428461c36c27024ab3c6ee0a",
+      "notes": "Verified 8133066: eight contextual STRIDE rules, all per-rule fixtures, real single-flow Worker preview, CR-03 focused cumulative review and captured-input hardening. 330 distinct tests, six workflows passed. Full evaluation remains C16."
     },
     {
       "id": "C16",
