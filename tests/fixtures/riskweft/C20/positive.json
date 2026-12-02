@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "first": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "diff-base",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": "service",
+        "name": "Public API"
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api",
+        "authentication": "none"
+      },
+      {
+        "id": "persist",
+        "source_id": "api",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "client": {
+        "x": 10,
+        "y": 30
+      },
+      "api": {
+        "x": 100,
+        "y": 30
+      }
+    },
+    "rule_pack_digest": "f59015e1204393e1a643308f9fc5991bdeab6de398200afd5516a4e9252eee3d"
+  },
+  "second": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "diff-target",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": null,
+        "name": "Gateway"
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api",
+        "authentication": "verified-client"
+      },
+      {
+        "id": "persist",
+        "source_id": "api",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "client": {
+        "x": 50,
+        "y": 80
+      },
+      "api": {
+        "x": 110,
+        "y": 50
+      }
+    },
+    "rule_pack_digest": "f59015e1204393e1a643308f9fc5991bdeab6de398200afd5516a4e9252eee3d"
+  },
+  "expected": {
+    "renamed": 1,
+    "modified": 2,
+    "added": 0,
+    "removed": 0
+  }
+}
