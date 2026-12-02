@@ -1,4 +1,4 @@
-import { readFile, mkdtemp, rm, writeFile, stat } from 'node:fs/promises';
+import { readFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -23,15 +23,16 @@ export function verifyChecksum(bytes,wanted,algorithm='sha256'){
   const actual=algorithm==='sha512'?'sha512-'+digest(bytes,'sha512','base64'):digest(bytes);
   check(actual===wanted,'Artifact checksum mismatch');return actual;
 }
-export function validateResources(t,p,l,c,{collect=false,platform={os:process.platform,arch:process.arch,libc:process.report.getReport().header.glibcVersionRuntime?'glibc':'other'}}={}){
+export function validateResources(t,p,l,c,{platform={os:process.platform,arch:process.arch,libc:process.report.getReport().header.glibcVersionRuntime?'glibc':'other'}}={}){
   check(t.schema_version===2&&t.project==='RiskWeft','Unsupported resource lock schema');
-  check(collect?t.status==='collecting_official_pins'||t.status==='locked':t.status==='locked','Resource pins not finalized');
+  check(t.status==='locked','Resource pins not finalized');
   check(equal(t.platform,{os:'linux',arch:'x64',libc:'glibc'})&&equal(platform,t.platform),'Unsupported mandatory platform');
   const n=t.runtime.node,m=t.runtime.npm;
   check(exact(n.version)&&exact(m.version)&&p.packageManager==='npm@'+m.version,'Missing or mutable runtime version');
   check(n.artifact==='https://nodejs.org/dist/v'+n.version+'/node-v'+n.version+'-linux-x64.tar.xz'&&n.checksums==='https://nodejs.org/dist/v'+n.version+'/SHASUMS256.txt'&&n.source==='https://github.com/nodejs/node/tree/v'+n.version&&n.source_build==='https://github.com/nodejs/node/blob/v'+n.version+'/BUILDING.md'&&n.license==='MIT'&&!!n.redistribution,'Invalid Node source/license');
   check(m.metadata==='https://registry.npmjs.org/npm/'+m.version&&m.artifact==='https://registry.npmjs.org/npm/-/npm-'+m.version+'.tgz'&&m.source==='https://github.com/npm/cli/tree/v'+m.version&&m.source_build===m.source&&m.license==='Artistic-2.0'&&!!m.redistribution,'Invalid npm source/license');
-  if(!collect||t.status==='locked')check(hex(n.sha256)&&sri(m.integrity)&&hex(t.lockfile_sha256)&&hex(t.composer_lock_sha256),'Missing immutable artifact or lockfile digest');
+  check(hex(n.sha256)&&sri(m.integrity)&&hex(t.lockfile_sha256)&&hex(t.composer_lock_sha256),'Missing immutable artifact or lockfile digest');
+  check(t.c02_fixture?.path==='tests/fixtures/riskweft/C02/invalid.json'&&t.c02_fixture.license==='Apache-2.0'&&hex(t.c02_fixture.sha256),'Missing immutable C02 fixture digest');
   check(l.lockfileVersion===3&&t.lockfile==='package-lock.json'&&t.registry_source==='https://registry.npmjs.org/','Unsupported npm lockfile');
   for(const scope of ['dependencies','devDependencies']){
     check(equal(t[scope],p[scope])&&equal(l.packages[''][scope],p[scope]),'Manifest/lock mismatch: '+scope);
@@ -99,9 +100,9 @@ async function online(t){
   }));
   return {node_sha256:nodeSha,npm_integrity:meta.dist.integrity,official_registry_entries:rows.length,node_binary_matches_official_archive:true,npm_archive_checksum_verified:true};
 }
-export async function verifyResources({collect=false,network=false}={}){
+export async function verifyResources({network=false}={}){
   const [t,p,l,c,nvm,lockBytes,composerBytes,ops,c01]=await Promise.all([read('docs/engineering/toolchain-lock.json'),read('package.json'),read('package-lock.json'),read('apps/control-plane/composer.lock'),file('.nvmrc'),file('package-lock.json'),file('apps/control-plane/composer.lock'),read('ops/runtime-requirements.json'),read('docs/evidence/C01.json')]);
-  const inventory=validateResources(t,p,l,c,{collect});
+  const inventory=validateResources(t,p,l,c);
   check(nvm.toString().trim()===t.runtime.node.version,'Node version differs from .nvmrc');
   const lockSha=digest(lockBytes),composerSha=digest(composerBytes);
   if(t.lockfile_sha256!==null)verifyChecksum(lockBytes,t.lockfile_sha256);
@@ -114,6 +115,7 @@ export async function verifyResources({collect=false,network=false}={}){
   }
   const fixturePath='tests/fixtures/riskweft/C02/invalid.json',fixtureBytes=await file(fixturePath),fixture=JSON.parse(fixtureBytes);
   check(fixture.schema_version===1&&fixture.provenance.license==='Apache-2.0'&&fixture.provenance.contains_real_data===false&&fixture.cases.length===9,'Invalid C02 fixture provenance');
+  verifyChecksum(fixtureBytes,t.c02_fixture.sha256);
   const versions={node:probe(process.execPath,['--version'],'v'+t.runtime.node.version),npm:probe('npm',['--version'],t.runtime.npm.version),typescript:probe(resolve(root,'node_modules/.bin/tsc'),['--version'],'Version '+p.devDependencies.typescript),vite:probe(resolve(root,'node_modules/.bin/vite'),['--version'],'vite/'+p.devDependencies.vite+' linux-x64 node-v'+t.runtime.node.version),playwright:probe(resolve(root,'node_modules/.bin/playwright'),['--version'],'Version '+p.devDependencies['@playwright/test'])};
   const installed=[];
   for(const x of t.npm_inventory){
@@ -124,12 +126,12 @@ export async function verifyResources({collect=false,network=false}={}){
     catch(error){if(x.optional&&error.code==='ENOENT'&&x.name.includes('-musl'))continue;throw new Error('Required compatible package unavailable: '+x.name);}
     check(manifest.version===x.version&&manifest.name===x.name,'Installed package version mismatch: '+x.name);installed.push(x.name+'@'+x.version);
   }
-  const upstream=network||collect?await online(t):null;
+  const upstream=network?await online(t):null;
   return {scope:'resource_lock_only',engine_execution:'not_executed',status:t.status,...inventory,versions,installed_packages:installed.length,installed,lockfile_sha256:lockSha,composer_lock_sha256:composerSha,c02_fixture_sha256:digest(fixtureBytes),upstream};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
-    const args=process.argv.slice(2);check(args.every(x=>['--online','--collect'].includes(x))&&args.length<=1,'Unsupported verifier option');
-    console.log(JSON.stringify(await verifyResources({collect:args.includes('--collect'),network:args.includes('--online')})));
+    const args=process.argv.slice(2);check(args.every(x=>x==='--online')&&args.length<=1,'Unsupported verifier option');
+    console.log(JSON.stringify(await verifyResources({network:args.includes('--online')})));
   }catch(error){console.error('RESOURCE VERIFICATION FAILED: '+error.message);process.exitCode=1;}
 }

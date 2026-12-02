@@ -2,7 +2,7 @@
   "schema_version": 2,
   "project": "RiskWeft",
   "scope": "Local browser-first source-build resource contract; no engine runtime or release proof",
-  "status": "collecting_official_pins",
+  "status": "locked",
   "platform": {
     "os": "linux",
     "arch": "x64",
@@ -14,7 +14,7 @@
       "license": "MIT",
       "artifact": "https://nodejs.org/dist/v24.19.0/node-v24.19.0-linux-x64.tar.xz",
       "checksums": "https://nodejs.org/dist/v24.19.0/SHASUMS256.txt",
-      "sha256": null,
+      "sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647",
       "source": "https://github.com/nodejs/node/tree/v24.19.0",
       "source_build": "https://github.com/nodejs/node/blob/v24.19.0/BUILDING.md",
       "redistribution": "Retain Node LICENSE and bundled third-party notices; complete distributed notices in C31."
@@ -24,7 +24,7 @@
       "license": "Artistic-2.0",
       "metadata": "https://registry.npmjs.org/npm/11.17.0",
       "artifact": "https://registry.npmjs.org/npm/-/npm-11.17.0.tgz",
-      "integrity": null,
+      "integrity": "sha512-PurxiZexEHDTE4SSaLI3ZrnbAGiZfeyUcQcxcP5D+hfytNAze/D1IzDuInTn9XVLIbAQUnQuSPXJx02LHjLvQw==",
       "source": "https://github.com/npm/cli/tree/v11.17.0",
       "source_build": "https://github.com/npm/cli/tree/v11.17.0",
       "redistribution": "Retain license and notices; distribution packaging audit in C31."
@@ -2566,6 +2566,17 @@
     "https://playwright.dev/docs/intro",
     "https://packagist.org/"
   ],
-  "lockfile_sha256": null,
-  "composer_lock_sha256": null
+  "lockfile_sha256": "a62806232817ad629993ff04763559c637d67025f7d21b8ae5acf55ca39f79d4",
+  "composer_lock_sha256": "2e6f1afa85eb56c5724e5ce99a9997d61990de0c084ba49c552a0e2e3e8dc1e4",
+  "c02_fixture": {
+    "path": "tests/fixtures/riskweft/C02/invalid.json",
+    "license": "Apache-2.0",
+    "sha256": "867f50e33b04b598270282cddaf7efd148e53e41e75403ca9abed0c4ccfb86c8"
+  },
+  "observed_upstream_provenance": {
+    "commit": "cd2f06b294167996abf919800c769ccfb67c415d",
+    "run_id": 46850209631,
+    "verified_on": "2026-12-02",
+    "source": "Official Node distribution checksum list and version-specific npm registry metadata; downloaded Node/npm artifacts matched checksums. npm ci used an empty cache. Optional Composer packages are inventory-only."
+  }
 }

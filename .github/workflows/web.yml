@@ -22,7 +22,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts --cache "${{ runner.temp }}/riskweft-c02-clean-npm-cache"
-      - run: node scripts/verify-resources.mjs --collect
+      - run: node scripts/verify-resources.mjs --online
       - run: npm run validate:plan
       - run: npm run build
       - run: npm test
