@@ -96,10 +96,12 @@
     },
     {
       "id": "C11",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C11.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Editor implementation and regression tests committed; final acceptance awaits actual CI."
     },
     {
       "id": "C12",

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "duplicate_component",
+      "command": {
+        "type": "component.create",
+        "component": {
+          "id": "client",
+          "kind": "external-actor",
+          "boundary_id": null
+        }
+      },
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "dependent_delete",
+      "command": {
+        "type": "component.delete",
+        "id": "api"
+      },
+      "code": "DEPENDENT_FLOWS"
+    },
+    {
+      "id": "dangling_flow",
+      "command": {
+        "type": "flow.create",
+        "flow": {
+          "id": "bad",
+          "source_id": "missing",
+          "target_id": "api"
+        }
+      },
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "unknown_boundary",
+      "command": {
+        "type": "component.create",
+        "component": {
+          "id": "bad",
+          "kind": "process",
+          "boundary_id": "missing"
+        }
+      },
+      "code": "UNKNOWN_BOUNDARY"
+    },
+    {
+      "id": "unknown_component",
+      "command": {
+        "type": "component.delete",
+        "id": "missing"
+      },
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "unknown_flow",
+      "command": {
+        "type": "flow.delete",
+        "id": "missing"
+      },
+      "code": "UNKNOWN_FLOW"
+    },
+    {
+      "id": "invalid_command",
+      "command": {
+        "type": "component.delete",
+        "id": "store",
+        "force": true
+      },
+      "code": "INVALID_COMMAND"
+    },
+    {
+      "id": "unsafe_id",
+      "command": {
+        "type": "revision.rename",
+        "id": "constructor"
+      },
+      "code": "INVALID_COMMAND"
+    },
+    {
+      "id": "duplicate_flow",
+      "command": {
+        "type": "flow.create",
+        "flow": {
+          "id": "request",
+          "source_id": "client",
+          "target_id": "api"
+        }
+      },
+      "code": "DUPLICATE_ID"
+    },
+    {
+      "id": "invalid_kind",
+      "command": {
+        "type": "component.create",
+        "component": {
+          "id": "bad",
+          "kind": "invalid",
+          "boundary_id": null
+        }
+      },
+      "code": "INVALID_REVISION"
+    }
+  ]
+}

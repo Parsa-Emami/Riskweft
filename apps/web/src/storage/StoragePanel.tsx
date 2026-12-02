@@ -4,9 +4,10 @@ import type {RevisionRecord} from '../../../../packages/domain/src/revisions.ts'
 import {semanticHash} from '../../../../packages/domain/src/canonical.ts';
 import {IndexedDbStorage} from './adapter';
 const scope={owner:'local-demo',project:'project-c03'};
-export function StoragePanel({input,restore}:{input:string;restore:(text:string)=>void}){
+export function StoragePanel({input,restore,epoch}:{input:string;restore:(text:string)=>void;epoch:()=>number}){
   const [authority]=useState(()=>new LocalAuthority(scope));
   const [adapter]=useState(()=>new IndexedDbStorage(scope,authority));
+  const restoreEpoch=useRef(0);
   const token=useRef<Session|null>(null),running=useRef(false),operation=useRef<{id:string;generation:number;text:string;parent:string|null}|null>(null);
   const [revisions,setRevisions]=useState<RevisionRecord[]>([]),[unavailable,setUnavailable]=useState(0),[parent,setParent]=useState<string|null>(null),[selected,setSelected]=useState('');
   const [acceptedHash,setAcceptedHash]=useState<string|null>(null);
@@ -14,13 +15,14 @@ export function StoragePanel({input,restore}:{input:string;restore:(text:string)
   useEffect(()=>()=>{if(token.current)authority.revoke(token.current);token.current=null;},[]);
   const run=async(action:()=>Promise<void>)=>{
     if(running.current)return;
-    running.current=true;setBusy(true);
+    running.current=true;restoreEpoch.current=epoch();setBusy(true);
     try{await action();}catch(error){setMessage(error instanceof StorageError?error.code+': '+error.message:'STORAGE_UNAVAILABLE: Local storage failed.');}finally{running.current=false;setBusy(false);}
   };
+  const restoreCurrent=(text:string)=>{if(epoch()!==restoreEpoch.current)return false;restore(text);return true;};
   const load=async(session:Session,show:boolean)=>{
     const archive=await adapter.archive(session),head=archive.head;setRevisions(archive.revisions);setUnavailable(archive.unavailableGenerations);setParent(head?.revisionId??null);setSelected('');setAcceptedHash(head?(head.semanticHash??await semanticHash(JSON.parse(head.text))).digest:null);setGeneration(head?.generation??0);
-    if(show&&head)restore(head.text);
-    setMessage(head?'Recovered '+head.revisionId+' · generation '+head.generation:'No accepted revision.');
+    const restored=!show||!head||restoreCurrent(head.text);
+    setMessage(head?'Recovered '+head.revisionId+' · generation '+head.generation+(restored?'':' · newer draft retained'):'No accepted revision.');
   };
   const enable=()=>void run(async()=>{
     if(token.current)authority.revoke(token.current);
@@ -36,11 +38,11 @@ export function StoragePanel({input,restore}:{input:string;restore:(text:string)
     if(result.replayed){
       const archive=await adapter.archive(token.current),head=archive.head;setRevisions(archive.revisions);setUnavailable(archive.unavailableGenerations);setParent(head?.revisionId??null);setSelected('');
       setAcceptedHash(head?(head.semanticHash??await semanticHash(JSON.parse(head.text))).digest:null);
-      setGeneration(head?.generation??0);if(head)restore(head.text);
-      setMessage('Replayed receipt '+result.receipt.revisionId+' · receipt generation '+result.receipt.generation+' · accepted generation '+(head?.generation??0));
+      setGeneration(head?.generation??0);const restored=!head||restoreCurrent(head.text);
+      setMessage('Replayed receipt '+result.receipt.revisionId+' · receipt generation '+result.receipt.generation+' · accepted generation '+(head?.generation??0)+(restored?'':' · newer draft retained'));
     }else{
       const archive=await adapter.archive(token.current);setRevisions(archive.revisions);setUnavailable(archive.unavailableGenerations);setParent(archive.head?.revisionId??null);setSelected('');
-      if(archive.head?.generation!==result.receipt.generation){if(archive.head)restore(archive.head.text);setGeneration(archive.head?.generation??0);setAcceptedHash(archive.head?.semanticHash?.digest??null);setMessage('Committed '+result.receipt.revisionId+'; recovered newer accepted head.');operation.current=null;return;}
+      if(archive.head?.generation!==result.receipt.generation){const restored=!archive.head||restoreCurrent(archive.head.text);setGeneration(archive.head?.generation??0);setAcceptedHash(archive.head?.semanticHash?.digest??null);setMessage('Committed '+result.receipt.revisionId+'; recovered newer accepted head.'+(restored?'':' Newer draft retained.'));operation.current=null;return;}
       setAcceptedHash(result.receipt.semanticHash?.digest??null);setGeneration(result.receipt.generation);setMessage('Committed '+result.receipt.revisionId+' · generation '+result.receipt.generation);
     }
     operation.current=null;
@@ -51,7 +53,7 @@ export function StoragePanel({input,restore}:{input:string;restore:(text:string)
     <p role="status" aria-live="polite" data-testid="storage-status">{message}</p>
     <p>Accepted generation: <output data-testid="storage-generation">{generation}</output></p>
     {acceptedHash&&<p className="muted">Accepted semantic hash: <code data-testid="accepted-semantic-hash">{acceptedHash}</code></p>}
-    {enabled&&<div><p data-testid="revision-history-summary">Retained revisions: {revisions.length} · unavailable legacy revisions: {unavailable}</p><label>Retained revision <select aria-label="Retained revision" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Select revision</option>{revisions.map(row=><option key={row.revisionId} value={row.revisionId}>{row.generation} · {row.revisionId}</option>)}</select></label> <button type="button" disabled={busy||!selected} onClick={()=>void run(async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');const archive=await adapter.archive(token.current);const row=archive.revisions.find(r=>r.revisionId===selected);if(!row)throw new StorageError('INTEGRITY_MISMATCH','Selected retained revision unavailable; recover accepted head.');restore(row.text);setMessage('Loaded retained revision '+row.revisionId+' as draft; accepted head unchanged. Use a new revision ID to commit.');})}>Load retained revision as draft</button></div>}
+    {enabled&&<div><p data-testid="revision-history-summary">Retained revisions: {revisions.length} · unavailable legacy revisions: {unavailable}</p><label>Retained revision <select aria-label="Retained revision" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Select revision</option>{revisions.map(row=><option key={row.revisionId} value={row.revisionId}>{row.generation} · {row.revisionId}</option>)}</select></label> <button type="button" disabled={busy||!selected} onClick={()=>void run(async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');const archive=await adapter.archive(token.current);const row=archive.revisions.find(r=>r.revisionId===selected);if(!row)throw new StorageError('INTEGRITY_MISMATCH','Selected retained revision unavailable; recover accepted head.');if(!restoreCurrent(row.text)){setMessage('DRAFT_CHANGED: Newer draft retained; accepted head unchanged.');return;}setMessage('Loaded retained revision '+row.revisionId+' as draft; accepted head unchanged. Use a new revision ID to commit.');})}>Load retained revision as draft</button></div>}
     <div className="filters">
       <button type="button" disabled={busy} onClick={enable}>Enable local demo storage</button>
       <button type="button" disabled={busy||!enabled} onClick={save}>Commit revision locally</button>

@@ -1,0 +1,113 @@
+{
+  "revision": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "revision-c03",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": "service"
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api"
+      },
+      {
+        "id": "persist",
+        "source_id": "api",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "client": {
+        "x": 10,
+        "y": 30
+      },
+      "api": {
+        "x": 100,
+        "y": 30
+      }
+    }
+  },
+  "command": {
+    "type": "component.update",
+    "id": "api",
+    "component": {
+      "id": "gateway",
+      "kind": "process",
+      "boundary_id": "service",
+      "name": "Gateway",
+      "owner": "Platform"
+    }
+  },
+  "expected": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "revision-c03",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "gateway",
+        "kind": "process",
+        "boundary_id": "service",
+        "name": "Gateway",
+        "owner": "Platform"
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "gateway"
+      },
+      {
+        "id": "persist",
+        "source_id": "gateway",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "client": {
+        "x": 10,
+        "y": 30
+      },
+      "gateway": {
+        "x": 100,
+        "y": 30
+      }
+    }
+  }
+}
