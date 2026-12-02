@@ -3,8 +3,8 @@ import {join} from 'node:path';
 export const groups=[
   {name:'domain',dir:'tests/domain',pattern:/\.test\.mjs$/,minimum:{'tests/domain/bootstrap.test.mjs':12}},
   {name:'contracts',dir:'tests/contracts',pattern:/\.test\.mjs$/,minimum:{'tests/contracts/domain-contracts.test.mjs':20,'tests/contracts/runtime-evidence.test.mjs':5,'tests/contracts/runtime-discovery.test.mjs':3}},
-  {name:'storage',dir:'packages/domain/tests',pattern:/\.test\.ts$/,minimum:{'packages/domain/tests/storage.test.ts':7,'packages/domain/tests/model.test.ts':18,'packages/domain/tests/hash.test.ts':14}},
-  {name:'browser',dir:'tests/browser',pattern:/\.spec\.ts$/,minimum:{'tests/browser/engine.spec.ts':6,'tests/browser/storage.spec.ts':7,'tests/browser/runtime-integration.spec.ts':3,'tests/browser/workspace.spec.ts':2,'tests/browser/model.spec.ts':2,'tests/browser/hash.spec.ts':5}}
+  {name:'storage',dir:'packages/domain/tests',pattern:/\.test\.ts$/,minimum:{'packages/domain/tests/storage.test.ts':7,'packages/domain/tests/model.test.ts':18,'packages/domain/tests/hash.test.ts':15}},
+  {name:'browser',dir:'tests/browser',pattern:/\.spec\.ts$/,minimum:{'tests/browser/engine.spec.ts':6,'tests/browser/storage.spec.ts':7,'tests/browser/runtime-integration.spec.ts':3,'tests/browser/workspace.spec.ts':2,'tests/browser/model.spec.ts':2,'tests/browser/hash.spec.ts':6}}
 ];
 const demand=(ok,message)=>{if(!ok)throw Error(message);};
 export function discover(root,group){

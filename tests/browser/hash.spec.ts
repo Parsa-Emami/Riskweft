@@ -80,3 +80,41 @@ test('tampered stored semantic identity fails closed on reload',async({page})=>{
   await page.reload();await panel(page).getByRole('button',{name:'Enable local demo storage'}).click();await expect(status(page)).toContainText('INTEGRITY_MISMATCH');await expect(panel(page).getByRole('button',{name:'Commit revision locally'})).toBeDisabled();
   expect((await snapshot(page)).ledger).toEqual(before.ledger);
 });
+
+test('terminate actual writer target at staged-byte boundary and recover one complete state',async({page,context,browser})=>{
+  await enable(page);await save(page,positive);await generation(page,1);const before=await snapshot(page);
+  const next={...positive,revision_id:'canonical-terminated',rule_pack_digest:'b'.repeat(64)};
+  const debuggerSession=await context.newCDPSession(page),browserSession=await browser.newBrowserCDPSession();
+  const {targetInfo}=await debuggerSession.send('Target.getTargetInfo');
+  await debuggerSession.send('Debugger.enable');
+  await page.evaluate(()=>{
+    const original=IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put=function(value,key){
+      const request=original.call(this,value,key);
+      if(Array.isArray(key)&&key.at(-1)==='head'){
+        IDBObjectStore.prototype.put=original;
+        request.addEventListener('success',function stagedHeadBeforeAcknowledgement(){debugger;},{once:true});
+      }
+      return request;
+    };
+  });
+  await input(page).fill(JSON.stringify(next));
+  const paused=new Promise<any>(resolve=>debuggerSession.once('Debugger.paused',resolve));
+  const click=panel(page).getByRole('button',{name:'Commit revision locally'}).click().catch(()=>{});
+  const event=await Promise.race([paused,new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('Writer did not pause at staged head')),8000))]);
+  expect(event.callFrames.some((frame:any)=>frame.functionName==='stagedHeadBeforeAcknowledgement')).toBe(true);
+  const closed=page.waitForEvent('close');
+  const termination=await browserSession.send('Target.closeTarget',{targetId:targetInfo.targetId});
+  expect(termination.success).toBe(true);await closed;await click;await browserSession.detach();
+  const restarted=await context.newPage();await enable(restarted);const recovered=await snapshot(restarted);
+  if(recovered.head.generation===1)expect(recovered).toEqual(before);
+  else{
+    expect(recovered.head.generation).toBe(2);expect(recovered.ledger).toHaveLength(2);
+    expect(recovered.ledger[0]).toEqual(before.ledger[0]);
+    expect(recovered.head.revisionId).toBe(next.revision_id);
+    expect(recovered.ledger[1].semanticHash).toEqual(recovered.head.semanticHash);
+    expect(recovered.head.digest).toBe(createHash('sha256').update(recovered.head.text).digest('hex'));
+  }
+  await generation(restarted,recovered.head.generation);await expect(restarted.getByTestId('accepted-semantic-hash')).toHaveText(recovered.head.semanticHash.digest);
+  console.log(JSON.stringify({scope:'C08 writer termination',staged_head_breakpoint:true,target_closed:true,recovered_generation:recovered.head.generation,receipt_count:recovered.ledger.length}));
+});

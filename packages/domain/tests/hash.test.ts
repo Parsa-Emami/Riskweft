@@ -54,3 +54,10 @@ test('tampered semantic hash in head and ledger rejects even if byte digest rema
   bad.head!.semanticHash!.digest='0'.repeat(64);bad.receipts[0].semanticHash!.digest='0'.repeat(64);
   await assert.rejects(verifySnapshot(bad,scope),(e:unknown)=>!!e&&typeof e==='object'&&'code' in e&&e.code==='INTEGRITY_MISMATCH');
 });
+
+test('version two head rejects removed hash and later legacy receipt downgrade',async()=>{
+  const a=await commit(empty,positive);assert.equal(a.snapshot.head!.version,2);
+  const bad=structuredClone(a.snapshot);delete bad.head!.semanticHash;delete bad.receipts[0].semanticHash;
+  await assert.rejects(verifySnapshot(bad,scope),(e:unknown)=>!!e&&typeof e==='object'&&'code' in e&&e.code==='INTEGRITY_MISMATCH');
+  await assert.rejects(commit(a.snapshot,{...positive,revision_id:'legacy-downgrade'},'op-2',1,true));
+});
