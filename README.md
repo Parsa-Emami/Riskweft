@@ -7,7 +7,7 @@
 [CI source integrity and dependency updates](docs/engineering/CI_SOURCE_INTEGRITY.md)
 
 
-Open-source local-first web application under [Apache-2.0](LICENSE). **Current implementation: web foundation, typed browser-local topology inspection and explicit local-demo storage; complete domain workflow pending.**
+Open-source local-first web application under [Apache-2.0](LICENSE). **Current implementation: typed browser-local topology inspection, canonical semantic hashing, bounded immutable local revision history and validated portable JSON import into a draft; complete domain workflow pending.**
 
 ## Clone and run the current workspace
 
@@ -20,7 +20,7 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Current features are a roadmap browser, bounded JSON structure preview, local topology inspection and explicit C05 local-demo recoverable IndexedDB writes. No Python, database, paid/cloud account, public domain or sibling clone is needed for this shell. The browser starts the actual C03 topology-inspection Worker; it does not yet evaluate threats; the explicit local-demo panel can persist the accepted head. [Clone guide](docs/engineering/CLONE_TO_RUN.md).
+Open http://127.0.0.1:4173. Current features are a roadmap browser, bounded JSON structure preview, local topology inspection, validated C10 portable model import and explicit C09 local-demo immutable IndexedDB revision writes. No Python, database, paid/cloud account, public domain or sibling clone is needed for this shell. The browser starts the actual C03 topology-inspection Worker; it does not yet evaluate threats; the explicit local-demo panel can persist the accepted head and retained revisions. Import alone never commits a revision. [Portable model import](docs/architecture/PORTABLE_MODEL_IMPORT.md) · [Revision persistence](docs/architecture/REVISION_PERSISTENCE.md). [Clone guide](docs/engineering/CLONE_TO_RUN.md).
 
 ## Full product endpoint
 

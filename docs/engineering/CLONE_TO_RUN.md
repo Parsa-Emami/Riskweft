@@ -11,7 +11,7 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Setup installs the committed web lockfile with lifecycle scripts disabled, stops on errors and builds the workspace. No Python, Go, Rust, PHP, database, cloud account or domain is needed for the current web shell. It previews JSON structure locally, browses the roadmap and launches the C04 typed browser-local topology Worker and supports explicit C05 demo storage. It does not implement the full domain product. See [engine launch](ENGINE_LAUNCH.md).
+Open http://127.0.0.1:4173. Setup installs the committed web lockfile with lifecycle scripts disabled, stops on errors and builds the workspace. No Python, Go, Rust, PHP, database, cloud account or domain is needed for the current web shell. It previews JSON structure locally, browses the roadmap and launches the typed browser-local topology Worker, supports C08 canonical hashes, C09 immutable demo revision storage and C10 portable JSON model import into a draft. It does not implement the full domain product. See [engine launch](ENGINE_LAUNCH.md).
 
 `npm run setup -- --check` shows preparation without changes. `--skip-install` builds using already installed dependencies. `npm run doctor` reports actual web/core state. `npm run release:check` deliberately exits 2 until full evidence is ready. Ctrl+C stops the current web process. Ports can be selected with `npm start -- --port 4301` when running multiple projects.
 

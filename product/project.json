@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C09_REVISION_PERSISTENCE_VERIFIED",
+    "engine_status": "C10_PORTABLE_IMPORT_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -107,7 +107,10 @@
       "storage_private_auth": false,
       "storage_max_receipts": 64,
       "model": "immutable typed v1 entities and boundary topology",
-      "storage_history_legacy_gaps": true
+      "storage_history_legacy_gaps": true,
+      "import": "bounded UTF-8 JSON raw v1 or semantic-hash envelope; draft only",
+      "import_max_bytes": 1048576,
+      "import_deadline_ms": 5000
     }
   },
   "web_version": "0.0.1",

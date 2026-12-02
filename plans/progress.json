@@ -87,12 +87,12 @@
     },
     {
       "id": "C10",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C10.json"
       ],
-      "source_identity": null,
-      "notes": "Portable model import and focused cumulative review changes implemented; independent runtime acceptance and CR-02 pending."
+      "source_identity": "sha256:bfcce897dc174d07cee95b0d01d4a8606b545d1f4cf8eb99cad3c64107414cf5",
+      "notes": "Verified on 7a1d976: bounded portable model import, actual Worker cancellation/timeout/retry and draft/history isolation; CR-02 cumulative internal review recorded. 203 distinct tests and six workflows passed. Physical symlink metadata and full release remain out of browser scope."
     },
     {
       "id": "C11",
