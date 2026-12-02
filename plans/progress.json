@@ -175,10 +175,10 @@
     },
     {
       "id": "C20",
-      "status": "planned",
+      "status": "blocked",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent read-only diff candidate prepared on stacked branch; C19 verification and C20 cumulative review/runtime proof still required. No acceptance claimed."
     },
     {
       "id": "C21",
