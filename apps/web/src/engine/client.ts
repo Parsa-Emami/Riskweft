@@ -43,7 +43,7 @@ export class EngineClient {
     const request=this.pending,worker=this.worker;
     if(!request||this.verifying!==null||!validResponse(value)){this.fail('WORKER_PROTOCOL_MISMATCH','Unexpected local worker response.');return;}
     const response=value;
-    if(response.protocol!==PROTOCOL_VERSION||response.id!==this.pending.id){this.fail('WORKER_PROTOCOL_MISMATCH','Local worker protocol mismatch.');return;}
+    if(response.protocol!==PROTOCOL_VERSION||response.id!==request.id){this.fail('WORKER_PROTOCOL_MISMATCH','Local worker protocol mismatch.');return;}
     this.verifying=request;
     try{
       const verified=await dispatchHashedRequest(request);
