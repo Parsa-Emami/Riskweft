@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C17_THREAT_PROVENANCE_VERIFIED",
+    "engine_status": "C18_THREAT_TRIAGE_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -130,7 +130,12 @@
       "threat_provenance": "versioned exact source-recomputed envelope, 20 contextual facts per threat, stable mitigation identity and distinct suggested/verified semantics",
       "provenance_facts_per_threat": 20,
       "provenance_persisted": false,
-      "triage_lifecycle": false
+      "triage_lifecycle": true,
+      "triage": "local-demo evidence-bound review states, SHA-256 decision chain, atomic IndexedDB CAS and replay",
+      "triage_persisted": true,
+      "triage_max_decisions": 256,
+      "triage_max_bytes": 2097152,
+      "triage_private_auth": false
     }
   },
   "web_version": "0.0.1",

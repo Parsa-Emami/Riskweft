@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "47be7d40370346476a088f209cff2668a0aef3ad",
+  "reviewed_commit": "85cefe534bd9176e137120297f946f909d80308b",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -27,11 +27,12 @@
     "verified C15 eight contextual STRIDE rules with per-rule positive/negative fixtures, digest-bound single-flow Worker and explained outcomes",
     "CR-03 cumulative focused source review with resolved high findings in scope and captured-input Worker hardening",
     "verified C16 all-flow deterministic evaluation, stable finding IDs and digest-bound report, dual actual Workers, bounded cancellation and read-only findings UI",
-    "verified C17 typed threats with 20 contextual facts, explicit missing/derived/declared distinctions, stable mitigation identity, evidence and provenance digest, source-recomputed Worker validation and fresh-tab recovery"
+    "verified C17 typed threats with 20 contextual facts, explicit missing/derived/declared distinctions, stable mitigation identity, evidence and provenance digest, source-recomputed Worker validation and fresh-tab recovery",
+    "verified C18 evidence-bound local threat review state machine, immutable logical decision history, strict IndexedDB CAS, replay, stale/inactive detection and accessible triage UI"
   ],
-  "engine": "Verified C17 structured threat evidence and suggested mitigation provenance, C16 deterministic all-flow evaluation and dual Workers; persistent triage lifecycle pending",
-  "next_task": "C18",
+  "engine": "Verified C18 local-demo threat review lifecycle and bounded persistent decision history; C17 threat provenance and C16 deterministic evaluation preserved; control mapping pending",
+  "next_task": "C19",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C17_THREAT_PROVENANCE_VERIFIED"
+  "local_engine_status": "C18_THREAT_TRIAGE_VERIFIED"
 }

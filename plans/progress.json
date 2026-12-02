@@ -159,12 +159,12 @@
     },
     {
       "id": "C18",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C18.json"
       ],
-      "source_identity": null,
-      "notes": "Local-demo evidence-bound review journal, state machine, atomic persistence and management UI implemented; CI pending."
+      "source_identity": "sha256:a3c9e9a3a7485f710e5403a602d473b463cf688c2542164796a1d42b7b76c0e8",
+      "notes": "Verified 85cefe5: evidence-bound local review state machine, rationale and digest-chain decision history, actual IndexedDB CAS/concurrency/abort/quota/lost-ACK/recovery, stale and inactive history retention, accessible UI. 395 distinct tests, six workflows passed. C19 control mapping next."
     },
     {
       "id": "C19",
