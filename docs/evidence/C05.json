@@ -1,13 +1,298 @@
 {
   "planning_template": false,
   "commit_id": "C05",
-  "scope": "Recoverable local authoritative storage",
-  "passed": false,
-  "source_identity": null,
+  "requirement": "N05",
+  "scope": "Bounded browser-local demo authoritative current head and operation ledger; actual IndexedDB commit and recovery",
+  "passed": true,
   "base_commit": "e9330b7b26249dfbd423b0607c5cf5136badc19d",
-  "commands": [],
-  "results": [],
+  "verified_git_commit": "10b5cade6df095bfc6157e054e60767dc225d601",
+  "verified_git_tree": "8a6a170c321ab1bb4ebd9190e827ef3f1234e0ec",
+  "source_identity": "sha256:6ab657e8c599f0396eb56d882ae596b771210ecf51855531350f7ed01d087b01",
+  "environment": {
+    "os": "Ubuntu GitHub-hosted runner",
+    "platform": {
+      "os": "linux",
+      "arch": "x64",
+      "libc": "glibc"
+    },
+    "versions": {
+      "node": "v24.19.0",
+      "npm": "11.17.0",
+      "typescript": "Version 7.0.2",
+      "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+      "playwright": "Version 1.64.1"
+    },
+    "provider": "Chromium IndexedDB and Web Crypto; no external provider",
+    "hardware": "Exact runner hardware unmeasured; C28 capacity acceptance pending"
+  },
+  "fixture_license": "Apache-2.0",
+  "fixture_sha256": {
+    "tests/fixtures/riskweft/C05/positive.json": "a7d588f9f0acb19e107494f1d203760bd75df6164e7d1e338d5a661d96154641",
+    "tests/fixtures/riskweft/C05/negative.json": "40f0dfcda670a0f5c8707d7c7166f06ee7b72c92a1f788f379387d221fa00e4d",
+    "tests/fixtures/riskweft/C05/README.md": "9b19bded258eac61d8d18ec7e26c0f8e5033494fed453b56a328d2d1cb571b3c"
+  },
+  "commands": [
+    {
+      "command": "npm ci --ignore-scripts --cache \"$RUNNER_TEMP/riskweft-c02-clean-npm-cache\"",
+      "exit_code": 0,
+      "output": "Clean-cache installation succeeded.",
+      "run_id": 46860818846
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "output": {
+        "status": "locked",
+        "versions": {
+          "node": "v24.19.0",
+          "npm": "11.17.0",
+          "typescript": "Version 7.0.2",
+          "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+          "playwright": "Version 1.64.1"
+        },
+        "platform": {
+          "os": "linux",
+          "arch": "x64",
+          "libc": "glibc"
+        },
+        "upstream": {
+          "node_sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647",
+          "npm_integrity": "sha512-PurxiZexEHDTE4SSaLI3ZrnbAGiZfeyUcQcxcP5D+hfytNAze/D1IzDuInTn9XVLIbAQUnQuSPXJx02LHjLvQw==",
+          "official_registry_entries": 70,
+          "node_binary_matches_official_archive": true,
+          "npm_archive_checksum_verified": true
+        }
+      },
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "40 tasks and mandatory review gates validated before C05 acceptance.",
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "TypeScript and Vite build succeeded.",
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "55 Web tests passed, 0 failed.",
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "output": {
+        "node_tests_passed": 39,
+        "c05_storage_planning_tests": 7,
+        "c01_c04_domain_contract_tests": 32,
+        "engine_storage_browser_tests_passed": 13,
+        "fixture_sha256": {
+          "tests/fixtures/riskweft/C05/positive.json": "a7d588f9f0acb19e107494f1d203760bd75df6164e7d1e338d5a661d96154641",
+          "tests/fixtures/riskweft/C05/negative.json": "40f0dfcda670a0f5c8707d7c7166f06ee7b72c92a1f788f379387d221fa00e4d",
+          "tests/fixtures/riskweft/C05/README.md": "9b19bded258eac61d8d18ec7e26c0f8e5033494fed453b56a328d2d1cb571b3c"
+        },
+        "receipts": [
+          {
+            "operationId": "op-1",
+            "generation": 1,
+            "revisionId": "storage-initial",
+            "digest": "8724ee0cc8cd9044e1fb4fd8df4100889afe421eca2b6c45395742129d2b90cf"
+          },
+          {
+            "operationId": "op-2",
+            "generation": 2,
+            "revisionId": "storage-next",
+            "digest": "d268d981b843d0c367b5f30c4fdb35787a36b400ed76af2914b2b5d2220a01ad"
+          }
+        ],
+        "quota_fault_injection": {
+          "scope": "C05 quota estimate fault injection",
+          "actual_before": {
+            "quota": 10737491968,
+            "usage": 73728,
+            "usageDetails": {
+              "indexedDB": 73728
+            }
+          },
+          "free_headroom_bytes": 1024
+        }
+      },
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "output": "15 tests passed including 7 storage, 6 engine and 2 workspace tests.",
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run test:clone -- --engine",
+      "exit_code": 0,
+      "output": {
+        "passed": true,
+        "stagedTree": "8a6a170c321ab1bb4ebd9190e827ef3f1234e0ec",
+        "browserEngine": true,
+        "browserStorage": true,
+        "proof": "real git clone -> npm run setup -> web startup",
+        "coreReady": false
+      },
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "output": "Web packaging succeeded.",
+      "run_id": 46860818846
+    },
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "output": "Plan-consistency succeeded.",
+      "run_id": 46860818682
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": {
+        "commit": "10b5cade6df095bfc6157e054e60767dc225d601",
+        "git_tree": "8a6a170c321ab1bb4ebd9190e827ef3f1234e0ec",
+        "current_source_identity": "sha256:6ab657e8c599f0396eb56d882ae596b771210ecf51855531350f7ed01d087b01"
+      },
+      "run_id": 46860818783
+    }
+  ],
+  "results": [
+    {
+      "storage_scope": "local-demo / project-c03",
+      "max_receipts": 64,
+      "first_receipt": {
+        "operationId": "op-1",
+        "generation": 1,
+        "revisionId": "storage-initial",
+        "digest": "8724ee0cc8cd9044e1fb4fd8df4100889afe421eca2b6c45395742129d2b90cf"
+      },
+      "second_receipt": {
+        "operationId": "op-2",
+        "generation": 2,
+        "revisionId": "storage-next",
+        "digest": "d268d981b843d0c367b5f30c4fdb35787a36b400ed76af2914b2b5d2220a01ad"
+      },
+      "clean_clone_browser_storage": true,
+      "actual_browser_quota_estimate_fault": {
+        "scope": "C05 quota estimate fault injection",
+        "actual_before": {
+          "quota": 10737491968,
+          "usage": 73728,
+          "usageDetails": {
+            "indexedDB": 73728
+          }
+        },
+        "free_headroom_bytes": 1024
+      }
+    },
+    {
+      "node_tests": 39,
+      "storage_planning_tests": 7,
+      "web_tests": 55,
+      "browser_tests": 15,
+      "engine_storage_browser_subset": 13,
+      "failed_tests": 0
+    },
+    {
+      "cases": [
+        "actual IndexedDB commit and reload",
+        "layout excluded",
+        "stale tab rejected",
+        "actual transaction abort after staged head and retry",
+        "controlled quota estimate rejection preserves real head",
+        "injected QuotaExceededError aborts actual transaction",
+        "exact operation replay across tabs preserves latest head",
+        "corrupt head rejects",
+        "expired capability and unavailable provider fail closed",
+        "forged/revoked/unrelated identity tests in domain authority",
+        "bounded receipt ledger",
+        "edited input hides stale projection",
+        "preview accessibility regression"
+      ]
+    },
+    {
+      "workflow_runs": [
+        {
+          "name": "contracts",
+          "id": 46860818783,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46860818783"
+        },
+        {
+          "name": "plan-consistency",
+          "id": 46860818682,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46860818682"
+        },
+        {
+          "name": "Scorecard supply-chain security",
+          "id": 46860819069,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46860819069"
+        },
+        {
+          "name": "web-foundation",
+          "id": 46860818846,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46860818846"
+        },
+        {
+          "name": "control-plane",
+          "id": 46860818778,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46860818778"
+        }
+      ]
+    },
+    {
+      "review": "docs/reviews/C05.json",
+      "review_id": "CR-01",
+      "critical_high_unresolved": 0,
+      "reviewer_type": "AI-assisted implementation and cumulative source review; not an independent external audit"
+    }
+  ],
+  "prior_failures": [
+    {
+      "commit": "0794a7346d67a838010851cb8fce51efc1d1f5e9",
+      "run_id": 46859194601,
+      "issue": "CDP quota override did not block native IndexedDB write."
+    },
+    {
+      "commit": "dc5b01f573129be1aa64815366d387791f03fd11",
+      "run_id": 46859671895,
+      "issue": "Strict review gate fixture source identity mismatch."
+    },
+    {
+      "commit": "ed695c6d01044a0c7595aa657d7e5ffffd93f352",
+      "run_id": 46859826037,
+      "issue": "Initial network resource timeout; rerun reached browser tests but CDP quota override was not reported by navigator.storage.estimate."
+    },
+    {
+      "commit": "d4494b5db0aadd12567be2cd78066ff5e27fcc3f",
+      "run_id": 46860544229,
+      "issue": "All domain and storage browser tests passed; old generic status locator ambiguous in full workspace suite."
+    }
+  ],
   "observed_limitations": [
-    "Real browser acceptance and cumulative review pending."
-  ]
+    "Local demo CI exercises actual IndexedDB transaction abort and recovery with controlled quota estimate and QuotaExceededError fault injection. CDP override did not constrain actual writes. C26/C28/C30 must extend provider/recovery evidence; do not advertise physical disk proof.",
+    "Only explicit local-demo scope enabled; private provider fails closed. C27 must establish real authorization; no sensitive private data or public runtime admission.",
+    "No silent eviction; ledger capacity rejection. C09/C22/C24 must provide complete history and portable recovery. Digest is stored-byte integrity, not authenticated tamper resistance or C08 canonical semantic hash.",
+    "Named controls, live statuses and workspace regressions exercised in Chromium; broader accessibility/performance/security gates remain C13/C27/C28/C33.",
+    "C05 acceptance uses controlled quota fault injection with real transactions, not a physical disk-full or native quota exhaustion observation.",
+    "C05 is fixed synthetic local-demo project scope, not general project editing or production authentication.",
+    "Evidence and review identify the tested implementation commit, not this later acceptance metadata commit."
+  ],
+  "rollback_or_recovery_observation": "Reload and explicit enable recover the accepted head after transaction abort; avoid clearing browser storage or changing origin. Keep browser data for future compatible reader/export; no protected database paths changed.",
+  "core_ready": false,
+  "market_validation": "UNVALIDATED"
 }

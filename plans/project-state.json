@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "99228691399059716bca8f019f01b4efc1b667bd",
+  "reviewed_commit": "10b5cade6df095bfc6157e054e60767dc225d601",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -11,11 +11,13 @@
     "verified C02 pinned Linux x64 resource inventory, upstream integrity, source-build and resource gate",
     "verified C03 browser-local topology engine and module Worker lifecycle",
     "mandatory cumulative code-review gates C05/C10/C15/C20/C25/C30/C35/C40",
-    "verified C04 exact schema-backed architecture revision and worker protocol with typed lifecycle errors"
+    "verified C04 exact schema-backed architecture revision and worker protocol with typed lifecycle errors",
+    "verified C05 bounded IndexedDB atomic head and operation ledger, actual reload/abort/replay recovery and controlled quota failures",
+    "CR-01 cumulative source review with resolved critical/high findings in scope"
   ],
-  "engine": "Verified C04 typed v1 browser-local topology engine; optional Laravel API remains independent; full domain engine pending",
-  "next_task": "C05",
+  "engine": "Verified C04 typed v1 browser-local topology engine and C05 recoverable local-demo current head; optional Laravel remains independent",
+  "next_task": "C06",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C04_TYPED_CONTRACTS_VERIFIED"
+  "local_engine_status": "C05_LOCAL_DEMO_STORAGE_VERIFIED"
 }

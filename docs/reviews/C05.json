@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "commit_id": "C05",
+  "review_id": "CR-01",
+  "passed": true,
+  "reviewer_type": "AI-assisted implementation and cumulative source review; not an independent external audit",
+  "review_scope": "C01-C05 cumulative changed-source inventory and focused source review of runtime, schemas, storage, CI, validators, tests and cross-module invariants. No claim of exhaustive unchanged repository or external security audit.",
+  "base_git_commit": "52d21eeff2def0415837c761f770409c73894889",
+  "reviewed_git_commit": "10b5cade6df095bfc6157e054e60767dc225d601",
+  "source_identity": "sha256:6ab657e8c599f0396eb56d882ae596b771210ecf51855531350f7ed01d087b01",
+  "reviewed_paths": [
+    ".github/workflows/web.yml",
+    "apps/web/src/engine/EnginePanel.tsx",
+    "apps/web/src/engine/client.ts",
+    "apps/web/src/engine/worker.ts",
+    "apps/web/src/main.tsx",
+    "apps/web/src/storage/StoragePanel.tsx",
+    "apps/web/src/storage/adapter.ts",
+    "contracts/README.md",
+    "contracts/input.schema.json",
+    "contracts/lifecycle.schema.json",
+    "contracts/limits.json",
+    "contracts/request.schema.json",
+    "contracts/result.schema.json",
+    "package.json",
+    "packages/domain/src/contracts.ts",
+    "packages/domain/src/index.ts",
+    "packages/domain/src/storage.ts",
+    "packages/domain/tests/storage.test.ts",
+    "scripts/clone-smoke.mjs",
+    "scripts/oss-bootstrap.mjs",
+    "scripts/package-web.mjs",
+    "scripts/roadmap.mjs",
+    "scripts/serve-web.mjs",
+    "scripts/verify-reference.mjs",
+    "scripts/verify-resources.mjs",
+    "scripts/verify-review-gates.mjs",
+    "tests/browser/engine.spec.ts",
+    "tests/browser/storage.spec.ts",
+    "tests/browser/workspace.spec.ts",
+    "tests/contracts/domain-contracts.test.mjs",
+    "tests/domain/bootstrap.test.mjs",
+    "tests/web/local-launch.test.mjs",
+    "tests/web/reference-contract.test.mjs",
+    "tests/web/resource-lock.test.mjs",
+    "tests/web/review-gates.test.mjs",
+    "tsconfig.json"
+  ],
+  "changed_path_inventory": [
+    ".github/workflows/web.yml",
+    "AGENTS.md",
+    "README.md",
+    "START_HERE.md",
+    "THIRD_PARTY_NOTICES.md",
+    "apps/web/src/engine/EnginePanel.tsx",
+    "apps/web/src/engine/client.ts",
+    "apps/web/src/engine/worker.ts",
+    "apps/web/src/main.tsx",
+    "apps/web/src/storage/StoragePanel.tsx",
+    "apps/web/src/storage/adapter.ts",
+    "contracts/README.md",
+    "contracts/input.schema.json",
+    "contracts/lifecycle.schema.json",
+    "contracts/limits.json",
+    "contracts/request.schema.json",
+    "contracts/result.schema.json",
+    "docs/agents/EXECUTION_CONTRACT.md",
+    "docs/agents/SESSION_HANDOFF.json",
+    "docs/architecture/STORAGE_PROOF.md",
+    "docs/engineering/BOOTSTRAP_EVIDENCE.md",
+    "docs/engineering/CLONE_TO_RUN.md",
+    "docs/engineering/CODE_REVIEW_GATES.md",
+    "docs/engineering/ENGINE_LAUNCH.md",
+    "docs/engineering/WEB_RUNBOOK.md",
+    "docs/engineering/toolchain-lock.json",
+    "docs/evidence/C01.json",
+    "docs/evidence/C02.json",
+    "docs/evidence/C03.json",
+    "docs/evidence/C04.json",
+    "docs/evidence/C05.json",
+    "docs/product/REFERENCE_WORKFLOW.md",
+    "ops/runtime-requirements.json",
+    "package.json",
+    "packages/domain/src/contracts.ts",
+    "packages/domain/src/index.ts",
+    "packages/domain/src/storage.ts",
+    "packages/domain/tests/storage.test.ts",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "plans/review-gates.json",
+    "product/project.json",
+    "scripts/clone-smoke.mjs",
+    "scripts/oss-bootstrap.mjs",
+    "scripts/package-web.mjs",
+    "scripts/roadmap.mjs",
+    "scripts/serve-web.mjs",
+    "scripts/verify-reference.mjs",
+    "scripts/verify-resources.mjs",
+    "scripts/verify-review-gates.mjs",
+    "tests/browser/engine.spec.ts",
+    "tests/browser/storage.spec.ts",
+    "tests/browser/workspace.spec.ts",
+    "tests/contracts/domain-contracts.test.mjs",
+    "tests/domain/bootstrap.test.mjs",
+    "tests/fixtures/riskweft/C01/expected.json",
+    "tests/fixtures/riskweft/C01/invalid.json",
+    "tests/fixtures/riskweft/C01/positive.json",
+    "tests/fixtures/riskweft/C02/invalid.json",
+    "tests/fixtures/riskweft/C03/README.md",
+    "tests/fixtures/riskweft/C03/expected.json",
+    "tests/fixtures/riskweft/C03/negative.json",
+    "tests/fixtures/riskweft/C03/positive.json",
+    "tests/fixtures/riskweft/C04/README.md",
+    "tests/fixtures/riskweft/C04/expected.json",
+    "tests/fixtures/riskweft/C04/negative.json",
+    "tests/fixtures/riskweft/C04/positive.json",
+    "tests/fixtures/riskweft/C05/README.md",
+    "tests/fixtures/riskweft/C05/negative.json",
+    "tests/fixtures/riskweft/C05/positive.json",
+    "tests/scenarios/clone-to-value.json",
+    "tests/web/local-launch.test.mjs",
+    "tests/web/reference-contract.test.mjs",
+    "tests/web/resource-lock.test.mjs",
+    "tests/web/review-gates.test.mjs",
+    "tsconfig.json"
+  ],
+  "areas": {
+    "architecture": "C01 specification, C02 resource lock, C03 Worker, C04 contracts and C05 storage port separated; optional Laravel unchanged.",
+    "correctness": "Domain contract validates before storage, generation CAS and receipts committed atomically, replay preserves current head; stale projection hidden.",
+    "security": "Bounded local-demo capability, expiry/revocation, scope rejection, no server admission, strict response validation and no data uploads; no claim of private identity.",
+    "dependency_integrity": "No changed dependency lockfiles; strict official resource verifier and source integrity CI succeeded.",
+    "tests": "55 web, 39 Node domain/contract/storage planning, 15 browser cases, 13 engine/storage subset and actual clone. Earlier failures retained in phase evidence.",
+    "performance": "Input bounded at 1 MiB, one writer per adapter, 64 receipts; no measured hardware or production throughput certification.",
+    "accessibility": "Labeled controls, status regions and separate named preview; keyboard/browser/mobile-width workspace regressions only, not comprehensive WCAG certification.",
+    "documentation": "Storage proof, clone guide, runbook and README distinguish explicit durable demo head from future full core.",
+    "rollback_recovery": "Actual IndexedDB abort/reload/replay/corruption tests and controlled quota faults; no silent deletion or overwrite; no physical disk failure claim."
+  },
+  "findings": [
+    {
+      "id": "CR01-01",
+      "severity": "high",
+      "description": "Initial storage writes lacked a conservative quota preflight; controlled CDP override did not enforce native write rejection.",
+      "status": "resolved",
+      "resolution_evidence": "dc5b01f adds quota headroom and native error mapping; d4494b5 uses deterministic estimate and transaction error fault injections, both passed on 10b5cade6df095bfc6157e054e60767dc225d601; physical exhaustion remains an explicit residual risk."
+    },
+    {
+      "id": "CR01-02",
+      "severity": "high",
+      "description": "Replay of an old receipt could regress the UI generation and leave stale accepted input.",
+      "status": "resolved",
+      "resolution_evidence": "dc5b01f reloads current accepted head on replay; real cross-tab browser replay regression passed."
+    },
+    {
+      "id": "CR01-03",
+      "severity": "high",
+      "description": "Re-enabling storage did not automatically restore the last accepted revision before permitting a new write.",
+      "status": "resolved",
+      "resolution_evidence": "dc5b01f restores head before enabling writes; browser reload and clean-clone storage recovery passed."
+    },
+    {
+      "id": "CR01-04",
+      "severity": "medium",
+      "description": "An edited revision could still display its previous topology projection.",
+      "status": "resolved",
+      "resolution_evidence": "dc5b01f binds visible topology to inspected text; browser stale result regression passed."
+    },
+    {
+      "id": "CR01-05",
+      "severity": "medium",
+      "description": "Review metadata lacked strict SHA-256 syntax and concrete reviewed paths.",
+      "status": "resolved",
+      "resolution_evidence": "dc5b01f and ed695c6 tighten gate and fixtures; 55 Web regressions passed."
+    },
+    {
+      "id": "CR01-06",
+      "severity": "medium",
+      "description": "New storage live status made legacy preview status locator ambiguous.",
+      "status": "resolved",
+      "resolution_evidence": "10b5cade names preview status and scopes browser assertions; all 15 browser tests passed."
+    },
+    {
+      "id": "CR01-07",
+      "severity": "low",
+      "description": "Runbook/clone instructions described an earlier ephemeral-only runtime.",
+      "status": "resolved",
+      "resolution_evidence": "d4494b5 updates C05 scope and rollback instructions."
+    },
+    {
+      "id": "CR01-R01",
+      "severity": "medium",
+      "description": "Physical disk exhaustion, browser eviction, sudden machine power loss and cross-browser durability are not proven.",
+      "status": "accepted_residual",
+      "residual_risk": "Local demo CI exercises actual IndexedDB transaction abort and recovery with controlled quota estimate and QuotaExceededError fault injection. CDP override did not constrain actual writes. C26/C28/C30 must extend provider/recovery evidence; do not advertise physical disk proof."
+    },
+    {
+      "id": "CR01-R02",
+      "severity": "medium",
+      "description": "Local capability checks are not private/multi-user authentication or a same-origin attacker boundary.",
+      "status": "accepted_residual",
+      "residual_risk": "Only explicit local-demo scope enabled; private provider fails closed. C27 must establish real authorization; no sensitive private data or public runtime admission."
+    },
+    {
+      "id": "CR01-R03",
+      "severity": "medium",
+      "description": "Only current head and bounded 64 receipts; historical receipt payloads and portable backup are not retained.",
+      "status": "accepted_residual",
+      "residual_risk": "No silent eviction; ledger capacity rejection. C09/C22/C24 must provide complete history and portable recovery. Digest is stored-byte integrity, not authenticated tamper resistance or C08 canonical semantic hash."
+    },
+    {
+      "id": "CR01-R04",
+      "severity": "low",
+      "description": "Full accessibility audit, platform performance and independent security assessment have not occurred.",
+      "status": "accepted_residual",
+      "residual_risk": "Named controls, live statuses and workspace regressions exercised in Chromium; broader accessibility/performance/security gates remain C13/C27/C28/C33."
+    }
+  ],
+  "commands": [
+    {
+      "command": "npm ci --ignore-scripts --cache \"$RUNNER_TEMP/riskweft-c02-clean-npm-cache\"",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run test:clone -- --engine",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "run_id": 46860818846
+    },
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "run_id": 46860818682
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "run_id": 46860818783
+    }
+  ],
+  "critical_high_unresolved": 0,
+  "limitations": [
+    "Focused changed-source review, not independent certification; all findings in the scoped review tracked. Full repository audit and physical disk failure testing are not claimed."
+  ]
+}

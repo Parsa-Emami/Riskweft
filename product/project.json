@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C04_TYPED_CONTRACTS_VERIFIED",
+    "engine_status": "C05_LOCAL_DEMO_STORAGE_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -100,9 +100,12 @@
       "capability": "topology-inspection",
       "worker": true,
       "core_ready": false,
-      "storage": "ephemeral only",
+      "storage": "explicit bounded local-demo IndexedDB current head and receipt ledger",
       "server_api_enabled": false,
-      "contract_version": 1
+      "contract_version": 1,
+      "storage_scope": "project-c03",
+      "storage_private_auth": false,
+      "storage_max_receipts": 64
     }
   },
   "web_version": "0.0.1",

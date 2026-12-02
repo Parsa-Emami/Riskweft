@@ -42,12 +42,12 @@
     },
     {
       "id": "C05",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C05.json"
       ],
-      "source_identity": null,
-      "notes": "Local authoritative storage and regressions implemented; real browser CI and CR-01 pending."
+      "source_identity": "sha256:6ab657e8c599f0396eb56d882ae596b771210ecf51855531350f7ed01d087b01",
+      "notes": "Verified scoped local-demo storage on 10b5cade: actual atomic IndexedDB commit/reload, abort/retry, controlled quota faults, replay, scoped session and corruption regressions; CR-01 source-bound review recorded; all five workflows passed. Native physical disk exhaustion and private auth not certified."
     },
     {
       "id": "C06",
