@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "revision": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "revision-c03",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": "service"
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api"
+      },
+      {
+        "id": "persist",
+        "source_id": "api",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "client": {
+        "x": 10,
+        "y": 30
+      },
+      "api": {
+        "x": 100,
+        "y": 30
+      }
+    },
+    "rule_pack_digest": "f59015e1204393e1a643308f9fc5991bdeab6de398200afd5516a4e9252eee3d"
+  },
+  "expected": {
+    "threat_count": 3,
+    "facts_per_threat": 20,
+    "evaluation_digest": "74f1a70894a285b9b89536b847b7008e6f33056c20834a75f64f65435b8d54c6",
+    "missing_authentication": true,
+    "source_outside": true
+  }
+}

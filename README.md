@@ -50,3 +50,5 @@ C14 adds the bounded declarative rule compiler, local Worker and explicit draft 
 C15 adds eight contextual STRIDE rules and a single-flow preview, with explicit pack binding and explanations. See [STRIDE architecture](docs/architecture/STRIDE.md). Full architecture evaluation remains C16.
 
 C16 evaluates every data flow against the selected compiled pack in separate primary and verifier Workers. Stable finding IDs and report digest, complete-only results, bounded pagination, cancellation and stale draft fencing are documented in [evaluation architecture](docs/architecture/EVALUATION.md).
+
+C17 adds structured threat evidence, stable mitigation identity and source-recomputed provenance in both evaluation Workers. See [Threat provenance](docs/architecture/THREAT_PROVENANCE.md).

@@ -1,0 +1,10 @@
+{
+  "planning_template": false,
+  "commit_id": "C17",
+  "scope": "Threat facts, mitigation identity and verifiable provenance",
+  "passed": false,
+  "base_commit": "eb8b25ecd93d2f088b5a594470f983bbad313a49",
+  "source_identity": null,
+  "commands": [],
+  "results": []
+}

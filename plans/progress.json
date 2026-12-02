@@ -150,10 +150,12 @@
     },
     {
       "id": "C17",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C17.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Typed threat facts, mitigation IDs, exact source-recomputed provenance and actual Worker inspector implemented; CI pending."
     },
     {
       "id": "C18",

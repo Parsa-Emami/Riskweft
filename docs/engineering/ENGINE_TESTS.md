@@ -37,3 +37,5 @@ C14 adds strict rule compiler domain and actual module Worker browser tests. Run
 C15 adds `npm run test:stride`, eight positive and eight negative rule scenarios and actual contextual Worker browser checks. Run after build and locked Chromium setup; all suites are required by independent discovery.
 
 C16 adds `npm run test:evaluation` for full-flow deterministic replay, pack binding, actual Worker cancellation/deadline/tamper rejection, immutable history and responsive findings. Required independent discovery includes `replay.test.ts` and `evaluation.spec.ts`.
+
+C17 adds `npm run test:provenance` for exact C16 report compatibility, structured facts, tampering, actual Worker response binding and IndexedDB fresh-tab recovery. Both suites are mandatory in independent runtime discovery.

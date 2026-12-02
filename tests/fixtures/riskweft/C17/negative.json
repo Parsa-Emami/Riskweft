@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "pack-mismatch",
+      "patch": {
+        "rule_pack_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "code": "PACK_DIGEST_MISMATCH"
+    },
+    {
+      "id": "dangling-flow",
+      "patch": {
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "unknown",
+            "target_id": "api"
+          }
+        ]
+      },
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "dangling-boundary",
+      "patch": {
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "unknown"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ]
+      },
+      "code": "UNKNOWN_BOUNDARY"
+    },
+    {
+      "id": "duplicate-flow",
+      "patch": {
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          },
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          }
+        ]
+      },
+      "code": "DUPLICATE_ID"
+    }
+  ],
+  "tamper": [
+    "evidence-fact",
+    "mitigation",
+    "revision",
+    "rule-version",
+    "duplicate-threat",
+    "omitted-threat",
+    "recomputed-digests"
+  ]
+}
