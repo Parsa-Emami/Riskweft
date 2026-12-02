@@ -1,6 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {fileError,validImportResult,MAX_IMPORT_BYTES,type ImportCode} from '../../../../packages/domain/src/import.ts';
-import {hashRevisionText,equalSemanticHash} from '../../../../packages/domain/src/canonical.ts';
+import {fileError,validImportResult,importModel,MAX_IMPORT_BYTES,type ImportCode} from '../../../../packages/domain/src/import.ts';
 import {DEADLINE_MS} from '../../../../packages/domain/src/contracts.ts';
 type Job={id:number;epoch:number;reader:FileReader|null;worker:Worker|null;timer:ReturnType<typeof setTimeout>|null};
 export function ImportPanel({epoch,apply}:{epoch:()=>number;apply:(text:string)=>void}){
@@ -30,6 +29,7 @@ export function ImportPanel({epoch,apply}:{epoch:()=>number;apply:(text:string)=
         if(active.current!==job)return;
         if(!(reader.result instanceof ArrayBuffer)){finish(job,'IMPORT_FAILED');return;}
         try{
+          const original=new Uint8Array(reader.result.slice(0));
           const worker=new Worker(new URL('./import-worker.ts',import.meta.url),{type:'module',name:'riskweft-import'});
           job.worker=worker;
           worker.onerror=event=>{event.preventDefault();finish(job,'IMPORT_FAILED');};
@@ -39,12 +39,13 @@ export function ImportPanel({epoch,apply}:{epoch:()=>number;apply:(text:string)=
             const value=event.data;
             if(!value||Object.keys(value).length!==2||value.id!==job.id||!validImportResult(value.result)){finish(job,'IMPORT_FAILED');return;}
             const result=value.result;
-            if(!result.ok){finish(job,result.code);return;}
             try{
-              if(!equalSemanticHash(await hashRevisionText(result.text),result.semantic_hash)){finish(job,'HASH_MISMATCH');return;}
+              const verified=await importModel(file.name,original);
               if(active.current!==job)return;
+              if(JSON.stringify(verified)!==JSON.stringify(result)){finish(job,result.ok?'HASH_MISMATCH':'IMPORT_FAILED');return;}
+              if(!verified.ok){finish(job,verified.code);return;}
               if(epoch()!==job.epoch){finish(job,'DRAFT_CHANGED');return;}
-              if(release(job)){apply(result.text);setBusy(false);setMessage('Imported as draft · semantic hash '+result.integrity+' · accepted history unchanged.');}
+              if(release(job)){apply(verified.text);setBusy(false);setMessage('Imported as draft · semantic hash '+verified.integrity+' · accepted history unchanged.');}
             }catch{finish(job,'IMPORT_FAILED');}
           };
           worker.postMessage({id:job.id,name:file.name,bytes:reader.result},[reader.result]);
