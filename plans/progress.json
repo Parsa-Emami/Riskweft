@@ -51,12 +51,12 @@
     },
     {
       "id": "C06",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C06.json"
       ],
-      "source_identity": null,
-      "notes": "Independent runtime workflow, source binding, test collection, signed report integrity and browser integration implemented; CI acceptance pending."
+      "source_identity": "sha256:6445fc567d8598eff42055d82c8c48ae8103ff166a456fba5cfbfc1e71e5c15b",
+      "notes": "All six workflows passed on ac966f1; independent runtime collected 47 Node and 18 browser tests, historical C01-C05 and CR-01 verified, clean clone and signed run-local artifact published."
     },
     {
       "id": "C07",
