@@ -69,12 +69,12 @@
     },
     {
       "id": "C08",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C08.json"
       ],
-      "source_identity": null,
-      "notes": "Canonical semantic identity, hashed Worker results and compatible IndexedDB receipts implemented; CI acceptance pending."
+      "source_identity": "sha256:5adef7592049d357998fd77b32a3967422deea07c353d2ea319df1db36528f5b",
+      "notes": "Verified on 40d29b3: canonical SHA-256, versioned records, replay, legacy read, actual writer target termination and recovery; 161 tests and six workflows passed."
     },
     {
       "id": "C09",
