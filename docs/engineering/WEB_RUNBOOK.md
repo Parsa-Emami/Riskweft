@@ -73,3 +73,7 @@ Run `python3 scripts/source_identity.py --check` against the committed checkout.
 ## Architecture editing (C11)
 
 Use the Architecture editor in the Local engine panel to create, update, rename and remove typed components and data flows. Rename rewrites flow references; delete requires resolving dependent flows. Existing boundary membership is editable. Use a new draft revision ID before committing an already accepted revision. Edits are not automatically persisted. See [editor architecture](../architecture/EDITOR.md) and `npm run test:editor` after build.
+
+## Keyboard and table editing (C13)
+
+Use the Skip diagram to table editor link, native row Edit buttons (Enter/Space/F2), and Tab through the shared forms. Escape returns focus to the selector. Component and flow table selection shares the Canvas selection; trust boundary edits reproject membership. Rename rewrites references; deletion requires removing dependencies. Native movement controls change only draft layout. Explicit local commit remains the only accepted history write. See [accessible editor](../architecture/ACCESSIBLE_EDITOR.md).

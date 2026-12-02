@@ -114,12 +114,12 @@
     },
     {
       "id": "C13",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C13.json"
       ],
-      "source_identity": null,
-      "notes": "Accessible entity tables and typed boundary operations implemented; awaiting actual CI acceptance."
+      "source_identity": "sha256:d81615045c9b87d697d75667d892edb7e3a86d9f6efcddbefb9809174b8ba094",
+      "notes": "Verified 62e5342: native accessible tables and boundary commands, actual keyboard/tab navigation, stable focus, named errors, 320/360px reflow, layout hash and immutable history. 273 distinct tests and six workflows passed. Scoped accessibility review, not full WCAG certification."
     },
     {
       "id": "C14",

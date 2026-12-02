@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C12_CANONICAL_CANVAS_VERIFIED",
+    "engine_status": "C13_ACCESSIBLE_EDITOR_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -115,7 +115,9 @@
       "editor_auto_commit": false,
       "editor_delete_policy": "reject dependent component deletion until flows reassigned or removed",
       "canvas": "version-1 SVG projection; deterministic layout, pointer/keyboard, pan/zoom/fit",
-      "layout_persistence": "draft only; excluded from accepted semantic history"
+      "layout_persistence": "draft only; excluded from accepted semantic history",
+      "accessible_editor": "native component, flow and trust boundary tables; keyboard editing and layout alternative; shared draft",
+      "accessibility_scope": "Chromium keyboard/DOM accessibility and scoped WCAG 2.2 review; not full AA certification"
     }
   },
   "web_version": "0.0.1",

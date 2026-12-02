@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "ed08d05f38a9d3e2a387a1eaa009d06e214b48d2",
+  "reviewed_commit": "62e53421f1bf36a67c1edc5134dfa7f1df222aa3",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -21,11 +21,12 @@
     "verified C10 strict bounded portable model import, real Worker cancellation and draft/history isolation",
     "CR-02 cumulative internal source review with resolved critical/high findings in scope",
     "verified C11 component and data-flow editor, safe reference updates, explicit revision identity, 360px keyboard/invalid-state tests and draft recovery fencing",
-    "verified C12 canonical diagram projection, draft-only layout, actual pointer pan/drag and keyboard navigation"
+    "verified C12 canonical diagram projection, draft-only layout, actual pointer pan/drag and keyboard navigation",
+    "verified C13 native accessible entity tables, typed trust boundary commands, keyboard layout, stable focus and 320/360px regression"
   ],
-  "engine": "Verified C12 canonical SVG projection, C11 editor, C10 import, C08 hash and C09 immutable archive",
-  "next_task": "C13",
+  "engine": "Verified C13 accessible architecture tables and keyboard editing, C12 SVG projection, C10 import, C08 hashing and C09 immutable archive",
+  "next_task": "C14",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C12_CANONICAL_CANVAS_VERIFIED"
+  "local_engine_status": "C13_ACCESSIBLE_EDITOR_VERIFIED"
 }
