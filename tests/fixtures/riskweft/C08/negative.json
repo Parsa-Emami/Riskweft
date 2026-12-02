@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "field": "components",
+      "index": 0,
+      "key": "name",
+      "value": "different"
+    },
+    {
+      "field": "components",
+      "index": 1,
+      "key": "boundary_id",
+      "value": null
+    },
+    {
+      "field": "flows",
+      "index": 0,
+      "key": "authentication",
+      "value": "none"
+    },
+    {
+      "field": "flows",
+      "index": 0,
+      "key": "target_id",
+      "value": "store"
+    },
+    {
+      "field": "trust_boundaries",
+      "index": 0,
+      "key": "owner",
+      "value": "other"
+    },
+    {
+      "field": "rule_pack_digest",
+      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "field": "project_id",
+      "value": "different-project"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ def verify(root):
     progress = json.loads((root / 'plans/progress.json').read_text())
     phases = {row['id']: row for row in progress['commits']}
     checked = []
-    for number in range(1, 7):
+    for number in range(1, 8):
         phase = f'C{number:02d}'
         row = phases.get(phase, {})
         path = f'docs/evidence/{phase}.json'

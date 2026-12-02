@@ -3,7 +3,7 @@ import { EngineClient, type EngineState } from './client';
 import { StoragePanel } from '../storage/StoragePanel';
 import sample from '../../../../tests/fixtures/riskweft/C03/positive.json';
 
-const initial: EngineState = {phase:'stopped',health:null,projection:null,message:'Local worker stopped.',lifecycleError:null};
+const initial: EngineState = {phase:'stopped',health:null,projection:null,semanticHash:null,message:'Local worker stopped.',lifecycleError:null};
 export function EnginePanel() {
   const [state,setState]=useState<EngineState>(initial);
   const [input,setInput]=useState(JSON.stringify(sample,null,2));
@@ -15,7 +15,7 @@ export function EnginePanel() {
     return()=>{engine.dispose();client.current=null;};
   },[]);
   return <section className="panel" aria-label="Local engine">
-    <div className="eyebrow">Browser-local runtime · C07</div>
+    <div className="eyebrow">Browser-local runtime · C08</div>
     <h2>Architecture topology inspection</h2>
     <p>Run the local TypeScript worker on a bounded version 1 architecture revision with typed components, flows and trust boundaries. Inspection is separate from explicit local storage; this is not a security assessment.</p>
     <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>
@@ -26,6 +26,7 @@ export function EnginePanel() {
     <textarea id="engine-input" rows={7} value={input} onChange={event=>setInput(event.target.value)} style={{display:'block',width:'100%',boxSizing:'border-box',marginBlock:'0.75rem'}} />
     <div className="filters"><button type="button" onClick={()=>setInput(JSON.stringify(sample,null,2))}>Load synthetic revision</button><button type="button" onClick={()=>inspect(input)} disabled={state.phase!=='ready'}>Inspect revision</button></div>
     <StoragePanel input={input} restore={text=>{setInput(text);inspect(text);}}/>
+    {state.semanticHash&&state.projection&&inspectedInput===input&&<p className="muted" data-testid="semantic-hash">{state.semanticHash.algorithm}: <code>{state.semanticHash.digest}</code></p>}
     {state.projection&&inspectedInput===input&&<div className="preview" aria-label="Topology result" data-testid="topology-result">
       <h3>{state.projection.revision_id}</h3>
       <p>Project: {state.projection.project_id}</p>

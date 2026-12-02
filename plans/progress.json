@@ -69,10 +69,12 @@
     },
     {
       "id": "C08",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C08.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Canonical semantic identity, hashed Worker results and compatible IndexedDB receipts implemented; CI acceptance pending."
     },
     {
       "id": "C09",

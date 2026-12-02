@@ -153,6 +153,25 @@
                 "counts"
               ],
               "additionalProperties": false
+            },
+            "semantic_hash": {
+              "type": "object",
+              "properties": {
+                "algorithm": {
+                  "const": "riskweft-semantic-v1-sha256"
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "algorithm",
+                "digest"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -179,7 +198,8 @@
                     "INVALID_REVISION",
                     "DUPLICATE_ID",
                     "UNKNOWN_COMPONENT",
-                    "UNKNOWN_BOUNDARY"
+                    "UNKNOWN_BOUNDARY",
+                    "HASH_UNAVAILABLE"
                   ]
                 },
                 "message": {

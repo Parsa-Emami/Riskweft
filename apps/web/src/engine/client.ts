@@ -1,7 +1,7 @@
-import { PROTOCOL_VERSION, MAX_REVISION_BYTES, DEADLINE_MS, validResponse, validLifecycleError, type Health, type Projection, type Request, type LifecycleCode, type LifecycleError } from '../../../../packages/domain/src/index';
+import { PROTOCOL_VERSION, MAX_REVISION_BYTES, DEADLINE_MS, validResponse, validLifecycleError, type SemanticHash, type Health, type Projection, type Request, type LifecycleCode, type LifecycleError } from '../../../../packages/domain/src/index';
 
-export type EngineState = { phase: 'stopped' | 'starting' | 'ready' | 'inspecting' | 'failed'; health: Health | null; projection: Projection | null; message: string; lifecycleError: LifecycleError|null };
-const initial = (): EngineState => ({phase:'stopped',health:null,projection:null,message:'Local worker stopped.',lifecycleError:null});
+export type EngineState = { phase: 'stopped' | 'starting' | 'ready' | 'inspecting' | 'failed'; health: Health | null; projection: Projection | null; semanticHash: SemanticHash | null; message: string; lifecycleError: LifecycleError|null };
+const initial = (): EngineState => ({phase:'stopped',health:null,projection:null,semanticHash:null,message:'Local worker stopped.',lifecycleError:null});
 export class EngineClient {
   private worker: Worker | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -52,8 +52,8 @@ export class EngineClient {
       if(!result.error||typeof result.error.code!=='string'||typeof result.error.message!=='string'){this.fail('WORKER_PROTOCOL_MISMATCH','Malformed local worker error.');return;}
       this.update({phase:'ready',projection:null,message:result.error.code+': '+result.error.message});return;
     }
-    if(!('projection' in result)){this.fail('WORKER_PROTOCOL_MISMATCH','Malformed local worker projection.');return;}
-    this.update({phase:'ready',projection:result.projection,message:'Topology inspection complete.'});
+    if(!('projection' in result)||!result.semantic_hash){this.fail('WORKER_PROTOCOL_MISMATCH','Malformed local worker projection.');return;}
+    this.update({phase:'ready',projection:result.projection,semanticHash:result.semantic_hash,message:'Topology inspection complete.'});
   }
   stop(){const cancelled=this.pending!==null;this.terminate();this.state=initial();if(cancelled)this.state={...this.state,message:'Local worker stopped; request cancelled.',lifecycleError:{code:'CANCELLED',message:'Request cancelled by local user.'}};this.publish(this.state);}
   dispose(){this.terminate();}

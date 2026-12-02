@@ -33,3 +33,16 @@ export function dispatchRequest(input: unknown): Response | null {
   const response:Response={protocol:1,id:requestId,result:input.operation==='health'?{ok:true,health:health()}:inspectRevision(input.text)};
   return validResponse(response)?response:fail;
 }
+
+export async function dispatchHashedRequest(input:unknown):Promise<Response|null>{
+  const response=dispatchRequest(input);
+  if(!response||!response.result.ok||!('projection' in response.result))return response;
+  try{
+    const {hashRevisionText}=await import('./canonical.ts');
+    const semantic_hash=await hashRevisionText((input as {text:string}).text);
+    const hashed:Response={...response,result:{...response.result,semantic_hash}};
+    return validResponse(hashed)?hashed:{protocol:1,id:response.id,result:{ok:false,error:{code:'HASH_UNAVAILABLE',message:'Invalid semantic hash result.'}}};
+  }catch(error){
+    return {protocol:1,id:response.id,result:{ok:false,error:{code:error instanceof DomainError?error.code:'HASH_UNAVAILABLE',message:'Semantic hash unavailable.'}}};
+  }
+}

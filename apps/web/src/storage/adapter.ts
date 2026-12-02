@@ -1,3 +1,4 @@
+import {semanticHash} from '../../../../packages/domain/src/canonical.ts';
 import {LocalAuthority,StorageError,demand,digestText,prepareRevision,verifySnapshot,planCommit,stableId,type Scope,type Session,type Snapshot,type Head,type CommitRequest,type CommitResult,type StoragePort} from '../../../../packages/domain/src/storage.ts';
 export const DATABASE='riskweft-local-c05';
 const STORE='workspace';
@@ -80,11 +81,11 @@ export class IndexedDbStorage implements StoragePort {
     this.busy=true;let db:IDBDatabase|undefined;
     try{
       const captured={operationId:request.operationId,expectedGeneration:request.expectedGeneration,text:request.text};
-      const prepared=prepareRevision(captured.text,this.scope),digest=await digestText(prepared.text);
+      const prepared=prepareRevision(captured.text,this.scope),digest=await digestText(prepared.text),identity=await semanticHash(prepared.revision);
       db=await openDatabase();
       const before=await snapshotTransaction(db,this.scope,'readonly') as Snapshot;
       await verifySnapshot(before,this.scope);this.authority.check(session,this.scope);
-      const planned=planCommit(before,this.scope,captured,prepared,digest);
+      const planned=planCommit(before,this.scope,captured,prepared,digest,identity);
       if(!planned.result.replayed)await checkQuota(planned.snapshot);
       this.authority.check(session,this.scope);
       return await snapshotTransaction(db,this.scope,'readwrite',(current,store)=>{
