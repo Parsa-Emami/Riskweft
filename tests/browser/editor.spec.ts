@@ -84,5 +84,5 @@ test('asynchronous storage recovery cannot overwrite a newer editor command',asy
   await components(page).getByLabel('Choose component').selectOption('api');await components(page).getByLabel('Component name').fill('Newer draft');await components(page).getByRole('button',{name:'Update component'}).click();
   const newer=await draft(page);await page.evaluate(()=>{(window as unknown as {releaseEditorRecovery:()=>void}).releaseEditorRecovery();});
   await expect(page.getByTestId('storage-status')).toContainText('newer draft retained');expect(await draft(page)).toEqual(newer);await expect(page.getByTestId('storage-generation')).toHaveText('1');
-  await storage.getByRole('button',{name:'Recover accepted revision'}).click();await expect(page.getByTestId('storage-status')).toContainText('Recovered revision-c03');expect((await draft(page)).components).toEqual(revision.components);
+  await storage.getByRole('button',{name:'Recover accepted revision'}).click();await expect(page.getByTestId('storage-status')).toHaveText('Recovered revision-c03 · generation 1');await expect.poll(async()=>(await draft(page)).components).toEqual(revision.components);
 });
