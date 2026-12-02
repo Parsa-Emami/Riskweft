@@ -25,7 +25,7 @@
     "plan": "node scripts/roadmap.mjs",
     "release:check": "node scripts/roadmap.mjs release-check",
     "test:clone": "node scripts/clone-smoke.mjs",
-    "test:domain": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/*.test.ts && playwright test tests/browser/engine.spec.ts tests/browser/storage.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/model.spec.ts tests/browser/hash.spec.ts tests/browser/revisions.spec.ts tests/browser/import.spec.ts tests/browser/editor.spec.ts tests/browser/canvas.spec.ts tests/browser/keyboard.spec.ts tests/browser/rules.spec.ts tests/browser/stride.spec.ts tests/browser/review03.spec.ts tests/browser/evaluation.spec.ts tests/browser/provenance.spec.ts tests/browser/triage.spec.ts",
+    "test:domain": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/*.test.ts && playwright test tests/browser/engine.spec.ts tests/browser/storage.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/model.spec.ts tests/browser/hash.spec.ts tests/browser/revisions.spec.ts tests/browser/import.spec.ts tests/browser/editor.spec.ts tests/browser/canvas.spec.ts tests/browser/keyboard.spec.ts tests/browser/rules.spec.ts tests/browser/stride.spec.ts tests/browser/review03.spec.ts tests/browser/evaluation.spec.ts tests/browser/provenance.spec.ts tests/browser/triage.spec.ts tests/browser/controls.spec.ts",
     "validate:reviews": "node scripts/verify-review-gates.mjs",
     "test:contracts": "node --test tests/contracts/*.test.mjs",
     "test:storage": "node --test packages/domain/tests/storage.test.ts && playwright test tests/browser/storage.spec.ts",
@@ -41,7 +41,8 @@
     "test:stride": "node --test packages/domain/tests/stride.test.ts && playwright test tests/browser/stride.spec.ts",
     "test:evaluation": "node --test packages/domain/tests/replay.test.ts && playwright test tests/browser/evaluation.spec.ts",
     "test:provenance": "node --test packages/domain/tests/provenance.test.ts && playwright test tests/browser/provenance.spec.ts",
-    "test:triage": "node --test packages/domain/tests/triage.test.ts && playwright test tests/browser/triage.spec.ts"
+    "test:triage": "node --test packages/domain/tests/triage.test.ts && playwright test tests/browser/triage.spec.ts",
+    "test:controls": "node --test packages/domain/tests/controls.test.ts && playwright test tests/browser/controls.spec.ts"
   },
   "dependencies": {
     "react": "19.3.1",
