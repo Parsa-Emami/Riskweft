@@ -49,3 +49,17 @@ test('revision identity alone leaves hash unchanged; editor semantic changes alt
   assert.deepEqual(await semanticHash(renamed.revision),before);
   assert.notEqual((await semanticHash(edit(original,command).revision)).digest,before.digest);
 });
+
+test('edited revision commits through immutable repository with new ID and retains previous bytes',async()=>{
+  const scope={owner:'local-demo',project:'project-c03'},empty={head:null,receipts:[],history:[]};
+  const first=await planRevisionCommit(empty,scope,{operationId:'op-1',expectedGeneration:0,expectedParentRevisionId:null,text:original});
+  const changed=edit(edit(original,command).text,{type:'revision.rename',id:'editor-next'}).text;
+  const next=await planRevisionCommit(first.snapshot,scope,{operationId:'op-2',expectedGeneration:1,expectedParentRevisionId:revision.revision_id,text:changed});
+  await verifyRevisionSnapshot(next.snapshot,scope);assert.deepEqual(next.snapshot.history[0],first.snapshot.history[0]);assert.equal(next.snapshot.history[1].parentRevisionId,revision.revision_id);
+});
+test('reject command accessor and non-primitive metadata without evaluating accessor',()=>{
+  let invoked=false;
+  const component={id:'safe',kind:'process',boundary_id:null,get name(){invoked=true;return 'bad';}};
+  assert.equal(applyEditorCommand(original,{type:'component.create',component}).ok,false);assert.equal(invoked,false);
+  assert.equal(applyEditorCommand(original,{type:'component.create',component:{id:'safe',kind:'process',boundary_id:null,name:{toJSON:()=> 'bad'}}}).ok,false);
+});
