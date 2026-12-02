@@ -1,6 +1,7 @@
-import {MAX_REVISION_BYTES,validRevision,type SemanticHash} from './contracts.ts';
+import {MAX_REVISION_BYTES,validRevision,matchesContract,type SemanticHash} from './contracts.ts';
 import {ArchitectureModel,DomainError} from './model.ts';
 import {semanticHash,equalSemanticHash,SEMANTIC_HASH_ALGORITHM} from './canonical.ts';
+import portableSchema from '../../../contracts/portable-model.schema.json' with {type:'json'};
 import {parseStrictJson,JsonInputError} from './strict-json.ts';
 
 export const MAX_IMPORT_BYTES=MAX_REVISION_BYTES;
@@ -31,6 +32,7 @@ export async function importModel(name:string,bytes:Uint8Array):Promise<ImportRe
       revision=document.revision;claimed=document.semantic_hash;
     }
     ArchitectureModel.from(revision);
+    if(claimed&&!matchesContract(document,portableSchema as unknown as Parameters<typeof matchesContract>[1]))return {ok:false,code:'INVALID_DOCUMENT'};
     if(!validRevision(revision))return {ok:false,code:'INVALID_REVISION'};
     const hash=await semanticHash(revision);
     if(claimed&&!equalSemanticHash(claimed,hash))return {ok:false,code:'HASH_MISMATCH'};

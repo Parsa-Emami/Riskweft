@@ -27,3 +27,20 @@ test('strict parser also rejects ambiguous ordinary inspection JSON',()=>{
 test('response validation rejects malformed success, unknown code and unsafe draft',()=>{
   assert.equal(validImportResult({ok:false,code:'UNKNOWN'}),false);assert.equal(validImportResult({ok:true,text:'{}',semantic_hash:hash,integrity:'verified'}),false);assert.equal(validImportResult({ok:true,text:JSON.stringify(positive),semantic_hash:{...hash,digest:'bad'},integrity:'verified'}),false);
 });
+
+test('legacy inspection error taxonomy survives strict JSON rejection',()=>{
+  const hostile=JSON.stringify(positive).replace(/}$/,',"__proto__":{}}');
+  const result=inspectRevision(hostile);assert.equal(result.ok,false);if(!result.ok)assert.equal(result.error.code,'INVALID_REVISION');
+});
+test('portable schema uses the exact active revision shape and rejects mismatched claims',async()=>{
+  const schema=JSON.parse(readFileSync(new URL('../../../contracts/portable-model.schema.json',import.meta.url),'utf8'));
+  const input=JSON.parse(readFileSync(new URL('../../../contracts/input.schema.json',import.meta.url),'utf8'));
+  delete input.$schema;delete input.$id;assert.deepEqual(schema.properties.revision,input);
+  assert.deepEqual(await importModel('model.json',encode({...envelope,semantic_hash:{...hash,extra:true}})),{ok:false,code:'INVALID_DOCUMENT'});
+});
+test('byte size includes whitespace and UTF-8, safe basename is enforced',async()=>{
+  const text=JSON.stringify(positive),padding=MAX_IMPORT_BYTES-Buffer.byteLength(text);
+  assert.equal((await importModel('model.json',encode(text+' '.repeat(padding)))).ok,true);
+  assert.deepEqual(await importModel('model.json',encode(text+' '.repeat(padding+1))),{ok:false,code:'INPUT_TOO_LARGE'});
+  for(const name of ['a/b.json','a\\b.json','..json','a%2fb.json','a.json.exe','a.json\n'])assert.deepEqual(await importModel(name,encode(positive)),{ok:false,code:'UNSAFE_FILE'});
+});

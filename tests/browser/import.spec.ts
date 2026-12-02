@@ -35,7 +35,8 @@ async function stall(p:Page){
 }
 test('cancel actual import Worker and retry with a fresh worker',async({page})=>{
   await ready(page);const before=await draft(page).inputValue();await stall(page);await upload(page,model);await expect(page.locator('html')).toHaveAttribute('data-import-stalled','yes');
-  await page.getByRole('button',{name:'Cancel model import'}).click();await expect(status(page)).toContainText('IMPORT_CANCELLED');await expect(draft(page)).toHaveValue(before);
+  const worker=page.workers().find(w=>w.url().includes('import-worker'));expect(worker).toBeTruthy();const closed=worker!.waitForEvent('close');
+  await page.getByRole('button',{name:'Cancel model import'}).click();await closed;await expect(status(page)).toContainText('IMPORT_CANCELLED');await expect(draft(page)).toHaveValue(before);
   await upload(page,model);await expect(status(page)).toContainText('Imported as draft');
 });
 test('bounded timeout terminates stalled Worker and leaves draft intact',async({page})=>{
@@ -50,4 +51,11 @@ test('newer draft edit cannot be replaced by a late successful import',async({pa
     };
   });
   await upload(page,model);await expect(page.locator('html')).toHaveAttribute('data-import-delayed','yes');await draft(page).fill('newer local draft');await expect(status(page)).toContainText('DRAFT_CHANGED');await expect(draft(page)).toHaveValue('newer local draft');
+});
+
+test('actual import worker script failure leaves draft unchanged and permits retry',async({page,context})=>{
+  await ready(page);const before=await draft(page).inputValue(),asset=/\/assets\/import-worker-[^/]+\.js(?:\?.*)?$/;
+  await context.route(asset,route=>route.fulfill({status:200,contentType:'text/javascript',body:'throw Error("synthetic import worker failure");'}));
+  await upload(page,model);await expect(status(page)).toContainText('IMPORT_FAILED');await expect(draft(page)).toHaveValue(before);
+  await context.unroute(asset);await upload(page,model);await expect(status(page)).toContainText('Imported as draft');
 });

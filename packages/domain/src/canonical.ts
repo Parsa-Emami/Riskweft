@@ -1,4 +1,4 @@
-import {parseStrictJson} from './strict-json.ts';
+import {parseStrictJson,JsonInputError} from './strict-json.ts';
 import {ArchitectureModel,requireValue} from './model.ts';
 import {MAX_REVISION_BYTES,type SemanticHash} from './contracts.ts';
 
@@ -32,7 +32,7 @@ export async function hashRevisionText(text:string):Promise<SemanticHash>{
   requireValue(typeof text==='string','INVALID_REQUEST','Expected revision JSON text.');
   requireValue(text.length<=MAX_REVISION_BYTES&&new TextEncoder().encode(text).byteLength<=MAX_REVISION_BYTES,'INPUT_TOO_LARGE','Revision exceeds input limit.');
   let value:unknown;
-  try{value=parseStrictJson(text);}catch{requireValue(false,'INVALID_JSON','Invalid revision JSON.');}
+  try{value=parseStrictJson(text);}catch(error){requireValue(false,error instanceof JsonInputError&&error.code==='UNSAFE_KEY'?'INVALID_REVISION':'INVALID_JSON','Invalid revision JSON.');}
   return semanticHash(value);
 }
 export function equalSemanticHash(a:SemanticHash,b:SemanticHash):boolean{return a.algorithm===b.algorithm&&a.digest===b.digest;}

@@ -34,7 +34,8 @@ try{
   const source=lastJSON(run('python3',['scripts/verify_ci_source.py','--output','dist/runtime-ci/source-before.json'],'source-before.log'));
   demand(source.passed&&source.commit===head&&source.git_tree===tree,'Source verifier mismatch.');
   const prereqs=lastJSON(run('python3',['scripts/verify_runtime_prerequisites.py'],'prerequisites.json'));
-  demand(prereqs.passed&&prereqs.phases.length===9&&prereqs.review==='CR-01','Prerequisite proof missing.');
+  const verified=JSON.parse(readFileSync(join(root,'plans/progress.json'))).commits.filter(row=>row.status==='verified').map(row=>row.id);
+  demand(prereqs.passed&&verified.length>=9&&JSON.stringify(prereqs.phases.map(row=>row.id))===JSON.stringify(verified)&&prereqs.review==='CR-'+String(Math.floor(verified.length/5)).padStart(2,'0'),'Prerequisite proof missing.');
   run('node',['scripts/roadmap.mjs','validate'],'plan.log');
   const resources=lastJSON(run('node',['scripts/verify-resources.mjs'],'resources.json'));
   const fixtureDir='tests/fixtures/riskweft/C06/';
