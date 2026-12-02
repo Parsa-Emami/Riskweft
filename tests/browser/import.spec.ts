@@ -34,9 +34,11 @@ async function stall(p:Page){
   });
 }
 test('cancel actual import Worker and retry with a fresh worker',async({page})=>{
-  await ready(page);const before=await draft(page).inputValue();await stall(page);await upload(page,model);await expect(page.locator('html')).toHaveAttribute('data-import-stalled','yes');
-  const worker=page.workers().find(w=>w.url().includes('import-worker'));expect(worker).toBeTruthy();const closed=worker!.waitForEvent('close');
-  await page.getByRole('button',{name:'Cancel model import'}).click();await closed;await expect(status(page)).toContainText('IMPORT_CANCELLED');await expect(draft(page)).toHaveValue(before);
+  await ready(page);const before=await draft(page).inputValue();await stall(page);
+  const created=page.waitForEvent('worker',{predicate:w=>w.url().includes('import-worker')});
+  await upload(page,model);const worker=await created;await expect(page.locator('html')).toHaveAttribute('data-import-stalled','yes');
+  let closed=false;worker.on('close',()=>{closed=true;});
+  await page.getByRole('button',{name:'Cancel model import'}).click();await expect.poll(()=>closed).toBe(true);await expect(status(page)).toContainText('IMPORT_CANCELLED');await expect(draft(page)).toHaveValue(before);
   await upload(page,model);await expect(status(page)).toContainText('Imported as draft');
 });
 test('bounded timeout terminates stalled Worker and leaves draft intact',async({page})=>{
