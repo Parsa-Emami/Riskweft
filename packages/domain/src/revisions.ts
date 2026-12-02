@@ -1,9 +1,10 @@
 import {semanticHash,equalSemanticHash} from './canonical.ts';
-import {demand,StorageError,verifySnapshot,prepareRevision,digestText,planCommit,MAX_OPERATIONS,type Scope,type Snapshot,type Head,type CommitRequest,type CommitResult,type Receipt} from './storage.ts';
+import {demand,StorageError,verifySnapshot,prepareRevision,digestText,planCommit,MAX_OPERATIONS,type Scope,type Snapshot,type Head,type CommitRequest,type CommitResult,type Receipt,type StoragePort,type Session} from './storage.ts';
 import type {SemanticHash} from './contracts.ts';
 export type RevisionRecord={version:1;generation:number;revisionId:string;parentRevisionId:string|null;parentDigest:string|null;text:string;digest:string;semanticHash:SemanticHash};
 export type RevisionSnapshot=Snapshot&{history:RevisionRecord[]};
 export type RevisionArchive={head:Head|null;firstAvailableGeneration:number|null;unavailableGenerations:number;revisions:RevisionRecord[]};
+export interface RevisionStoragePort extends StoragePort {archive(session:Session):Promise<RevisionArchive>}
 const exact=(v:unknown,keys:string[]):boolean=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 function parent(receipts:Receipt[],generation:number){return receipts[generation-2]??null;}
 async function fromHead(head:Head,receipts:Receipt[]):Promise<RevisionRecord>{

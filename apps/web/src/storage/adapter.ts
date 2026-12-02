@@ -1,6 +1,6 @@
-import {planRevisionCommit,verifyRevisionSnapshot,revisionArchive,type RevisionSnapshot,type RevisionArchive} from '../../../../packages/domain/src/revisions.ts';
+import {planRevisionCommit,verifyRevisionSnapshot,revisionArchive,type RevisionSnapshot,type RevisionArchive,type RevisionStoragePort} from '../../../../packages/domain/src/revisions.ts';
 import {revisionRange,validateRevisionKeys,appendRevisions} from './revisions.ts';
-import {LocalAuthority,StorageError,demand,stableId,type Scope,type Session,type Head,type CommitRequest,type CommitResult,type StoragePort} from '../../../../packages/domain/src/storage.ts';
+import {LocalAuthority,StorageError,demand,stableId,type Scope,type Session,type Head,type CommitRequest,type CommitResult} from '../../../../packages/domain/src/storage.ts';
 export const DATABASE='riskweft-local-c05';
 const STORE='workspace';
 function normalize(error:unknown):StorageError{
@@ -61,7 +61,7 @@ async function checkQuota(snapshot:unknown):Promise<void>{
   const stagedBytes=new TextEncoder().encode(JSON.stringify(snapshot)).byteLength;
   demand(quota-usage>=stagedBytes*2+16384,'QUOTA_EXCEEDED','Insufficient browser storage headroom; previous state retained.');
 }
-export class IndexedDbStorage implements StoragePort {
+export class IndexedDbStorage implements RevisionStoragePort {
   private busy=false;
   private readonly scope:Scope;
   private readonly authority:LocalAuthority;

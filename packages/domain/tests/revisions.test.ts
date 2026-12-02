@@ -41,3 +41,12 @@ test('orphan history and head downgrade are rejected',async()=>{
   const {snapshot}=await one();await assert.rejects(verifyRevisionSnapshot({...empty,history:snapshot.history},scope),code(cases.tampered));
   const bad=structuredClone(snapshot);bad.head!.version=2;delete bad.head!.historyStart;await assert.rejects(verifyRevisionSnapshot(bad,scope),code(cases.tampered));
 });
+
+test('capacity rejects the sixty-fifth revision without losing any of the first sixty-four',async()=>{
+  let snapshot=empty;
+  for(let i=0;i<64;i++)snapshot=(await planRevisionCommit(snapshot,scope,req({...first,revision_id:'bounded-'+i},i,i===0?null:'bounded-'+(i-1)))).snapshot;
+  await verifyRevisionSnapshot(snapshot,scope);
+  assert.equal(snapshot.history.length,64);
+  await assert.rejects(planRevisionCommit(snapshot,scope,req({...first,revision_id:'overflow'},64,'bounded-63')),code('CAPACITY_EXCEEDED'));
+  assert.equal(snapshot.history[0].revisionId,'bounded-0');
+});
