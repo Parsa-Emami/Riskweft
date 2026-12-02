@@ -29,7 +29,8 @@ try{
   rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
   const head=run('git',['rev-parse','HEAD']).trim(),tree=run('git',['rev-parse','HEAD^{tree}']).trim();
   demand(!process.env.GITHUB_SHA||process.env.GITHUB_SHA===head,'Checked out source differs from workflow source.');
-  demand(run('git',['status','--porcelain','--untracked-files=normal']).trim()==='','Runtime verification requires a clean checkout.');
+  const beforeStatus=run('git',['status','--porcelain','--untracked-files=normal']).trim();
+  demand(beforeStatus==='','Runtime verification requires a clean checkout: '+beforeStatus);
   const source=lastJSON(run('python3',['scripts/verify_ci_source.py','--output','dist/runtime-ci/source-before.json'],'source-before.log'));
   demand(source.passed&&source.commit===head&&source.git_tree===tree,'Source verifier mismatch.');
   const prereqs=lastJSON(run('python3',['scripts/verify_runtime_prerequisites.py'],'prerequisites.json'));
@@ -67,7 +68,8 @@ try{
   demand(clone.passed&&clone.stagedTree===tree&&clone.browserEngine&&clone.browserStorage&&!clone.coreReady,'Actual clean clone engine/storage proof missing.');
   const final=lastJSON(run('python3',['scripts/verify_ci_source.py','--output','dist/runtime-ci/source-after.json'],'source-after.log'));
   demand(final.passed&&final.commit===head&&final.git_tree===tree&&final.current_source_identity===source.current_source_identity,'Source changed during verification.');
-  demand(run('git',['status','--porcelain','--untracked-files=normal']).trim()==='','Source became dirty.');
+  const afterStatus=run('git',['status','--porcelain','--untracked-files=normal']).trim();
+  demand(afterStatus==='','Source became dirty: '+afterStatus);
   const artifacts=new Map(readdirSync(out).sort().map(name=>[name,readFileSync(join(out,name))]));
   const manifest={scope:'C06 runtime CI',passed:true,commit:head,git_tree:tree,source_identity:source.current_source_identity,core_ready:false,
     toolchain:{...resources.versions,chromium:browserVersion,chromium_revision:pinnedChromium.revision,python:run('python3',['--version']).trim(),git:run('git',['--version']).trim()},

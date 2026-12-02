@@ -31,7 +31,7 @@ test('real Worker projection and accepted IndexedDB head remain correlated throu
   const uploads:string[]=[];context.on('request',r=>{if(r.method()!=='GET')uploads.push(r.url());});
   await page.goto('/');await expect(page.getByTestId('engine-state')).toContainText('ready:');await enable(page);
   await inspect(page,fixture.first);const original=await page.getByTestId('topology-result').innerText();
-  await inspect(page,{...fixture.first,layout:{api:{x:900,y:800}}});await expect(page.getByTestId('topology-result')).toHaveText(original);
+  await inspect(page,{...fixture.first,layout:{api:{x:900,y:800}}});await expect.poll(()=>page.getByTestId('topology-result').innerText()).toBe(original);
   await save(page,fixture.first);await generation(page,1);
   await inspect(page,fixture.second);await expect(page.getByTestId('topology-result')).toContainText('3 components · 2 flows');
   await save(page,fixture.second);await generation(page,2);
