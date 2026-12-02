@@ -2,16 +2,28 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "52d21eeff2def0415837c761f770409c73894889",
-  "scope": "C01 freeze repository-owned reference workflow and add independent validator/regression coverage",
-  "core_tasks_verified": [],
-  "commands": [],
+  "scope": "C01 reference contract frozen and verified",
+  "core_tasks_verified": [
+    "C01"
+  ],
+  "commands": [
+    "python3 scripts/plan.py validate",
+    "npm run validate:plan",
+    "node scripts/verify-reference.mjs",
+    "npm test",
+    "npm run build",
+    "npm run test:browser",
+    "npm run test:clone",
+    "npm run package:web",
+    "python3 scripts/verify_ci_source.py"
+  ],
   "validation_results": "docs/evidence/C01.json",
-  "final_source_identity": null,
+  "final_source_identity": "sha256:55257f2b7d3d9815bbb437fbae8df127341e39be871bc93b3ac376564d857bac",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C01",
+  "next_task": "C02",
   "next_command": "npm run plan -- next",
-  "continuation": "Run npm run validate:plan, node scripts/verify-reference.mjs and node --test tests/web/reference-contract.test.mjs on committed source. Record actual exit codes, source and fixture identities and advance C01 only once acceptance is observed. C02 is next after verified C01.",
+  "continuation": "C01 specification verified. Read plans/commits/C02.md and preserve the synthetic reference contract; engine remains disabled until actual domain gates are met.",
   "optional_api": {
     "changes": [
       "Pint-compatible unary spacing",
@@ -46,6 +58,10 @@
     "tests/web/reference-contract.test.mjs",
     "plans/progress.json",
     "docs/evidence/C01.json",
-    "docs/agents/SESSION_HANDOFF.json"
-  ]
+    "docs/agents/SESSION_HANDOFF.json",
+    "plans/project-state.json"
+  ],
+  "verified_implementation_commit": "14226ab9b6eea0432b4f92e4bb93bd178bb50c24",
+  "verified_implementation_tree": "2a104ebb0fb4844fa0bde3dcaee758c389f56ad8",
+  "source_identity_scope": "Tested implementation commit only, not this acceptance metadata commit"
 }

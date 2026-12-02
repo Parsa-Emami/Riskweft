@@ -1,20 +1,161 @@
 {
   "planning_template": false,
   "commit_id": "C01",
-  "scope": "Frozen reference specification only; engine execution not performed",
+  "requirement": "N01",
+  "scope": "Frozen reference specification and metadata validation only",
+  "passed": true,
+  "source_identity": "sha256:55257f2b7d3d9815bbb437fbae8df127341e39be871bc93b3ac376564d857bac",
+  "verified_git_commit": "14226ab9b6eea0432b4f92e4bb93bd178bb50c24",
+  "verified_git_tree": "2a104ebb0fb4844fa0bde3dcaee758c389f56ad8",
   "base_commit": "52d21eeff2def0415837c761f770409c73894889",
-  "source_identity": null,
-  "environment": null,
-  "commands": [],
-  "results": [],
-  "fixture_paths": [
-    "tests/fixtures/riskweft/C01/positive.json",
-    "tests/fixtures/riskweft/C01/invalid.json",
-    "tests/fixtures/riskweft/C01/expected.json"
-  ],
+  "environment": {
+    "os": "Ubuntu GitHub-hosted runner",
+    "architecture": "x64",
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "provider": "none required for specification",
+    "hardware": "GitHub-hosted runner; exact hardware not measured; full engine resource targets deferred to C28"
+  },
   "fixture_license": "Apache-2.0",
-  "observed_limitations": [
-    "Local environment cannot reach GitHub through git transport; CI execution pending."
+  "fixture_sha256": {
+    "tests/scenarios/clone-to-value.json": "2f18925b7b1c7e5c81989b533b15f111ee2a8ea7dde21034016b625323ecfae2",
+    "tests/fixtures/riskweft/C01/positive.json": "d002741b086bd20263c359f527dba431e6522e045328b2ef03723b041dae56b8",
+    "tests/fixtures/riskweft/C01/invalid.json": "08bdb2908d9ce2a934503f13aec9e8624cc43d1b5ff6ee8a2ad20f193f7b837b",
+    "tests/fixtures/riskweft/C01/expected.json": "cf84c6b2153cdd5a0b61993218c1bcc477cce2b8a97abd4f6fd7effb8612556f",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "commands": [
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "output": "plan-consistency workflow succeeded",
+      "run_id": 46849439986
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred.",
+      "run_id": 46849440026
+    },
+    {
+      "command": "node scripts/verify-reference.mjs",
+      "exit_code": 0,
+      "output": {
+        "steps": 9,
+        "negative_cases": 6,
+        "scope": "specification_only",
+        "engine_execution": "not_executed",
+        "fixture_sha256": {
+          "tests/scenarios/clone-to-value.json": "2f18925b7b1c7e5c81989b533b15f111ee2a8ea7dde21034016b625323ecfae2",
+          "tests/fixtures/riskweft/C01/positive.json": "d002741b086bd20263c359f527dba431e6522e045328b2ef03723b041dae56b8",
+          "tests/fixtures/riskweft/C01/invalid.json": "08bdb2908d9ce2a934503f13aec9e8624cc43d1b5ff6ee8a2ad20f193f7b837b",
+          "tests/fixtures/riskweft/C01/expected.json": "cf84c6b2153cdd5a0b61993218c1bcc477cce2b8a97abd4f6fd7effb8612556f",
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      },
+      "invocation": "Executed as child process by reference-contract.test.mjs during npm test",
+      "run_id": 46849440026
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "35 tests passed; 0 failed; 29 reference contract tests and 6 existing tests",
+      "run_id": 46849440026
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "Build step succeeded",
+      "run_id": 46849440026
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "output": "2 passed",
+      "run_id": 46849440026
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": {
+        "passed": true,
+        "stagedTree": "2a104ebb0fb4844fa0bde3dcaee758c389f56ad8",
+        "proof": "real git clone -> npm run setup -> web startup",
+        "coreReady": false
+      },
+      "run_id": 46849440026
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "output": "Web packaging step succeeded",
+      "run_id": 46849440026
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": {
+        "commit": "14226ab9b6eea0432b4f92e4bb93bd178bb50c24",
+        "git_tree": "2a104ebb0fb4844fa0bde3dcaee758c389f56ad8",
+        "current_source_identity": "sha256:55257f2b7d3d9815bbb437fbae8df127341e39be871bc93b3ac376564d857bac"
+      },
+      "run_id": 46849440574
+    }
   ],
-  "passed": false
+  "results": [
+    {
+      "reference_steps": 9,
+      "negative_domain_descriptions": 6,
+      "scope": "specification_only",
+      "engine_execution": "not_executed"
+    },
+    {
+      "positive_and_negative_metadata_regressions": 29,
+      "web_suite_total": 35,
+      "web_suite_failed": 0,
+      "browser_tests_passed": 2
+    },
+    {
+      "workflow_runs": [
+        {
+          "name": "plan-consistency",
+          "id": 46849439986,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46849439986"
+        },
+        {
+          "name": "contracts",
+          "id": 46849440574,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46849440574"
+        },
+        {
+          "name": "web-foundation",
+          "id": 46849440026,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46849440026"
+        },
+        {
+          "name": "control-plane",
+          "id": 46849441270,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46849441270"
+        },
+        {
+          "name": "Scorecard supply-chain security",
+          "id": 46849439878,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/46849439878"
+        }
+      ]
+    }
+  ],
+  "observed_limitations": [
+    "C01 validates the reference contract; no runtime threat evaluation, persistence or full domain recovery has been executed.",
+    "Full product workflow and measured hardware acceptance remain C30 and C28 respectively.",
+    "Evidence refers to the exact tested implementation commit, not the subsequent metadata-only acceptance commit."
+  ],
+  "rollback_or_recovery_observation": "No application data or runtime state was mutated. Revert isolated C01 source changes if needed; actual runtime restore remains unverified.",
+  "core_ready": false,
+  "market_validation": "UNVALIDATED"
 }

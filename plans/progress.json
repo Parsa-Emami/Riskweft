@@ -6,12 +6,12 @@
   "commits": [
     {
       "id": "C01",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C01.json"
       ],
-      "source_identity": null,
-      "notes": "Reference specification, synthetic fixtures and validator implemented; acceptance requires actual CI on this change."
+      "source_identity": "sha256:55257f2b7d3d9815bbb437fbae8df127341e39be871bc93b3ac376564d857bac",
+      "notes": "Specification-only acceptance verified on 14226ab9: nine workflow steps, six invalid domain fixture descriptions, 29 reference contract regressions, all five workflows successful. Engine execution not performed."
     },
     {
       "id": "C02",
