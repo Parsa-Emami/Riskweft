@@ -16,7 +16,7 @@ type Options={signal?:AbortSignal;deadlineMs?:number;onProgress?:(progress:Evalu
 const encoder=new TextEncoder(),size=(s:string)=>encoder.encode(s).byteLength;
 const compare=(a:string,b:string)=>a<b?-1:a>b?1:0;
 const fail=(code:string,message:string):EvaluationResult=>({ok:false,code,message});
-class EvaluationError extends Error{constructor(readonly code:string,message:string){super(message);}}
+class EvaluationError extends Error{readonly code:string;constructor(code:string,message:string){super(message);this.code=code;}}
 function requireEvaluation(value:unknown,code:string,message:string):asserts value{if(!value)throw new EvaluationError(code,message);}
 async function sha(text:string):Promise<string>{
   requireEvaluation(!!globalThis.crypto?.subtle,'HASH_UNAVAILABLE','Secure digest provider unavailable.');
@@ -54,7 +54,7 @@ export async function evaluateArchitecture(revisionText:unknown,packText:unknown
     for(const flow of flows){
       checkpoint();
       const context=readFlowFacts(model,flow.id);
-      const pending:Promise<Finding>[]=[];
+      const pending:Omit<Finding,'id'>[]=[];
       for(const {rule,probe} of probes){
         checkpoint();
         const result=probe(context);
@@ -63,9 +63,9 @@ export async function evaluateArchitecture(revisionText:unknown,packText:unknown
         const facts=result.facts.map((fact,index)=>({field:fact.field,condition:rule.conditions[index],present:fact.actual!==undefined,actual:fact.actual??null,matched:fact.matched}));
         const explanation='Model predicates matched; review the indicated risk. '+facts.map(f=>f.field+' '+f.condition.op+('value' in f.condition?' '+JSON.stringify(f.condition.value):'')+'; observed '+(f.present?JSON.stringify(f.actual):'absent')+'; '+(f.matched?'matched':'not matched')).join(' | ');
         const finding={flow_id:flow.id,source_id:flow.source_id,target_id:flow.target_id,crossing:context.crossing===true,rule_id:rule.id,rule_version:rule.version,category:rule.category,severity:rule.severity,title:rule.title,mitigation:rule.mitigation,explanation,facts};
-        pending.push(sha(FINDING_ID_ALGORITHM+'\n'+JSON.stringify([model.revision.project_id,pack.id,rule.id,rule.version,flow.id])).then(id=>({id,...finding})));
+        pending.push(finding);
       }
-      for(const finding of await Promise.all(pending)){
+      for(const finding of await Promise.all(pending.map(async finding=>({id:await sha(FINDING_ID_ALGORITHM+'\n'+JSON.stringify([model.revision.project_id,pack.id,finding.rule_id,finding.rule_version,flow.id])),...finding})))){
         checkpoint();
         requireEvaluation(!ids.has(finding.id),'DUPLICATE_FINDING','Duplicate finding identity; no partial report.');
         ids.add(finding.id);bytes+=size(JSON.stringify(finding))+1;
