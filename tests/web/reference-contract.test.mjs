@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { readFile, mkdtemp, mkdir, writeFile, symlink, rm, copyFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -61,4 +62,21 @@ test('rejects symlink fixture even when the target contains valid JSON',async()=
     await writeFile(other,JSON.stringify(fixtures.positive)); await rm(target); await symlink(other,target);
     await assert.rejects(verifyReference(root),/Symlink/);
   } finally { await rm(root,{recursive:true,force:true}); }
+});
+
+test('CLI validates repository and reports fixture hashes without engine claims',()=>{
+  const result=spawnSync(process.execPath,['scripts/verify-reference.mjs'],{cwd:repo,encoding:'utf8',timeout:15000});
+  assert.equal(result.status,0,result.stderr);
+  const output=JSON.parse(result.stdout);
+  assert.equal(output.engine_execution,'not_executed');
+  assert.equal(output.scope,'specification_only');
+  assert.equal(output.steps,9);
+  assert.equal(output.negative_cases,6);
+  console.log(JSON.stringify({command:'node scripts/verify-reference.mjs',exit_code:result.status,node:process.version,platform:process.platform,architecture:process.arch,output}));
+});
+
+test('rejects a negative fixture whose mutation no longer creates the intended error',()=>{
+  const f=structuredClone(fixtures);
+  f.invalid.cases[0].patch.value=f.positive.model.components[0].id;
+  assert.throws(()=>validateFixtures(scenario,f),/Invalid negative case/);
 });

@@ -1,6 +1,6 @@
 import { readFile, realpath, lstat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { dirname, resolve, relative, isAbsolute, sep } from 'node:path';
+import { resolve, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -108,8 +108,18 @@ export function validateFixtures(s, f) {
   check(same(o,expected),'Expected outcomes conflict with fixture reference identities');
   const negative=f.invalid.cases;
   check(Array.isArray(negative)&&same(negative.map(x=>x?.id),cases),'Missing invalid fixture case');
-  const codes=['UNKNOWN_COMPONENT','DUPLICATE_ID','UNKNOWN_BOUNDARY','UNSUPPORTED_VERSION','INTEGRITY_MISMATCH','STALE_REVISION'];
-  for (const [i,c] of negative.entries()) check(str(c.operation)&&obj(c.patch)&&str(c.patch.path)&&Object.hasOwn(c.patch,'value')&&c.error_code===codes[i]&&c.state_unchanged===true,'Invalid negative case: '+c.id);
+  const descriptions=[
+    {operation:'import',path:'flows/0/target_id',valid:v=>str(v)&&!cs.includes(v),code:'UNKNOWN_COMPONENT'},
+    {operation:'import',path:'components/1/id',valid:v=>v===cs[0]&&cs.length>1,code:'DUPLICATE_ID'},
+    {operation:'import',path:'components/1/boundary_id',valid:v=>str(v)&&!bs.includes(v)&&v!==b.id,code:'UNKNOWN_BOUNDARY'},
+    {operation:'import-bundle',path:'schema_version',valid:v=>Number.isInteger(v)&&v!==1,code:'UNSUPPORTED_VERSION'},
+    {operation:'restore',path:'digest',valid:v=>str(v)&&!/^[a-f0-9]{64}$/.test(v),code:'INTEGRITY_MISMATCH'},
+    {operation:'commit',path:'base_revision_id',valid:v=>v===m.revision_id&&v!==e.revision_id,code:'STALE_REVISION'}
+  ];
+  for (const [i,c] of negative.entries()) {
+    const d=descriptions[i];
+    check(c.operation===d.operation&&obj(c.patch)&&c.patch.path===d.path&&d.valid(c.patch.value)&&c.error_code===d.code&&c.state_unchanged===true,'Invalid negative case: '+c.id);
+  }
   return {steps:steps.length,negative_cases:cases.length,scope:'specification_only',engine_execution:'not_executed'};
 }
 async function readContained(repo, path) {
