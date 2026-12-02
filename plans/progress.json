@@ -141,12 +141,12 @@
     },
     {
       "id": "C16",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C16.json"
       ],
-      "source_identity": null,
-      "notes": "Deterministic all-flow evaluation, bounded reports, stable IDs and dual actual Workers implemented; CI pending."
+      "source_identity": "sha256:f4671bc2b8f28d5207e19cb9be50a52cb15a7c3a35c150d4dc5cc1b07fa4ed5e",
+      "notes": "Verified 5481c65: deterministic all-flow rule evaluation, stable finding IDs, provenance and report digest, actual primary/verifier Workers, complete-only results, cancellation/deadline/stale output and accepted IndexedDB invariants. 354 distinct tests, six workflows passed. C17 facts and mitigation provenance next."
     },
     {
       "id": "C17",

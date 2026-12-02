@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C15_CONTEXTUAL_STRIDE_VERIFIED",
+    "engine_status": "C16_DETERMINISTIC_EVALUATION_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -121,7 +121,12 @@
       "rules": "bounded declarative compiler, versioned digest, explicit draft attachment",
       "stride": "eight versioned contextual rules across six categories; per-rule fixtures and selected-flow preview only",
       "stride_pack_digest": "f59015e1204393e1a643308f9fc5991bdeab6de398200afd5516a4e9252eee3d",
-      "stride_full_evaluation": false
+      "stride_full_evaluation": true,
+      "evaluation": "all directed flows against selected compiled flow-target rules; stable finding IDs, explained facts, complete-only reports and dual Workers",
+      "evaluation_persisted": false,
+      "evaluation_max_findings": 4096,
+      "evaluation_max_result_bytes": 4194304,
+      "evaluation_deadline_ms": 5000
     }
   },
   "web_version": "0.0.1",

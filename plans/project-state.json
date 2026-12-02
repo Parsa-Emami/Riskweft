@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "8133066ad4043e17481b9c2a6c515ba873672fd4",
+  "reviewed_commit": "5481c650d51c9bb934d13738fb86446c2c3faf17",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -25,11 +25,12 @@
     "verified C13 native accessible entity tables, typed trust boundary commands, keyboard layout, stable focus and 320/360px regression",
     "verified C14 bounded strict declarative compiler and actual worker with digest attachment",
     "verified C15 eight contextual STRIDE rules with per-rule positive/negative fixtures, digest-bound single-flow Worker and explained outcomes",
-    "CR-03 cumulative focused source review with resolved high findings in scope and captured-input Worker hardening"
+    "CR-03 cumulative focused source review with resolved high findings in scope and captured-input Worker hardening",
+    "verified C16 all-flow deterministic evaluation, stable finding IDs and digest-bound report, dual actual Workers, bounded cancellation and read-only findings UI"
   ],
-  "engine": "Verified C15 contextual STRIDE pack and single-flow preview, C14 compiler, typed architecture, canonical hashing, immutable storage and accessible editing; full evaluation pending",
-  "next_task": "C16",
+  "engine": "Verified C16 deterministic all-flow evaluation using compiled digest-bound flow rules, stable finding IDs, explained facts, two actual Workers and complete-only results; C17 structured fact and mitigation provenance pending",
+  "next_task": "C17",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C15_CONTEXTUAL_STRIDE_VERIFIED"
+  "local_engine_status": "C16_DETERMINISTIC_EVALUATION_VERIFIED"
 }
