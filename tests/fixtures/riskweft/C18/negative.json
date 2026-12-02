@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": {
+    "empty_rationale": "INVALID_OPERATION",
+    "duplicate_transition": "INVALID_OPERATION",
+    "stale_sequence": "STALE_GENERATION",
+    "reused_operation": "REPLAY_CONFLICT",
+    "wrong_evidence": "INVALID_OPERATION",
+    "tampered_history": "INTEGRITY_MISMATCH",
+    "quota": "QUOTA_EXCEEDED",
+    "abort": "INTERRUPTED"
+  }
+}

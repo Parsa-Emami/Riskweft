@@ -39,3 +39,5 @@ C15 adds `npm run test:stride`, eight positive and eight negative rule scenarios
 C16 adds `npm run test:evaluation` for full-flow deterministic replay, pack binding, actual Worker cancellation/deadline/tamper rejection, immutable history and responsive findings. Required independent discovery includes `replay.test.ts` and `evaluation.spec.ts`.
 
 C17 adds `npm run test:provenance` for exact C16 report compatibility, structured facts, tampering, actual Worker response binding and IndexedDB fresh-tab recovery. Both suites are mandatory in independent runtime discovery.
+
+C18 adds `npm run test:triage` for lifecycle, chain integrity, source binding, real IndexedDB concurrency, abort/quota/lost acknowledgement and fresh-tab recovery. Both suites are mandatory in runtime discovery.

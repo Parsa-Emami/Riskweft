@@ -52,3 +52,5 @@ C15 adds eight contextual STRIDE rules and a single-flow preview, with explicit 
 C16 evaluates every data flow against the selected compiled pack in separate primary and verifier Workers. Stable finding IDs and report digest, complete-only results, bounded pagination, cancellation and stale draft fencing are documented in [evaluation architecture](docs/architecture/EVALUATION.md).
 
 C17 adds structured threat evidence, stable mitigation identity and source-recomputed provenance in both evaluation Workers. See [Threat provenance](docs/architecture/THREAT_PROVENANCE.md).
+
+C18 adds evidence-bound local threat triage, explicit reopen, stale/inactive distinction and atomic review history. See [Threat triage](docs/architecture/THREAT_TRIAGE.md).

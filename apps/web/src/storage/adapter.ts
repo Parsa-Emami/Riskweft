@@ -3,7 +3,7 @@ import {revisionRange,validateRevisionKeys,appendRevisions} from './revisions.ts
 import {LocalAuthority,StorageError,demand,stableId,type Scope,type Session,type Head,type CommitRequest,type CommitResult} from '../../../../packages/domain/src/storage.ts';
 export const DATABASE='riskweft-local-c05';
 const STORE='workspace';
-function normalize(error:unknown):StorageError{
+export function normalize(error:unknown):StorageError{
   if(error instanceof StorageError)return error;
   if(error instanceof DOMException){
     if(error.name==='QuotaExceededError')return new StorageError('QUOTA_EXCEEDED','Browser quota exceeded; previous state retained.');
@@ -12,7 +12,7 @@ function normalize(error:unknown):StorageError{
   }
   return new StorageError('STORAGE_UNAVAILABLE','Browser storage unavailable; no success acknowledged.');
 }
-function openDatabase():Promise<IDBDatabase>{
+export function openDatabase():Promise<IDBDatabase>{
   return new Promise((resolve,reject)=>{
     if(!globalThis.indexedDB){reject(new StorageError('PROVIDER_UNAVAILABLE','IndexedDB unavailable.'));return;}
     let settled=false;
@@ -54,7 +54,7 @@ function snapshotTransaction(db:IDBDatabase,scope:Scope,mode:IDBTransactionMode,
     }catch(error){failure=error;try{tx.abort();}catch{clearTimeout(timer);reject(normalize(error));}}
   });
 }
-async function checkQuota(snapshot:unknown):Promise<void>{
+export async function checkQuota(snapshot:unknown):Promise<void>{
   demand(!!navigator.storage?.estimate,'PROVIDER_UNAVAILABLE','Browser quota estimate unavailable.');
   const {usage,quota}=await navigator.storage.estimate();
   demand(typeof usage==='number'&&Number.isFinite(usage)&&usage>=0&&typeof quota==='number'&&Number.isFinite(quota)&&quota>=0,'STORAGE_UNAVAILABLE','Browser quota estimate unavailable.');

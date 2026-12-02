@@ -1,6 +1,7 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {EVALUATION_LIMITS,type EvaluationRequest,type EvaluationReport} from '../../../../packages/domain/src/evaluation.ts';
 import type {ThreatResult,Provenance} from '../../../../packages/domain/src/threats.ts';
+import {Threats} from '../pages/Threats';
 import {ThreatInspector} from './ThreatInspector';
 import {MAX_REVISION_BYTES} from '../../../../packages/domain/src/contracts.ts';
 import {RULE_LIMITS} from '../../../../packages/domain/src/rules/compiler.ts';
@@ -13,6 +14,7 @@ export function EvaluationPanel({input,epoch,packText,selectFlow}:Props){
   currentPack.current=packText;
   const visible=report?.epoch===epoch()&&report.packText===packText?report.report:null;
   const provenance=visible?report?.provenance:null;
+  const reviewProof=useMemo(()=>visible&&provenance?{ok:true as const,report:visible,provenance}:null,[visible,provenance]);
   const release=(job:Job)=>{if(active.current!==job)return false;active.current=null;if(job.timer!==null)clearTimeout(job.timer);for(const worker of job.workers){worker.onmessage=null;worker.onerror=null;worker.onmessageerror=null;worker.terminate();}return true;};
   const finish=(job:Job,next:string)=>{if(release(job)){setBusy(false);setProgress(null);setMessage(next);}};
   useEffect(()=>()=>{if(active.current)release(active.current);},[]);
@@ -68,5 +70,6 @@ export function EvaluationPanel({input,epoch,packText,selectFlow}:Props){
         <div className="filters"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)}>Previous findings</button><button type="button" disabled={(page+1)*PAGE_SIZE>=visible.findings.length} onClick={()=>setPage(p=>p+1)}>Next findings</button></div>
         {visible.findings.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).map((f,index)=><details key={f.id} data-testid="evaluation-finding" data-finding-id={f.id} data-rule-id={f.rule_id}><summary>{f.severity} · {f.category} · {f.flow_id} · {f.title}</summary><p>Finding <code>{f.id}</code></p><p>{f.rule_id} v{f.rule_version} · {f.source_id} → {f.target_id} · {f.crossing?'boundary crossing':'same boundary'}</p><p>{f.explanation}</p><p>Suggested mitigation: {f.mitigation}</p><ThreatInspector threat={provenance.threats[page*PAGE_SIZE+index]}/><button type="button" onClick={()=>selectFlow(f.flow_id)}>Select flow in editor and diagram</button></details>)}</>}
     </div>}
+    <Threats proof={reviewProof} input={input} packText={packText} epoch={epoch} selectFlow={selectFlow}/>
   </section>;
 }

@@ -1,0 +1,10 @@
+{
+  "planning_template": false,
+  "commit_id": "C18",
+  "scope": "Threat review lifecycle and persistent decision history",
+  "passed": false,
+  "base_commit": "0f226505f7072c396ea3f245912df55c03a15787",
+  "source_identity": null,
+  "commands": [],
+  "results": []
+}
