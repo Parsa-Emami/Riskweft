@@ -105,10 +105,12 @@
     },
     {
       "id": "C12",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C12.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Canonical SVG diagram projection and draft-only layout commands implemented; actual CI acceptance pending."
     },
     {
       "id": "C13",

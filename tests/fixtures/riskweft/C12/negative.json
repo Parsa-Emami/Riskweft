@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "missing",
+      "node": "missing",
+      "point": {
+        "x": 0,
+        "y": 0
+      },
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "limit",
+      "node": "api",
+      "point": {
+        "x": 1000001,
+        "y": 0
+      },
+      "code": "INVALID_LAYOUT"
+    },
+    {
+      "id": "unsafe",
+      "node": "constructor",
+      "point": {
+        "x": 0,
+        "y": 0
+      },
+      "code": "UNKNOWN_COMPONENT"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "revision": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "revision-c03",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": "service"
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api"
+      },
+      {
+        "id": "persist",
+        "source_id": "api",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "client": {
+        "x": 60,
+        "y": 100
+      },
+      "api": {
+        "x": 240,
+        "y": 100
+      },
+      "store": {
+        "x": 420,
+        "y": 100
+      }
+    }
+  },
+  "move": {
+    "id": "api",
+    "point": {
+      "x": 270,
+      "y": 140
+    }
+  },
+  "expected_layout": {
+    "client": {
+      "x": 60,
+      "y": 100
+    },
+    "api": {
+      "x": 270,
+      "y": 140
+    },
+    "store": {
+      "x": 420,
+      "y": 100
+    }
+  },
+  "expected": {
+    "nodes": [
+      "api",
+      "client",
+      "store"
+    ],
+    "edges": [
+      "persist",
+      "request"
+    ],
+    "crossings": [
+      "request"
+    ],
+    "members": [
+      "api",
+      "store"
+    ]
+  }
+}

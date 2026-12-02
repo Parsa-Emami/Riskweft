@@ -1,13 +1,12 @@
 import {useMemo,useState,type FormEvent} from 'react';
 import {applyEditorCommand,readDraft,type EditorCommand} from '../../../../packages/domain/src/editor.ts';
 import {LIMITS,type ArchitectureComponent,type ArchitectureFlow,type ComponentKind} from '../../../../packages/domain/src/contracts.ts';
-type Props={input:string;epoch:number;apply:(text:string,expectedEpoch:number)=>boolean;engineReady:boolean};
+type Props={input:string;epoch:number;apply:(text:string,expectedEpoch:number)=>boolean;engineReady:boolean;componentSelection:string;flowSelection:string;selectComponent:(id:string)=>void;selectFlow:(id:string)=>void};
 const get=(data:FormData,name:string)=>String(data.get(name)??'');
 const optional=(data:FormData,name:string)=>{const value=get(data,name);return value===''?{}:{[name]:value};};
 const kinds:ComponentKind[]=['external-actor','process','data-store'];
-export function Editor({input,epoch,apply,engineReady}:Props){
+export function Editor({input,epoch,apply,engineReady,componentSelection,flowSelection,selectComponent:setComponentSelection,selectFlow:setFlowSelection}:Props){
   const parsed=useMemo(()=>readDraft(input),[input]);
-  const [componentSelection,setComponentSelection]=useState(''),[flowSelection,setFlowSelection]=useState('');
   const [notice,setNotice]=useState<{epoch:number;text:string;error:boolean}|null>(null);
   const revision=parsed.ok?parsed.revision:null;
   const component=revision?.components.find(row=>row.id===componentSelection);

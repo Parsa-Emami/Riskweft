@@ -1,0 +1,10 @@
+{
+  "planning_template": false,
+  "commit_id": "C12",
+  "scope": "Canonical architecture diagram and layout projection",
+  "passed": false,
+  "base_commit": "751daa03fc0f9eee4d8ece62336290f2660162a6",
+  "source_identity": null,
+  "commands": [],
+  "results": []
+}

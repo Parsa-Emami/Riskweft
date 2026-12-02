@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { EngineClient, type EngineState } from './client';
 import { ImportPanel } from './ImportPanel';
+import { Canvas } from '../components/Canvas';
 import { Editor } from '../pages/Editor';
 import { StoragePanel } from '../storage/StoragePanel';
 import sample from '../../../../tests/fixtures/riskweft/C03/positive.json';
@@ -10,16 +11,18 @@ export function EnginePanel() {
   const [state,setState]=useState<EngineState>(initial);
   const [input,setDraft]=useState(JSON.stringify(sample,null,2));
   const draftEpoch=useRef(0);
+  const [componentSelection,setComponentSelection]=useState(''),[flowSelection,setFlowSelection]=useState('');
   const setInput=(text:string)=>{draftEpoch.current++;setDraft(text);};
   const client=useRef<EngineClient|null>(null);
   const [inspectedInput,setInspectedInput]=useState<string|null>(null);
   const inspect=(text:string)=>{if(state.phase==='ready'){setInspectedInput(text);client.current?.inspect(text);}};
+  const applyDraft=(text:string,epoch:number)=>{if(draftEpoch.current!==epoch)return false;setInput(text);inspect(text);return true;};
   useEffect(()=>{
     const engine=new EngineClient(setState);client.current=engine;engine.start();
     return()=>{engine.dispose();client.current=null;};
   },[]);
   return <section className="panel" aria-label="Local engine">
-    <div className="eyebrow">Browser-local runtime · C11</div>
+    <div className="eyebrow">Browser-local runtime · C12</div>
     <h2>Architecture topology inspection</h2>
     <p>Run the local TypeScript worker on a bounded version 1 architecture revision with typed components, flows and trust boundaries. Inspection is separate from explicit local storage; this is not a security assessment.</p>
     <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>
@@ -30,7 +33,8 @@ export function EnginePanel() {
     <textarea id="engine-input" rows={7} value={input} onChange={event=>setInput(event.target.value)} style={{display:'block',width:'100%',boxSizing:'border-box',marginBlock:'0.75rem'}} />
     <div className="filters"><button type="button" onClick={()=>setInput(JSON.stringify(sample,null,2))}>Load synthetic revision</button><button type="button" onClick={()=>inspect(input)} disabled={state.phase!=='ready'}>Inspect revision</button></div>
     <ImportPanel epoch={()=>draftEpoch.current} apply={text=>{setInput(text);inspect(text);}}/>
-    <Editor input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={(text,epoch)=>{if(draftEpoch.current!==epoch)return false;setInput(text);inspect(text);return true;}}/>
+    <Canvas input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={applyDraft} componentSelection={componentSelection} flowSelection={flowSelection} selectComponent={setComponentSelection} selectFlow={setFlowSelection}/>
+    <Editor input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={applyDraft} componentSelection={componentSelection} flowSelection={flowSelection} selectComponent={setComponentSelection} selectFlow={setFlowSelection}/>
     <StoragePanel input={input} epoch={()=>draftEpoch.current} restore={text=>{setInput(text);inspect(text);}}/>
     {state.semanticHash&&state.projection&&inspectedInput===input&&<p className="muted" data-testid="semantic-hash">{state.semanticHash.algorithm}: <code>{state.semanticHash.digest}</code></p>}
     {state.projection&&inspectedInput===input&&<div className="preview" aria-label="Topology result" data-testid="topology-result">
