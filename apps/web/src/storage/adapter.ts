@@ -13,7 +13,8 @@ function openDatabase():Promise<IDBDatabase>{
   return new Promise((resolve,reject)=>{
     if(!globalThis.indexedDB){reject(new StorageError('PROVIDER_UNAVAILABLE','IndexedDB unavailable.'));return;}
     let settled=false;
-    const request=indexedDB.open(DATABASE,1);
+    let request:IDBOpenDBRequest;
+    try{request=indexedDB.open(DATABASE,1);}catch(error){reject(normalize(error));return;}
     const fail=(error:unknown)=>{if(!settled){settled=true;clearTimeout(timer);reject(normalize(error));}};
     const timer=setTimeout(()=>fail(new StorageError('STORAGE_UNAVAILABLE','Storage open deadline exceeded.')),5000);
     request.onupgradeneeded=()=>{if(settled){request.transaction?.abort();return;}request.result.createObjectStore(STORE);};
