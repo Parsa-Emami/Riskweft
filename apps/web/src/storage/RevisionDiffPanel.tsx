@@ -9,7 +9,7 @@ export function RevisionDiffPanel({revisions,busy,readArchive}:Props){
  const running=useRef(false),mounted=useRef(true);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
  const validFrom=revisions.some(r=>r.revisionId===from)?from:'',validTo=revisions.some(r=>r.revisionId===to)?to:'';
- const result=report&&report.from.revisionId===validFrom&&report.to.revisionId===validTo?report:null;
+ const result=report&&report.from.revisionId===validFrom&&report.to.revisionId===validTo&&revisions.find(r=>r.revisionId===validFrom)?.semanticHash.digest===report.from.semanticHash.digest&&revisions.find(r=>r.revisionId===validTo)?.semanticHash.digest===report.to.semanticHash.digest?report:null;
  const run=async()=>{
   if(running.current||busy||!validFrom||!validTo||validFrom===validTo)return;
   running.current=true;setWorking(true);setReport(null);setMessage('Comparing retained revisions.');

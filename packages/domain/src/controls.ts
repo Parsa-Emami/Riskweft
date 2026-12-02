@@ -99,6 +99,6 @@ export function traceability(state:ControlState,proof:Provenance|null){
  const c=state.controls.find(x=>x.id===m.controlId),t=proof?.threats.find(x=>x.id===m.threatId&&x.mitigation.id===m.mitigationId);
  const presence=!proof?'unassessed':!t||!c?'unresolved':same(bindMitigation(t,c),m)?'current':'stale';
  const requirements=state.links.filter(x=>x.controlId===m.controlId).map(x=>x.requirementId);
- return (requirements.length?requirements:[null]).map(requirementId=>({...m,requirementId,presence,status:c?.status??null}));
+ return (requirements.length?requirements:[null]).map(requirementId=>({...m,requirementId,presence,status:c&&c.version===m.controlVersion?c.status:null}));
  });
 }

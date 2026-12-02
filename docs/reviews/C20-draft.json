@@ -1,0 +1,84 @@
+{
+  "review_id": "CR-04",
+  "commit_id": "C20",
+  "status": "in_progress",
+  "passed": false,
+  "reviewer_type": "internal assistant source inspection; not external audit",
+  "review_scope": "Five latest main commits plus changed-file inventory C15..C20 and focused review of C16 evaluation, C17 provenance, C18 triage, C19 controls, C20 diff and persistence/UI boundaries.",
+  "reviewed_git_commit": "699765e344c383b45019ec145e9ff40ac9a84885",
+  "reviewed_paths": [
+    "packages/domain/src/evaluation.ts",
+    "packages/domain/src/threats.ts",
+    "packages/domain/src/triage.ts",
+    "packages/domain/src/controls.ts",
+    "packages/domain/src/diff.ts",
+    "apps/web/src/engine/EvaluationPanel.tsx",
+    "apps/web/src/pages/Threats.tsx",
+    "apps/web/src/pages/ControlsPanel.tsx",
+    "apps/web/src/storage/controls.ts",
+    "apps/web/src/storage/triage.ts",
+    "apps/web/src/storage/RevisionDiffPanel.tsx",
+    "apps/web/src/storage/StoragePanel.tsx",
+    "scripts/verify_runtime_prerequisites.py",
+    "scripts/verify-review-gates.mjs",
+    "docs/evidence/C19.json",
+    "plans/progress.json"
+  ],
+  "reviewed_main_commits": [
+    "6c08ad44cb1f4dee45cd554672f1b1f638b341b3",
+    "918a3a4b44622a72521add52c1bcc3e4b58dccdc",
+    "95e7b26c7aacefaecf5e777d7d84ce9a39bebdda",
+    "2871fc35290470f5fb85e8802392752ee588d08b",
+    "d45520206cd9c1f793ad36e77a8e90a48ddc70ec"
+  ],
+  "areas": {
+    "architecture": "C16-C20 separation of canonical model, evidence, local journals and projection preserved; C20 synchronized with verified C19.",
+    "correctness": "Found stale control status projection and diff result identity fencing; corrections submitted.",
+    "security": "Current evidence recomputation and strict parsers inspected; local hash chains are not signatures or external authority.",
+    "dependency_integrity": "No new dependencies in C19/C20; main six workflows passed; pending candidate proof.",
+    "tests": "C19 17 dedicated and main runtime 356 passed; C20 exact-source tests and correction regression pending.",
+    "performance": "Bounded model and journals inspected; hardware target measurement remains C28.",
+    "accessibility": "Native controls and scrollable tables inspected; new browser and keyboard evidence pending.",
+    "documentation": "C19 acceptance recorded and docs updated; C20 remains candidate.",
+    "rollback_recovery": "Existing CAS and operation ledger preserved; C20 writer termination and replay proof pending."
+  },
+  "findings": [
+    {
+      "id": "CR04-01",
+      "severity": "high",
+      "description": "Stale mapping showed newer control verification status beside earlier version.",
+      "status": "fix_pending_retest"
+    },
+    {
+      "id": "CR04-02",
+      "severity": "medium",
+      "description": "Diff projection was keyed only by revision ID; require matching retained semantic hashes.",
+      "status": "fix_pending_retest"
+    },
+    {
+      "id": "CR04-03",
+      "severity": "medium",
+      "description": "C20 and C21 branches lack actual CI results; must verify on correct base.",
+      "status": "open"
+    },
+    {
+      "id": "CR04-04",
+      "severity": "medium",
+      "description": "Historical local digest chains do not provide external attestation or anti-rollback.",
+      "status": "residual_pending_review"
+    }
+  ],
+  "critical_high_unresolved": 1,
+  "commands": [
+    {
+      "command": "GitHub Actions runtime on 918a3a4",
+      "exit_code": 0,
+      "run_id": 46934630361
+    },
+    {
+      "command": "C20 exact-source runtime",
+      "exit_code": null
+    }
+  ],
+  "limitations": "Focused source inspection and changed-file inventory, not exhaustive cumulative file-by-file audit; final review record docs/reviews/C20.json must wait until exact-source tests and remaining review."
+}
