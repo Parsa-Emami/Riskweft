@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "9e2b3ea023711df20fcf64f84c463fadbc2518d4",
-  "scope": "C19 verified; CR-04 partial review and corrections; C20/C21/C22 candidates pending exact-source CI",
+  "scope": "C19 verified; CR-04 partial review; C20-C23 candidates pending actual source-bound CI",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -237,12 +237,23 @@
     "apps/web/src/pages/BundlePanel.tsx",
     "tests/browser/bundle.spec.ts",
     "tests/fixtures/riskweft/C22/",
-    "docs/architecture/C22-PORTABLE-BUNDLE.md"
+    "docs/architecture/C22-PORTABLE-BUNDLE.md",
+    "packages/domain/src/report-document.ts",
+    "packages/domain/src/report.ts",
+    "packages/domain/tests/report.test.ts",
+    "apps/web/src/pages/Report.tsx",
+    "apps/web/src/pages/BundlePanel.tsx",
+    "apps/web/src/workers/report.ts",
+    "apps/web/tests/report.spec.ts",
+    "tests/browser/report.spec.ts",
+    "tests/fixtures/riskweft/C23/",
+    "docs/architecture/C23-PRINTABLE-REPORT.md"
   ],
   "blockers": [
     "C20 exact-source runtime and mandatory cumulative review outstanding.",
     "C21 blocked by C20 acceptance and exact-source tests.",
-    "C22 requires verified C21, runtime tests and source-bound evidence. Imported unsigned reports never replace accepted authority."
+    "C22 requires verified C21, runtime tests and source-bound evidence. Imported unsigned reports never replace accepted authority.",
+    "C23 requires verified C22 and actual browser HTML/print/security acceptance. C20-C22 checks not observed; local Node v22.16.0 differs from locked v24.19.0 and GitHub DNS unavailable."
   ],
   "next_task": "C20",
   "core_ready": false,

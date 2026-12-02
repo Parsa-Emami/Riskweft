@@ -198,10 +198,10 @@
     },
     {
       "id": "C23",
-      "status": "planned",
+      "status": "blocked",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent offline HTML candidate; C22 verification and exact-source runtime acceptance required. No runtime acceptance claimed."
     },
     {
       "id": "C24",
