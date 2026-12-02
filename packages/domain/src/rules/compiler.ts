@@ -19,7 +19,7 @@ export type CompilationResult={ok:true;compiled:CompiledPack}|{ok:false;code:Rul
 type Options={signal?:AbortSignal;deadlineMs?:number};
 const compare=(a:string,b:string)=>a<b?-1:a>b?1:0;
 const allowed=(list:readonly string[],x:unknown):x is string=>typeof x==='string'&&list.includes(x);
-class CompileError extends Error{constructor(readonly code:RuleCode,message:string){super(message);}}
+class CompileError extends Error{readonly code:RuleCode;constructor(code:RuleCode,message:string){super(message);this.code=code;}}
 function requireRule(value:unknown,code:RuleCode,message:string):asserts value{if(!value)throw new CompileError(code,message);}
 function object(value:unknown):value is Record<string,unknown>{return value!==null&&typeof value==='object'&&!Array.isArray(value)&&Object.getPrototypeOf(value)===Object.prototype;}
 const optionalFields=new Set<Field>(['flow.protocol','flow.authentication','flow.data_classification','source.owner','target.owner']);
