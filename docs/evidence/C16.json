@@ -1,0 +1,10 @@
+{
+  "planning_template": false,
+  "commit_id": "C16",
+  "scope": "Deterministic full-flow evaluation and worker execution",
+  "passed": false,
+  "base_commit": "8499908eefe7badab0cd581298a59d6a32c4bc76",
+  "source_identity": null,
+  "commands": [],
+  "results": []
+}

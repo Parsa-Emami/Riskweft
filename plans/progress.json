@@ -141,10 +141,12 @@
     },
     {
       "id": "C16",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C16.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Deterministic all-flow evaluation, bounded reports, stable IDs and dual actual Workers implemented; CI pending."
     },
     {
       "id": "C17",

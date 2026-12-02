@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "wrong-digest",
+      "patch": {
+        "rule_pack_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "code": "PACK_DIGEST_MISMATCH"
+    },
+    {
+      "id": "unknown-source",
+      "patch": {
+        "flows": [
+          {
+            "id": "broken",
+            "source_id": "unknown",
+            "target_id": "api"
+          }
+        ]
+      },
+      "code": "UNKNOWN_COMPONENT"
+    },
+    {
+      "id": "unsupported-schema",
+      "patch": {
+        "schema_version": 2
+      },
+      "code": "UNSUPPORTED_VERSION"
+    },
+    {
+      "id": "duplicate-flow",
+      "patch": {
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          },
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          }
+        ]
+      },
+      "code": "DUPLICATE_ID"
+    }
+  ],
+  "authenticated_expected_removed": "RW-REF-SPOOF-001"
+}

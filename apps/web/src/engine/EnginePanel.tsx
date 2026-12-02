@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { EngineClient, type EngineState } from './client';
+import { EvaluationPanel } from './EvaluationPanel';
 import { StridePanel } from './StridePanel';
 import { RulePanel } from './RulePanel';
 import { ImportPanel } from './ImportPanel';
@@ -13,6 +14,7 @@ export function EnginePanel() {
   const [state,setState]=useState<EngineState>(initial);
   const [input,setDraft]=useState(JSON.stringify(sample,null,2));
   const draftEpoch=useRef(0);
+  const [evaluationPack,setEvaluationPack]=useState<string|null>(null);
   const [componentSelection,setComponentSelection]=useState(''),[flowSelection,setFlowSelection]=useState('');
   const setInput=(text:string)=>{draftEpoch.current++;setDraft(text);};
   const client=useRef<EngineClient|null>(null);
@@ -24,7 +26,7 @@ export function EnginePanel() {
     return()=>{engine.dispose();client.current=null;};
   },[]);
   return <section className="panel" aria-label="Local engine">
-    <div className="eyebrow">Browser-local runtime · C15</div>
+    <div className="eyebrow">Browser-local runtime · C16</div>
     <h2>Architecture topology inspection</h2>
     <p>Run the local TypeScript worker on a bounded version 1 architecture revision with typed components, flows and trust boundaries. Inspection is separate from explicit local storage; this is not a security assessment.</p>
     <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>
@@ -38,8 +40,9 @@ export function EnginePanel() {
     <p><a className="editor-skip" href="#architecture-editor-heading" onClick={event=>{event.preventDefault();document.getElementById('architecture-editor-heading')?.focus();}}>Skip diagram to table editor</a></p>
     <Canvas input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={applyDraft} componentSelection={componentSelection} flowSelection={flowSelection} selectComponent={setComponentSelection} selectFlow={setFlowSelection}/>
     <Editor input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={applyDraft} componentSelection={componentSelection} flowSelection={flowSelection} selectComponent={setComponentSelection} selectFlow={setFlowSelection}/>
-    <RulePanel input={input} epoch={draftEpoch.current} apply={applyDraft}/>
+    <RulePanel input={input} epoch={draftEpoch.current} apply={applyDraft} onCompiled={setEvaluationPack}/>
     <StridePanel input={input} epoch={()=>draftEpoch.current}/>
+    <EvaluationPanel input={input} epoch={()=>draftEpoch.current} packText={evaluationPack} selectFlow={setFlowSelection}/>
     <StoragePanel input={input} epoch={()=>draftEpoch.current} restore={text=>{setInput(text);inspect(text);}}/>
     {state.semanticHash&&state.projection&&inspectedInput===input&&<p className="muted" data-testid="semantic-hash">{state.semanticHash.algorithm}: <code>{state.semanticHash.digest}</code></p>}
     {state.projection&&inspectedInput===input&&<div className="preview" aria-label="Topology result" data-testid="topology-result">

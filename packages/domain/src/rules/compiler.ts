@@ -82,14 +82,23 @@ export function attachRuleDigest(text:string,digest:string):{ok:true;text:string
   if(new TextEncoder().encode(output).byteLength>MAX_REVISION_BYTES)return {ok:false,code:'INPUT_TOO_LARGE',message:'Draft exceeds revision size limit.'};
   const verified=readDraft(output);return verified.ok?{ok:true,text:output}:verified;
 }
-export function probeRule(rule:Rule,revision:ArchitectureRevision,flowId:string):{matched:boolean;facts:{field:Field;actual:Scalar|undefined;matched:boolean}[]}{
+export type FlowFacts=Readonly<Record<Field,Scalar|undefined>>;
+export function readFlowFacts(model:ArchitectureModel,flowId:string):FlowFacts{
+  const flow=model.flow(flowId);
+  if(!flow)throw new Error('Unknown flow.');
+  const source=model.component(flow.source_id)!,target=model.component(flow.target_id)!;
+  return Object.freeze({'flow.protocol':flow.protocol,'flow.authentication':flow.authentication,'flow.data_classification':flow.data_classification,'source.kind':source.kind,'target.kind':target.kind,'source.boundary_id':source.boundary_id,'target.boundary_id':target.boundary_id,'source.owner':source.owner,'target.owner':target.owner,crossing:model.crossesBoundary(flow.id)});
+}
+export function createRuleProbe(rule:Rule):(facts:FlowFacts)=>{matched:boolean;facts:{field:Field;actual:Scalar|undefined;matched:boolean}[]}{
   requireRule(object(rule)&&matchesContract(rule,schema.properties.rules.items as unknown as Parameters<typeof matchesContract>[1])&&idValid(rule.id)&&rule.conditions.length>0&&rule.conditions.length<=RULE_LIMITS.conditions,'INVALID_PACK','Unvalidated rule supplied to predicate probe.');
   const seen=new Set<string>();
   for(const condition of rule.conditions){validateCondition(condition);const key=JSON.stringify(canonicalCondition(condition));requireRule(!seen.has(key),'DUPLICATE_CONDITION','Duplicate condition.');seen.add(key);}
-  const model=ArchitectureModel.from(revision),flow=model.flow(flowId);
-  if(!flow)throw new Error('Unknown flow.');
-  const source=model.component(flow.source_id)!,target=model.component(flow.target_id)!;
-  const facts:Record<Field,Scalar|undefined>={'flow.protocol':flow.protocol,'flow.authentication':flow.authentication,'flow.data_classification':flow.data_classification,'source.kind':source.kind,'target.kind':target.kind,'source.boundary_id':source.boundary_id,'target.boundary_id':target.boundary_id,'source.owner':source.owner,'target.owner':target.owner,crossing:model.crossesBoundary(flow.id)};
-  const outcomes=rule.conditions.map(c=>{const actual=facts[c.field];const matched=c.op==='missing'?actual===undefined:c.op==='present'?actual!==undefined:'value' in c&&actual!==undefined&&(c.op==='eq'?actual===c.value:actual!==c.value);return {field:c.field,actual,matched};});
-  return {matched:rule.match==='all'?outcomes.every(x=>x.matched):outcomes.some(x=>x.matched),facts:outcomes};
+  const conditions=rule.conditions.map(canonicalCondition),match=rule.match;
+  return facts=>{
+    const outcomes=conditions.map(c=>{const actual=facts[c.field];const matched=c.op==='missing'?actual===undefined:c.op==='present'?actual!==undefined:'value' in c&&actual!==undefined&&(c.op==='eq'?actual===c.value:actual!==c.value);return {field:c.field,actual,matched};});
+    return {matched:match==='all'?outcomes.every(x=>x.matched):outcomes.some(x=>x.matched),facts:outcomes};
+  };
+}
+export function probeRule(rule:Rule,revision:ArchitectureRevision,flowId:string){
+  return createRuleProbe(rule)(readFlowFacts(ArchitectureModel.from(revision),flowId));
 }
