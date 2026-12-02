@@ -78,12 +78,12 @@
     },
     {
       "id": "C09",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C09.json"
       ],
-      "source_identity": null,
-      "notes": "Immutable revision records and atomic history, head and ledger transactions implemented; CI pending."
+      "source_identity": "sha256:7311711a5f71d0f05dc54dc1f8e0adfb8f37e2bd27bc69295cd65534091b8c12",
+      "notes": "Verified on c6981d8: immutable revision records, parent linkage, atomic history/head/receipt writes, actual blocked storage recovery, target closure, legacy anchor and quota/replay regressions. All six workflows and 175 distinct tests passed."
     },
     {
       "id": "C10",

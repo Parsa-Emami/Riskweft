@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "40d29b3943c3789cc1c419c09118d6b8be8c54c0",
+  "reviewed_commit": "c6981d8a63324f63758929ce619de75d1df53861",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -16,11 +16,12 @@
     "CR-01 cumulative source review with resolved critical/high findings in scope",
     "verified C06 independent runtime CI with clean checkout, real provider integration and source-bound artifact",
     "verified C07 immutable typed entity model, directed flows and boundary membership/crossing validation in Worker and storage",
-    "verified C08 canonical semantic SHA-256 and compatible hash-bearing local records"
+    "verified C08 canonical semantic SHA-256 and compatible hash-bearing local records",
+    "verified C09 immutable revision chain with parent integrity, atomic IndexedDB commit, blocked storage recovery and historical draft inspection"
   ],
-  "engine": "Verified C08 canonical semantic identity and bounded local atomic persistence",
-  "next_task": "C09",
+  "engine": "Verified C09 bounded immutable local revision history with C08 canonical identity and atomic IndexedDB head/receipt; optional Laravel independent",
+  "next_task": "C10",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C08_CANONICAL_MODEL_VERIFIED"
+  "local_engine_status": "C09_REVISION_PERSISTENCE_VERIFIED"
 }
