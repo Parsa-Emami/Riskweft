@@ -150,12 +150,12 @@
     },
     {
       "id": "C17",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C17.json"
       ],
-      "source_identity": null,
-      "notes": "Typed threat facts, mitigation IDs, exact source-recomputed provenance and actual Worker inspector implemented; CI pending."
+      "source_identity": "sha256:a6b02821d1ea5265f5aee4b6d4b7862093d5f70b89155a92757a056adc1a25ed",
+      "notes": "Verified 47be7d4: 20 structured facts per threat, preserved C16 evaluation and threat IDs, linked rule/revision/pack/evaluation, stable mitigation identity, evidence/provenance digests, actual worker tamper rejection and IndexedDB fresh-tab recovery. 374 distinct tests, six workflows passed. C18 triage lifecycle next."
     },
     {
       "id": "C18",

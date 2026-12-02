@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "5481c650d51c9bb934d13738fb86446c2c3faf17",
+  "reviewed_commit": "47be7d40370346476a088f209cff2668a0aef3ad",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -26,11 +26,12 @@
     "verified C14 bounded strict declarative compiler and actual worker with digest attachment",
     "verified C15 eight contextual STRIDE rules with per-rule positive/negative fixtures, digest-bound single-flow Worker and explained outcomes",
     "CR-03 cumulative focused source review with resolved high findings in scope and captured-input Worker hardening",
-    "verified C16 all-flow deterministic evaluation, stable finding IDs and digest-bound report, dual actual Workers, bounded cancellation and read-only findings UI"
+    "verified C16 all-flow deterministic evaluation, stable finding IDs and digest-bound report, dual actual Workers, bounded cancellation and read-only findings UI",
+    "verified C17 typed threats with 20 contextual facts, explicit missing/derived/declared distinctions, stable mitigation identity, evidence and provenance digest, source-recomputed Worker validation and fresh-tab recovery"
   ],
-  "engine": "Verified C16 deterministic all-flow evaluation using compiled digest-bound flow rules, stable finding IDs, explained facts, two actual Workers and complete-only results; C17 structured fact and mitigation provenance pending",
-  "next_task": "C17",
+  "engine": "Verified C17 structured threat evidence and suggested mitigation provenance, C16 deterministic all-flow evaluation and dual Workers; persistent triage lifecycle pending",
+  "next_task": "C18",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C16_DETERMINISTIC_EVALUATION_VERIFIED"
+  "local_engine_status": "C17_THREAT_PROVENANCE_VERIFIED"
 }

@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C16_DETERMINISTIC_EVALUATION_VERIFIED",
+    "engine_status": "C17_THREAT_PROVENANCE_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -126,7 +126,11 @@
       "evaluation_persisted": false,
       "evaluation_max_findings": 4096,
       "evaluation_max_result_bytes": 4194304,
-      "evaluation_deadline_ms": 5000
+      "evaluation_deadline_ms": 5000,
+      "threat_provenance": "versioned exact source-recomputed envelope, 20 contextual facts per threat, stable mitigation identity and distinct suggested/verified semantics",
+      "provenance_facts_per_threat": 20,
+      "provenance_persisted": false,
+      "triage_lifecycle": false
     }
   },
   "web_version": "0.0.1",
