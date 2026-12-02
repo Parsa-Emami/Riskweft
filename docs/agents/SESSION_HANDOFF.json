@@ -2,18 +2,30 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "b978e4503155d2b1d9d3d0cd76aee3b96c4669ac",
-  "scope": "C02 resource inventory and official upstream verification",
+  "scope": "C02 resource lock verified against upstream metadata and exact tested source",
   "core_tasks_verified": [
-    "C01"
+    "C01",
+    "C02"
   ],
-  "commands": [],
+  "commands": [
+    "npm ci --ignore-scripts --cache \"$RUNNER_TEMP/riskweft-c02-clean-npm-cache\"",
+    "node scripts/verify-resources.mjs --online",
+    "npm run validate:plan",
+    "npm test",
+    "npm run build",
+    "npm run test:browser",
+    "npm run test:clone",
+    "npm run package:web",
+    "python3 scripts/plan.py validate",
+    "python3 scripts/verify_ci_source.py"
+  ],
   "validation_results": "docs/evidence/C02.json",
-  "final_source_identity": "sha256:55257f2b7d3d9815bbb437fbae8df127341e39be871bc93b3ac376564d857bac",
+  "final_source_identity": "sha256:242d46b8aa2b7909d604ca988f6ee850df403a05246400d46d2e980652b26e21",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C02",
+  "next_task": "C03",
   "next_command": "npm run plan -- next",
-  "continuation": "Collect official pins on CI then freeze and rerun strict resource verification; advance only when verified.",
+  "continuation": "C01/C02 verified. Read plans/commits/C03.md and inspect existing shell/runtime. Preserve C01 specification and C02 immutable pins; update engine lifecycle and evidence truthfully. C03 must execute the actual browser TypeScript engine smoke test; no future acceptance claims.",
   "optional_api": {
     "changes": [
       "Pint-compatible unary spacing",
@@ -50,9 +62,10 @@
     "tests/web/resource-lock.test.mjs",
     "plans/progress.json",
     "docs/evidence/C02.json",
-    "docs/agents/SESSION_HANDOFF.json"
+    "docs/agents/SESSION_HANDOFF.json",
+    "plans/project-state.json"
   ],
-  "verified_implementation_commit": "14226ab9b6eea0432b4f92e4bb93bd178bb50c24",
-  "verified_implementation_tree": "2a104ebb0fb4844fa0bde3dcaee758c389f56ad8",
-  "source_identity_scope": "Tested implementation commit only, not this acceptance metadata commit"
+  "verified_implementation_commit": "5fb67f6dc4d415b091e99386c1ae7ef56f2dabeb",
+  "verified_implementation_tree": "8d4b5ae6967257f9015643907c927c2ff383ddf1",
+  "source_identity_scope": "Tested implementation commit only; acceptance metadata commit is separate"
 }

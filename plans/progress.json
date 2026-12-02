@@ -15,12 +15,12 @@
     },
     {
       "id": "C02",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C02.json"
       ],
-      "source_identity": null,
-      "notes": "Inventory and validator implemented; collect actual official upstream checksums before locking and acceptance."
+      "source_identity": "sha256:242d46b8aa2b7909d604ca988f6ee850df403a05246400d46d2e980652b26e21",
+      "notes": "Verified on 5fb67f6: strict resource gate, 70 official npm registry entries, Node and npm artifact checks, 112 optional Composer inventory entries, 16 C02 regressions; five workflows passed. No domain execution."
     },
     {
       "id": "C03",
