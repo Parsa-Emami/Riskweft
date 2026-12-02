@@ -105,12 +105,12 @@
     },
     {
       "id": "C12",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
         "docs/evidence/C12.json"
       ],
-      "source_identity": null,
-      "notes": "Canonical SVG diagram projection and draft-only layout commands implemented; actual CI acceptance pending."
+      "source_identity": "sha256:53557768fefaf804886fe388877d7c078af12f0d810d7e490ed995552778e021",
+      "notes": "Verified ed08d05: canonical SVG projection, actual pointer and keyboard layout-only changes, stable transform, interrupted gesture recovery, hash and IndexedDB isolation. 255 tests and six workflows passed."
     },
     {
       "id": "C13",

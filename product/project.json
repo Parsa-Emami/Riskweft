@@ -91,7 +91,7 @@
     "default_engine_enabled": false,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "C11_ARCHITECTURE_EDITOR_VERIFIED",
+    "engine_status": "C12_CANONICAL_CANVAS_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -113,7 +113,9 @@
       "import_deadline_ms": 5000,
       "editor": "typed v1 component and flow commands, shared draft, explicit revision commit",
       "editor_auto_commit": false,
-      "editor_delete_policy": "reject dependent component deletion until flows reassigned or removed"
+      "editor_delete_policy": "reject dependent component deletion until flows reassigned or removed",
+      "canvas": "version-1 SVG projection; deterministic layout, pointer/keyboard, pan/zoom/fit",
+      "layout_persistence": "draft only; excluded from accepted semantic history"
     }
   },
   "web_version": "0.0.1",

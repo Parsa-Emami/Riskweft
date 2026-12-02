@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "7f07d75256600c0f72aebcc59dc4eb6c62e259aa",
+  "reviewed_commit": "ed08d05f38a9d3e2a387a1eaa009d06e214b48d2",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -20,11 +20,12 @@
     "verified C09 immutable revision chain with parent integrity, atomic IndexedDB commit, blocked storage recovery and historical draft inspection",
     "verified C10 strict bounded portable model import, real Worker cancellation and draft/history isolation",
     "CR-02 cumulative internal source review with resolved critical/high findings in scope",
-    "verified C11 component and data-flow editor, safe reference updates, explicit revision identity, 360px keyboard/invalid-state tests and draft recovery fencing"
+    "verified C11 component and data-flow editor, safe reference updates, explicit revision identity, 360px keyboard/invalid-state tests and draft recovery fencing",
+    "verified C12 canonical diagram projection, draft-only layout, actual pointer pan/drag and keyboard navigation"
   ],
-  "engine": "Verified C11 typed architecture draft editor with C10 portable import, C08 semantic hashing and C09 bounded immutable revision archive; optional Laravel independent",
-  "next_task": "C12",
+  "engine": "Verified C12 canonical SVG projection, C11 editor, C10 import, C08 hash and C09 immutable archive",
+  "next_task": "C13",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C11_ARCHITECTURE_EDITOR_VERIFIED"
+  "local_engine_status": "C12_CANONICAL_CANVAS_VERIFIED"
 }
