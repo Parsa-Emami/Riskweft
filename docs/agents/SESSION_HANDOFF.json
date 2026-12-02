@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "9e2b3ea023711df20fcf64f84c463fadbc2518d4",
-  "scope": "C19 implementation candidate; acceptance pending",
+  "scope": "C19 corrected candidate; acceptance pending",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -23,7 +23,27 @@
     "C17",
     "C18"
   ],
-  "commands": [],
+  "commands": [
+    {
+      "command": "GitHub Actions npm run build on d455202",
+      "exit_code": 1,
+      "observed": "Eight TS2339 errors in validCommand; both web-foundation and runtime-engine stopped before runtime tests",
+      "runs": [
+        46919055366,
+        46919055631
+      ]
+    },
+    {
+      "command": "GitHub Actions plan consistency, contracts and control-plane on d455202",
+      "exit_code": 0,
+      "observed": "Three workflows succeeded",
+      "runs": [
+        46919055446,
+        46919055322,
+        46919055414
+      ]
+    }
+  ],
   "changed_paths": [
     "packages/domain/src/controls.ts",
     "packages/domain/tests/controls.test.ts",
@@ -31,11 +51,19 @@
     "apps/web/src/pages/ControlsPanel.tsx",
     "apps/web/src/pages/Threats.tsx",
     "tests/browser/controls.spec.ts",
-    "tests/fixtures/riskweft/C19/"
+    "tests/fixtures/riskweft/C19/",
+    "apps/web/src/styles.css",
+    "package.json",
+    "scripts/runtime-discovery.mjs",
+    "plans/progress.json",
+    "docs/architecture/C19-CONTROLS.md",
+    "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "C19 runtime and browser evidence not yet observed; do not mark verified."
+    "Prior build failure addressed in 2871fc3; latest candidate 95e7b26 has no observed completed CI yet.",
+    "Full C19 evidence required before C20 entry and cumulative review gate."
   ],
   "next_task": "C19",
-  "core_ready": false
+  "core_ready": false,
+  "candidate_source": "95e7b26c7aacefaecf5e777d7d84ce9a39bebdda"
 }
