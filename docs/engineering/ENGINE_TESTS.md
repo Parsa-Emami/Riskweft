@@ -33,3 +33,5 @@ C12 adds deterministic diagram projection and layout-only command tests, plus ac
 C13 adds boundary command and keyboard/browser regression suites, including actual tab navigation, accessible row semantics, 320/360px reflow and immutable history. Run `npm run test:keyboard` after build and locked Chromium setup.
 
 C14 adds strict rule compiler domain and actual module Worker browser tests. Run `npm run test:rules` after build and locked Chromium setup. Independent discovery requires both suites.
+
+C15 adds `npm run test:stride`, eight positive and eight negative rule scenarios and actual contextual Worker browser checks. Run after build and locked Chromium setup; all suites are required by independent discovery.

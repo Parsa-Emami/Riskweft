@@ -46,3 +46,5 @@ C12 adds a canonical SVG architecture diagram with draft-only layout editing, pa
 C13 adds native accessible entity tables, keyboard-only editing and trust boundary commands. See [accessible editor](docs/architecture/ACCESSIBLE_EDITOR.md). No automatic accepted history changes.
 
 C14 adds the bounded declarative rule compiler, local Worker and explicit draft digest attachment. See [rule compiler](docs/architecture/RULE_COMPILER.md). Compilation is not threat evaluation.
+
+C15 adds eight contextual STRIDE rules and a single-flow preview, with explicit pack binding and explanations. See [STRIDE architecture](docs/architecture/STRIDE.md). Full architecture evaluation remains C16.

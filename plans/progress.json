@@ -132,10 +132,12 @@
     },
     {
       "id": "C15",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C15.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Bundled contextual STRIDE rules, single-flow Worker inspection and cumulative review hardening; CI and CR-03 acceptance pending."
     },
     {
       "id": "C16",

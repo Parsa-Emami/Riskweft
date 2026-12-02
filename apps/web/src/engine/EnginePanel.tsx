@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { EngineClient, type EngineState } from './client';
+import { StridePanel } from './StridePanel';
 import { RulePanel } from './RulePanel';
 import { ImportPanel } from './ImportPanel';
 import { Canvas } from '../components/Canvas';
@@ -23,7 +24,7 @@ export function EnginePanel() {
     return()=>{engine.dispose();client.current=null;};
   },[]);
   return <section className="panel" aria-label="Local engine">
-    <div className="eyebrow">Browser-local runtime · C14</div>
+    <div className="eyebrow">Browser-local runtime · C15</div>
     <h2>Architecture topology inspection</h2>
     <p>Run the local TypeScript worker on a bounded version 1 architecture revision with typed components, flows and trust boundaries. Inspection is separate from explicit local storage; this is not a security assessment.</p>
     <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>
@@ -38,6 +39,7 @@ export function EnginePanel() {
     <Canvas input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={applyDraft} componentSelection={componentSelection} flowSelection={flowSelection} selectComponent={setComponentSelection} selectFlow={setFlowSelection}/>
     <Editor input={input} epoch={draftEpoch.current} engineReady={state.phase==='ready'} apply={applyDraft} componentSelection={componentSelection} flowSelection={flowSelection} selectComponent={setComponentSelection} selectFlow={setFlowSelection}/>
     <RulePanel input={input} epoch={draftEpoch.current} apply={applyDraft}/>
+    <StridePanel input={input} epoch={()=>draftEpoch.current}/>
     <StoragePanel input={input} epoch={()=>draftEpoch.current} restore={text=>{setInput(text);inspect(text);}}/>
     {state.semanticHash&&state.projection&&inspectedInput===input&&<p className="muted" data-testid="semantic-hash">{state.semanticHash.algorithm}: <code>{state.semanticHash.digest}</code></p>}
     {state.projection&&inspectedInput===input&&<div className="preview" aria-label="Topology result" data-testid="topology-result">

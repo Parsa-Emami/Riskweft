@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "id": "riskweft-contextual-stride",
+  "version": 1,
+  "rules": [
+    {
+      "id": "RW-REF-SPOOF-001",
+      "version": 1,
+      "title": "Unauthenticated crossing into process",
+      "category": "spoofing",
+      "severity": "high",
+      "mitigation": "Require authenticated requests at the trust boundary.",
+      "target": "flow",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "crossing",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target.kind",
+          "op": "eq",
+          "value": "process"
+        },
+        {
+          "field": "flow.authentication",
+          "op": "missing"
+        }
+      ]
+    },
+    {
+      "id": "RW-STRIDE-S-002",
+      "version": 1,
+      "title": "Explicitly unauthenticated crossing into process",
+      "category": "spoofing",
+      "severity": "high",
+      "mitigation": "Require verified identity at the receiving boundary.",
+      "target": "flow",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "crossing",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target.kind",
+          "op": "eq",
+          "value": "process"
+        },
+        {
+          "field": "flow.authentication",
+          "op": "eq",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "id": "RW-STRIDE-T-001",
+      "version": 1,
+      "title": "HTTP crossing into a data store",
+      "category": "tampering",
+      "severity": "high",
+      "mitigation": "Use authenticated integrity-protected transport and validate writes.",
+      "target": "flow",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "crossing",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target.kind",
+          "op": "eq",
+          "value": "data-store"
+        },
+        {
+          "field": "flow.protocol",
+          "op": "eq",
+          "value": "http"
+        }
+      ]
+    },
+    {
+      "id": "RW-STRIDE-R-001",
+      "version": 1,
+      "title": "Crossing process without recorded owner",
+      "category": "repudiation",
+      "severity": "medium",
+      "mitigation": "Record accountable ownership and verify audit trail requirements.",
+      "target": "flow",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "crossing",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target.kind",
+          "op": "eq",
+          "value": "process"
+        },
+        {
+          "field": "target.owner",
+          "op": "missing"
+        }
+      ]
+    },
+    {
+      "id": "RW-STRIDE-I-001",
+      "version": 1,
+      "title": "Restricted data crosses using HTTP",
+      "category": "information-disclosure",
+      "severity": "high",
+      "mitigation": "Verify encrypted transport and classification-specific controls.",
+      "target": "flow",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "crossing",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flow.protocol",
+          "op": "eq",
+          "value": "http"
+        },
+        {
+          "field": "flow.data_classification",
+          "op": "eq",
+          "value": "restricted"
+        }
+      ]
+    },
+    {
+      "id": "RW-STRIDE-I-002",
+      "version": 1,
+      "title": "Restricted crossing with unspecified protocol",
+      "category": "information-disclosure",
+      "severity": "medium",
+      "mitigation": "Document the transport and verify confidentiality controls.",
+      "target": "flow",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "crossing",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flow.data_classification",
+          "op": "eq",
+          "value": "restricted"
+        },
+        {
+          "field": "flow.protocol",
+          "op": "missing"
+        }
+      ]
+    },
+    {
+      "id": "RW-STRIDE-D-001",
+      "version": 1,
+      "title": "External actor directly reaches a crossing process",
+      "category": "denial-of-service",
+      "severity": "medium",
+      "mitigation": "Review rate limits, admission control, resource budgets and resilience.",
+      "target": "flow",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "crossing",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "source.kind",
+          "op": "eq",
+          "value": "external-actor"
+        },
+        {
+          "field": "target.kind",
+          "op": "eq",
+          "value": "process"
+        }
+      ]
+    },
+    {
+      "id": "RW-STRIDE-E-001",
+      "version": 1,
+      "title": "External actor reaches a crossing data store",
+      "category": "elevation-of-privilege",
+      "severity": "high",
+      "mitigation": "Review mediated access, least privilege and authorization at the store.",
+      "target": "flow",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "crossing",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "source.kind",
+          "op": "eq",
+          "value": "external-actor"
+        },
+        {
+          "field": "target.kind",
+          "op": "eq",
+          "value": "data-store"
+        }
+      ]
+    }
+  ]
+}

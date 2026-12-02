@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "rule_id": "RW-REF-SPOOF-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": true,
+      "reason": "Crossing into process with authentication absent."
+    },
+    {
+      "rule_id": "RW-STRIDE-S-002",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api",
+            "authentication": "none"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": true,
+      "reason": "Crossing into process explicitly marked none."
+    },
+    {
+      "rule_id": "RW-STRIDE-T-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "store",
+            "protocol": "http"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": true,
+      "reason": "HTTP crossing directly to store."
+    },
+    {
+      "rule_id": "RW-STRIDE-R-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": true,
+      "reason": "Crossing process lacks recorded owner."
+    },
+    {
+      "rule_id": "RW-STRIDE-I-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api",
+            "protocol": "http",
+            "data_classification": "restricted"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": true,
+      "reason": "Restricted data crosses using HTTP."
+    },
+    {
+      "rule_id": "RW-STRIDE-I-002",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api",
+            "data_classification": "restricted"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": true,
+      "reason": "Restricted crossing lacks protocol."
+    },
+    {
+      "rule_id": "RW-STRIDE-D-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": true,
+      "reason": "External actor crosses into process."
+    },
+    {
+      "rule_id": "RW-STRIDE-E-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "store"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": true,
+      "reason": "External actor crosses directly to store."
+    }
+  ]
+}

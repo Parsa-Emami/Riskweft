@@ -1,0 +1,10 @@
+{
+  "planning_template": false,
+  "commit_id": "C15",
+  "scope": "Contextual STRIDE fixtures and single-flow preview",
+  "passed": false,
+  "base_commit": "b65c656382e68b585b8647577b78d1bd90a0b77d",
+  "source_identity": null,
+  "commands": [],
+  "results": []
+}

@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "rule_id": "RW-REF-SPOOF-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api",
+            "authentication": "mTLS"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": false,
+      "reason": "Authentication is declared."
+    },
+    {
+      "rule_id": "RW-STRIDE-S-002",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api",
+            "authentication": "mTLS"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": false,
+      "reason": "Authentication is not marked none."
+    },
+    {
+      "rule_id": "RW-STRIDE-T-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "store",
+            "protocol": "https"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": false,
+      "reason": "HTTP predicate does not match."
+    },
+    {
+      "rule_id": "RW-STRIDE-R-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service",
+            "owner": "Platform"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": false,
+      "reason": "Target ownership is recorded."
+    },
+    {
+      "rule_id": "RW-STRIDE-I-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api",
+            "protocol": "http",
+            "data_classification": "public"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": false,
+      "reason": "Classification is not restricted."
+    },
+    {
+      "rule_id": "RW-STRIDE-I-002",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api",
+            "protocol": "https",
+            "data_classification": "restricted"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": false,
+      "reason": "Transport is specified."
+    },
+    {
+      "rule_id": "RW-STRIDE-D-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": "service"
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": false,
+      "reason": "Source and target share boundary."
+    },
+    {
+      "rule_id": "RW-STRIDE-E-001",
+      "flow_id": "request",
+      "revision": {
+        "schema_version": 1,
+        "project_id": "project-c03",
+        "revision_id": "revision-c03",
+        "components": [
+          {
+            "id": "client",
+            "kind": "external-actor",
+            "boundary_id": null
+          },
+          {
+            "id": "api",
+            "kind": "process",
+            "boundary_id": "service"
+          },
+          {
+            "id": "store",
+            "kind": "data-store",
+            "boundary_id": "service"
+          }
+        ],
+        "flows": [
+          {
+            "id": "request",
+            "source_id": "client",
+            "target_id": "api"
+          }
+        ],
+        "trust_boundaries": [
+          {
+            "id": "service"
+          }
+        ],
+        "layout": {
+          "client": {
+            "x": 10,
+            "y": 30
+          },
+          "api": {
+            "x": 100,
+            "y": 30
+          }
+        }
+      },
+      "matched": false,
+      "reason": "Target is process rather than store."
+    }
+  ]
+}

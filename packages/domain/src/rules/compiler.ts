@@ -83,6 +83,9 @@ export function attachRuleDigest(text:string,digest:string):{ok:true;text:string
   const verified=readDraft(output);return verified.ok?{ok:true,text:output}:verified;
 }
 export function probeRule(rule:Rule,revision:ArchitectureRevision,flowId:string):{matched:boolean;facts:{field:Field;actual:Scalar|undefined;matched:boolean}[]}{
+  requireRule(object(rule)&&matchesContract(rule,schema.properties.rules.items as unknown as Parameters<typeof matchesContract>[1])&&idValid(rule.id)&&rule.conditions.length>0&&rule.conditions.length<=RULE_LIMITS.conditions,'INVALID_PACK','Unvalidated rule supplied to predicate probe.');
+  const seen=new Set<string>();
+  for(const condition of rule.conditions){validateCondition(condition);const key=JSON.stringify(canonicalCondition(condition));requireRule(!seen.has(key),'DUPLICATE_CONDITION','Duplicate condition.');seen.add(key);}
   const model=ArchitectureModel.from(revision),flow=model.flow(flowId);
   if(!flow)throw new Error('Unknown flow.');
   const source=model.component(flow.source_id)!,target=model.component(flow.target_id)!;
