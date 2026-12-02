@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, isAbsolute } from 'node:path';
+import { loadReviewGates } from './verify-review-gates.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
 const safe = path => typeof path === 'string' && path.length > 0 && !isAbsolute(path) && !path.split(/[\\/]/).includes('..');
@@ -38,6 +39,7 @@ export function validate(plan, progress, requirements, gates) {
 export async function load() {
   const [plan, progress, requirements, gates, web] = await Promise.all(['plans/roadmap.json', 'plans/progress.json', 'plans/requirements.json', 'plans/release-gates.json', 'plans/web-roadmap.json'].map(read));
   const errors = validate(plan, progress, requirements, gates);
+  try { await loadReviewGates(progress); } catch (error) { errors.push('Review gate: '+error.message); }
   for (const task of plan.commits) {
     for (const path of [...task.read_before, task.task_file]) try { await readFile(resolve(root, path)); } catch { errors.push(task.id + ': missing ' + path); }
     const state = progress.commits.find(t => t.id === task.id);

@@ -83,7 +83,7 @@ try {
         console.log('Real cloned browser engine inspected topology and stopped.');
       } finally {await browser.close();}
     `;
-    console.log(run(process.execPath,['--input-type=module','-e',script,base],checkout));
+    console.log(run(process.execPath,['--input-type=module','-e',script,base],checkout,{timeout:45000}));
     browserEngine=true;
   }
   console.log(JSON.stringify({

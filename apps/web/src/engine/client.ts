@@ -1,6 +1,12 @@
 import { ENGINE_VERSION, PROTOCOL_VERSION, MAX_REVISION_BYTES, type Health, type Projection, type Request, type Response } from '../../../../packages/domain/src/index';
 
 export type EngineState = { phase: 'stopped' | 'starting' | 'ready' | 'inspecting' | 'failed'; health: Health | null; projection: Projection | null; message: string };
+function validProjection(value: unknown): value is Projection {
+  if (!value || typeof value !== 'object') return false;
+  const p=value as Projection;
+  const ids=(v:unknown):v is string[]=>Array.isArray(v)&&v.every(x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(x));
+  return typeof p.project_id==='string'&&typeof p.revision_id==='string'&&ids(p.component_ids)&&ids(p.flow_ids)&&ids(p.boundary_ids)&&ids(p.crossing_flow_ids)&&p.crossing_flow_ids.every(id=>p.flow_ids.includes(id))&&!!p.counts&&p.counts.components===p.component_ids.length&&p.counts.flows===p.flow_ids.length&&p.counts.boundaries===p.boundary_ids.length;
+}
 const initial = (): EngineState => ({phase:'stopped',health:null,projection:null,message:'Local worker stopped.'});
 export class EngineClient {
   private worker: Worker | null = null;
@@ -52,7 +58,7 @@ export class EngineClient {
       if(!result.error||typeof result.error.code!=='string'||typeof result.error.message!=='string'){this.fail('Malformed local worker error.');return;}
       this.update({phase:'ready',projection:null,message:result.error.code+': '+result.error.message});return;
     }
-    if(!('projection' in result)||!result.projection||!result.projection.counts||!Array.isArray(result.projection.crossing_flow_ids)){this.fail('Malformed local worker projection.');return;}
+    if(!('projection' in result)||!validProjection(result.projection)){this.fail('Malformed local worker projection.');return;}
     this.update({phase:'ready',projection:result.projection,message:'Topology inspection complete.'});
   }
   stop(){this.terminate();this.state=initial();this.publish(this.state);}

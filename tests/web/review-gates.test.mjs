@@ -7,7 +7,9 @@ test('future review gates block missing or mismatched evidence and unresolved hi
   const progress={commits:[{id:'C05',status:'verified',source_identity:'sha256:test'}]};
   assert.throws(()=>validateReviewGate(policy,progress,{}),/review evidence/);
   const record={passed:true,commit_id:'C05',source_identity:'sha256:test',reviewed_git_commit:'a'.repeat(40),review_scope:'C01-C05 source',reviewer_type:'maintainer review',areas:Object.fromEntries(policy.required_areas.map(x=>[x,'observed'])),findings:[],commands:[{command:'npm test',exit_code:0}]};
-  assert.doesNotThrow(()=>validateReviewGate(policy,progress,{C05:record}));
+  const evidence={C05:{passed:true,commit_id:'C05',source_identity:record.source_identity,verified_git_commit:record.reviewed_git_commit}};
+  assert.doesNotThrow(()=>validateReviewGate(policy,progress,{C05:record},evidence));
+  assert.throws(()=>validateReviewGate(policy,progress,{C05:record},{C05:{...evidence.C05,verified_git_commit:'b'.repeat(40)}}),/different source/);
   assert.throws(()=>validateReviewGate(policy,progress,{C05:{...record,source_identity:'wrong'}}),/review evidence/);
-  assert.throws(()=>validateReviewGate(policy,progress,{C05:{...record,findings:[{id:'H1',description:'defect',severity:'high',status:'accepted_residual',residual_risk:'known'}]}}),/findings/);
+  assert.throws(()=>validateReviewGate(policy,progress,{C05:{...record,findings:[{id:'H1',description:'defect',severity:'high',status:'accepted_residual',residual_risk:'known'}]}},evidence),/findings/);
 });
