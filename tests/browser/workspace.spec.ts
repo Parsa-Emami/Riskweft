@@ -7,10 +7,10 @@ test('workspace, local preview, navigation and roadmap filters work', async ({ p
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.getByLabel('Choose JSON file').setInputFiles({ name: 'example.json', mimeType: 'application/json', buffer: Buffer.from('{"review":"synthetic"}') });
-  await expect(page.getByRole('status')).toContainText('example.json');
-  await expect(page.getByRole('status')).toContainText('1 top-level fields');
+  await expect(page.getByRole('status', { name: 'Document preview result' })).toContainText('example.json');
+  await expect(page.getByRole('status', { name: 'Document preview result' })).toContainText('1 top-level fields');
   await page.getByRole('button', { name: 'Clear preview' }).click();
-  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(page.getByRole('status', { name: 'Document preview result' })).toHaveCount(0);
   await page.getByLabel('Choose JSON file').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{') });
   await expect(page.getByRole('alert')).toContainText('valid JSON');
   await page.getByRole('link', { name: 'Roadmap', exact: true }).click();
