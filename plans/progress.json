@@ -168,10 +168,12 @@
     },
     {
       "id": "C19",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C19.json"
+      ],
+      "source_identity": "sha256:7421f131e22e9d6a4720d202b2e0bb69e4cd1ff27fb88c9599f8630cc2ee3324",
+      "notes": "Verified 918a3a4 on main: 17 dedicated control tests, 356 runtime tests and six workflows passed. C20 next."
     },
     {
       "id": "C20",
