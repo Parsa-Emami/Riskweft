@@ -27,15 +27,17 @@ test('actual transaction abort after staging head preserves accepted state and r
   await save(page,fixture.second);await expect(panel(page).getByTestId('storage-generation')).toHaveText('2');
   await page.reload();await panel(page).getByRole('button',{name:'Enable local demo storage'}).click();await expect(panel(page).getByTestId('storage-generation')).toHaveText('2');
 });
-test('actual browser quota exhaustion preserves accepted state',async({page,context})=>{
+test('reported browser quota exhaustion preserves accepted state',async({page,context})=>{
   await enable(page);await save(page,fixture.first);await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
   const cdp=await context.newCDPSession(page),origin=new URL(page.url()).origin;
   const usage=await cdp.send('Storage.getUsageAndQuota',{origin});
-  await cdp.send('Storage.overrideQuotaForOrigin',{origin,quotaSize:Math.ceil(usage.usage)});
+  await cdp.send('Storage.overrideQuotaForOrigin',{origin,quotaSize:Math.ceil(usage.usage)+1024});
   const larger=structuredClone(fixture.second);
   larger.components=Array.from({length:200},(_,i)=>({id:'c'+i,kind:'process',boundary_id:null,name:'x'.repeat(128),owner:'y'.repeat(128)}));
   larger.flows=Array.from({length:500},(_,i)=>({id:'f'+i,source_id:'c0',target_id:'c1',protocol:'p'.repeat(64),authentication:'a'.repeat(128),data_classification:'d'.repeat(128)}));
   try{
+    const estimate=await page.evaluate(()=>navigator.storage.estimate());
+    console.log(JSON.stringify({scope:'C05 browser quota',reported:estimate,cdp:await cdp.send('Storage.getUsageAndQuota',{origin})}));
     await save(page,larger);await expect(panel(page).getByTestId('storage-status')).toContainText('QUOTA_EXCEEDED',{timeout:10000});
     await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
   }finally{await cdp.send('Storage.overrideQuotaForOrigin',{origin});}
@@ -55,4 +57,42 @@ test('scope and corrupt persisted state reject without overwriting',async({page}
   await recover(page);await expect(panel(page).getByTestId('storage-status')).toContainText('INTEGRITY_MISMATCH');
   await save(page,fixture.second);await expect(panel(page).getByTestId('storage-status')).toContainText('INTEGRITY_MISMATCH');
   await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
+});
+
+test('quota error after staging head aborts the real transaction without partial writes',async({page})=>{
+  await enable(page);await save(page,fixture.first);await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
+  await page.evaluate(()=>{
+    const original=IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put=function(value,key){
+      if(Array.isArray(key)&&key.at(-1)==='ledger'){
+        IDBObjectStore.prototype.put=original;throw new DOMException('Injected quota failure','QuotaExceededError');
+      }
+      return original.call(this,value,key);
+    };
+  });
+  await save(page,fixture.second);await expect(panel(page).getByTestId('storage-status')).toContainText('QUOTA_EXCEEDED');
+  await recover(page);await expect(panel(page).getByTestId('storage-status')).toContainText('storage-initial');
+  await save(page,fixture.second);await expect(panel(page).getByTestId('storage-generation')).toHaveText('2');
+});
+test('exact operation replay across tabs returns old receipt without regressing the accepted head',async({page,context})=>{
+  await enable(page);const stale=await context.newPage();await enable(stale);
+  const operation='11111111-1111-4111-8111-111111111111';
+  for(const p of [page,stale])await p.evaluate(id=>{Object.defineProperty(crypto,'randomUUID',{value:()=>id,configurable:true});},operation);
+  await save(page,fixture.first);await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
+  await page.evaluate(()=>{Object.defineProperty(crypto,'randomUUID',{value:()=> '22222222-2222-4222-8222-222222222222',configurable:true});});
+  await save(page,fixture.second);await expect(panel(page).getByTestId('storage-generation')).toHaveText('2');
+  await save(stale,fixture.first);await expect(panel(stale).getByTestId('storage-status')).toContainText('Replayed receipt');
+  await expect(panel(stale).getByTestId('storage-generation')).toHaveText('2');
+  await expect.poll(async()=>JSON.parse(await input(stale).inputValue()).revision_id).toBe('storage-next');
+});
+test('missing browser provider and expired capability fail closed',async({page,context})=>{
+  await context.addInitScript(()=>{const original=Date.now;let offset=0;Object.defineProperty(window,'advanceStorageClock',{value:()=>{offset=901000;}});Date.now=()=>original()+offset;});
+  await enable(page);await save(page,fixture.first);await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
+  await page.evaluate(()=>{(window as unknown as {advanceStorageClock:()=>void}).advanceStorageClock();});
+  await save(page,fixture.second);await expect(panel(page).getByTestId('storage-status')).toContainText('IDENTITY_EXPIRED');
+  await expect(panel(page).getByTestId('storage-generation')).toHaveText('1');
+  await page.evaluate(()=>Object.defineProperty(window,'indexedDB',{value:undefined,configurable:true}));
+  await panel(page).getByRole('button',{name:'Enable local demo storage'}).click();
+  await expect(panel(page).getByTestId('storage-status')).toContainText('PROVIDER_UNAVAILABLE');
+  await expect(panel(page).getByRole('button',{name:'Commit revision locally'})).toBeDisabled();
 });

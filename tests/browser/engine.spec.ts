@@ -114,3 +114,14 @@ test('versioned input and strict response validation remain effective in actual 
   await panel.getByRole('button',{name:'Inspect revision'}).click();
   await expect(panel.getByTestId('topology-result')).toContainText('Crossing flows: request');
 });
+
+test('editing revision hides stale topology result until current input is inspected',async({page})=>{
+  await page.goto('/');const panel=page.getByRole('region',{name:'Local engine'});
+  await expect(panel.getByTestId('engine-state')).toContainText('ready:');
+  await panel.getByRole('button',{name:'Inspect revision'}).click();
+  await expect(panel.getByTestId('topology-result')).toBeVisible();
+  await panel.getByLabel('Bootstrap architecture revision JSON').fill(JSON.stringify({...positive,revision_id:'changed'}));
+  await expect(panel.getByTestId('topology-result')).toHaveCount(0);
+  await panel.getByRole('button',{name:'Inspect revision'}).click();
+  await expect(panel.getByTestId('topology-result')).toContainText('changed');
+});

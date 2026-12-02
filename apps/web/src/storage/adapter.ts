@@ -48,6 +48,13 @@ function snapshotTransaction(db:IDBDatabase,scope:Scope,mode:IDBTransactionMode,
     }catch(error){failure=error;try{tx.abort();}catch{clearTimeout(timer);reject(normalize(error));}}
   });
 }
+async function checkQuota(snapshot:Snapshot):Promise<void>{
+  demand(!!navigator.storage?.estimate,'PROVIDER_UNAVAILABLE','Browser quota estimate unavailable.');
+  const {usage,quota}=await navigator.storage.estimate();
+  demand(typeof usage==='number'&&Number.isFinite(usage)&&usage>=0&&typeof quota==='number'&&Number.isFinite(quota)&&quota>=0,'STORAGE_UNAVAILABLE','Browser quota estimate unavailable.');
+  const stagedBytes=new TextEncoder().encode(JSON.stringify(snapshot)).byteLength;
+  demand(quota-usage>=stagedBytes*2+16384,'QUOTA_EXCEEDED','Insufficient browser storage headroom; previous state retained.');
+}
 export class IndexedDbStorage implements StoragePort {
   private busy=false;
   private readonly scope:Scope;
@@ -76,10 +83,13 @@ export class IndexedDbStorage implements StoragePort {
       db=await openDatabase();
       const before=await snapshotTransaction(db,this.scope,'readonly') as Snapshot;
       await verifySnapshot(before,this.scope);this.authority.check(session,this.scope);
+      const planned=planCommit(before,this.scope,captured,prepared,digest);
+      if(!planned.result.replayed)await checkQuota(planned.snapshot);
+      this.authority.check(session,this.scope);
       return await snapshotTransaction(db,this.scope,'readwrite',(current,store)=>{
         this.authority.check(session,this.scope);
         demand(JSON.stringify(current)===JSON.stringify(before),'STALE_GENERATION','Concurrent writer changed storage; reload before retry.');
-        const next=planCommit(current,this.scope,captured,prepared,digest);
+        const next=planned;
         if(!next.result.replayed){
           store.put(next.snapshot.head,[this.scope.owner,this.scope.project,'head']);
           store.put(next.snapshot.receipts,[this.scope.owner,this.scope.project,'ledger']);

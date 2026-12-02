@@ -8,6 +8,8 @@ export function EnginePanel() {
   const [state,setState]=useState<EngineState>(initial);
   const [input,setInput]=useState(JSON.stringify(sample,null,2));
   const client=useRef<EngineClient|null>(null);
+  const [inspectedInput,setInspectedInput]=useState<string|null>(null);
+  const inspect=(text:string)=>{if(state.phase==='ready'){setInspectedInput(text);client.current?.inspect(text);}};
   useEffect(()=>{
     const engine=new EngineClient(setState);client.current=engine;engine.start();
     return()=>{engine.dispose();client.current=null;};
@@ -22,9 +24,9 @@ export function EnginePanel() {
     <div className="filters"><button type="button" onClick={()=>client.current?.start()} disabled={state.phase==='starting'||state.phase==='inspecting'||state.phase==='ready'}>Start engine</button><button type="button" onClick={()=>client.current?.stop()} disabled={state.phase==='stopped'}>Stop engine</button></div>
     <label htmlFor="engine-input">Bootstrap architecture revision JSON</label>
     <textarea id="engine-input" rows={7} value={input} onChange={event=>setInput(event.target.value)} style={{display:'block',width:'100%',boxSizing:'border-box',marginBlock:'0.75rem'}} />
-    <div className="filters"><button type="button" onClick={()=>setInput(JSON.stringify(sample,null,2))}>Load synthetic revision</button><button type="button" onClick={()=>client.current?.inspect(input)} disabled={state.phase!=='ready'}>Inspect revision</button></div>
-    <StoragePanel input={input} restore={text=>{setInput(text);client.current?.inspect(text);}}/>
-    {state.projection&&<div className="preview" aria-label="Topology result" data-testid="topology-result">
+    <div className="filters"><button type="button" onClick={()=>setInput(JSON.stringify(sample,null,2))}>Load synthetic revision</button><button type="button" onClick={()=>inspect(input)} disabled={state.phase!=='ready'}>Inspect revision</button></div>
+    <StoragePanel input={input} restore={text=>{setInput(text);inspect(text);}}/>
+    {state.projection&&inspectedInput===input&&<div className="preview" aria-label="Topology result" data-testid="topology-result">
       <h3>{state.projection.revision_id}</h3>
       <p>Project: {state.projection.project_id}</p>
       <p>{state.projection.counts.components} components · {state.projection.counts.flows} flows · {state.projection.counts.boundaries} boundaries</p>

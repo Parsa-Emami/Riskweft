@@ -20,7 +20,7 @@ export function StoragePanel({input,restore}:{input:string;restore:(text:string)
   const enable=()=>void run(async()=>{
     if(token.current)authority.current.revoke(token.current);
     setEnabled(false);const session=authority.current.issue('local-demo');token.current=session;
-    await load(session,false);setEnabled(true);
+    await load(session,true);setEnabled(true);
   });
   const save=()=>void run(async()=>{
     if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');
@@ -28,8 +28,14 @@ export function StoragePanel({input,restore}:{input:string;restore:(text:string)
     const pending=prior&&prior.text===input&&prior.generation===generation?prior:{id:crypto.randomUUID(),generation,text:input};
     operation.current=pending;
     const result=await adapter.current.commit(token.current,{operationId:pending.id,expectedGeneration:pending.generation,text:pending.text});
-    operation.current=null;setGeneration(result.receipt.generation);
-    setMessage((result.replayed?'Replayed receipt ':'Committed ')+result.receipt.revisionId+' · generation '+result.receipt.generation);
+    if(result.replayed){
+      const head=await adapter.current.read(token.current);
+      setGeneration(head?.generation??0);if(head)restore(head.text);
+      setMessage('Replayed receipt '+result.receipt.revisionId+' · receipt generation '+result.receipt.generation+' · accepted generation '+(head?.generation??0));
+    }else{
+      setGeneration(result.receipt.generation);setMessage('Committed '+result.receipt.revisionId+' · generation '+result.receipt.generation);
+    }
+    operation.current=null;
   });
   return <section aria-label="Local storage" className="preview">
     <h3>Recoverable local storage</h3>

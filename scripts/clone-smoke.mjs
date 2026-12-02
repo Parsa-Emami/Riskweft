@@ -66,6 +66,7 @@ try {
   }
   if (!(await fetch(base)).ok) throw new Error('Workspace unavailable');
   let browserEngine = false;
+  let browserStorage = false;
   if (process.argv.includes('--engine')) {
     const script = `
       import { chromium } from 'playwright';
@@ -81,13 +82,21 @@ try {
         await page.getByRole('button',{name:'Stop engine'}).click();
         if(!(await page.getByTestId('engine-state').innerText()).startsWith('stopped:'))throw new Error('Engine did not stop');
         console.log('Real cloned browser engine inspected topology and stopped.');
+        await page.getByRole('button',{name:'Enable local demo storage'}).click();
+        await page.getByRole('button',{name:'Commit revision locally'}).click();
+        await page.getByTestId('storage-status').filter({hasText:'Committed'}).waitFor();
+        await page.reload();
+        await page.getByRole('button',{name:'Enable local demo storage'}).click();
+        await page.getByTestId('storage-status').filter({hasText:'Recovered revision-c03'}).waitFor();
+        if(await page.getByTestId('storage-generation').innerText()!=='1')throw new Error('Cloned accepted head not recovered');
+        console.log('Real cloned browser storage committed and recovered.');
       } finally {await browser.close();}
     `;
     console.log(run(process.execPath,['--input-type=module','-e',script,base],checkout,{timeout:45000}));
-    browserEngine=true;
+    browserEngine=true;browserStorage=true;
   }
   console.log(JSON.stringify({
-    passed: true, stagedTree: tree, browserEngine,
+    passed: true, stagedTree: tree, browserEngine, browserStorage,
     proof: 'real git clone -> npm run setup -> web startup', coreReady: false,
   }));
 } finally {

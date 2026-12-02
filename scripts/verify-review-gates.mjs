@@ -12,11 +12,11 @@ export function validateReviewGate(policy,progress,reviews,evidence={}){
     const phase=progress.commits.find(item=>item.id===id);
     if(phase?.status!=='verified')continue;
     const record=reviews[id];
-    check(record?.passed===true&&record.commit_id===id&&nonempty(phase.source_identity)&&record.source_identity===phase.source_identity&&/^[a-f0-9]{40,64}$/.test(record.reviewed_git_commit??'')&&nonempty(record.review_scope)&&nonempty(record.reviewer_type),'Missing or invalid review evidence: '+id);
+    check(record?.passed===true&&record.commit_id===id&&/^sha256:[a-f0-9]{64}$/.test(phase.source_identity??'')&&record.source_identity===phase.source_identity&&/^[a-f0-9]{40,64}$/.test(record.reviewed_git_commit??'')&&nonempty(record.review_scope)&&nonempty(record.reviewer_type)&&Array.isArray(record.reviewed_paths)&&record.reviewed_paths.length>0&&record.reviewed_paths.every(p=>nonempty(p)&&!p.startsWith('/')&&!p.split(/[\\/]/).includes('..')),'Missing or invalid review evidence: '+id);
     const proof=evidence[id];
     check(proof?.passed===true&&proof.commit_id===id&&proof.source_identity===record.source_identity&&proof.verified_git_commit===record.reviewed_git_commit,'Review and phase evidence identify different source: '+id);
     check(areas.every(area=>nonempty(record.areas?.[area])),'Incomplete review areas: '+id);
-    check(Array.isArray(record.findings)&&record.findings.every(f=>nonempty(f.id)&&nonempty(f.description)&&['critical','high','medium','low'].includes(f.severity)&&((f.status==='resolved'&&nonempty(f.resolution_evidence))||(['medium','low'].includes(f.severity)&&f.status==='accepted_residual'&&nonempty(f.residual_risk)))),'Unresolved or unrecorded review findings: '+id);
+    check(Array.isArray(record.findings)&&new Set(record.findings.map(f=>f.id)).size===record.findings.length&&record.findings.every(f=>nonempty(f.id)&&nonempty(f.description)&&['critical','high','medium','low'].includes(f.severity)&&((f.status==='resolved'&&nonempty(f.resolution_evidence))||(['medium','low'].includes(f.severity)&&f.status==='accepted_residual'&&nonempty(f.residual_risk)))),'Unresolved or unrecorded review findings: '+id);
     check(Array.isArray(record.commands)&&record.commands.length>0&&record.commands.every(c=>nonempty(c.command)&&c.exit_code===0),'Missing passing review checks: '+id);
   }
 }
