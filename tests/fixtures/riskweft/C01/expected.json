@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "expected",
+  "provenance": {
+    "author": "RiskWeft contributors",
+    "origin": "repository-authored synthetic specification",
+    "license": "Apache-2.0",
+    "license_path": "LICENSE",
+    "contains_real_data": false
+  },
+  "outputs": {
+    "open_model": {
+      "revision_id": "rev-initial",
+      "component_ids": [
+        "client",
+        "api",
+        "store"
+      ],
+      "flow_ids": [
+        "flow-request",
+        "flow-store"
+      ],
+      "boundary_ids": []
+    },
+    "add_boundary": {
+      "revision_id": "rev-boundary",
+      "boundary_id": "boundary-service",
+      "component_ids": [
+        "api",
+        "store"
+      ],
+      "crossing_flow_ids": [
+        "flow-request"
+      ]
+    },
+    "evaluate": {
+      "revision_id": "rev-boundary",
+      "finding_ids": [
+        "finding-request-spoofing"
+      ],
+      "repeat_digest_equal": true,
+      "repeat_findings_equal": true
+    },
+    "inspect_threat": {
+      "finding_id": "finding-request-spoofing",
+      "rule_id": "RW-REF-SPOOF-001",
+      "rule_version": "1.0.0",
+      "revision_id": "rev-boundary",
+      "flow_id": "flow-request",
+      "facts": {
+        "crosses_boundary": true,
+        "authentication": "none",
+        "target_kind": "process"
+      },
+      "mitigation": "Require verified client authentication at the API boundary.",
+      "review_status": "accepted-for-remediation"
+    },
+    "edit_flow": {
+      "revision_id": "rev-authenticated",
+      "flow_id": "flow-request",
+      "authentication": "verified-client",
+      "active_finding_ids": []
+    },
+    "semantic_diff": {
+      "from": "rev-boundary",
+      "to": "rev-authenticated",
+      "changes": [
+        {
+          "entity_id": "flow-request",
+          "field": "authentication",
+          "before": "none",
+          "after": "verified-client"
+        }
+      ],
+      "removed_finding_ids": [
+        "finding-request-spoofing"
+      ],
+      "added_finding_ids": []
+    },
+    "export_bundle": {
+      "project_id": "project-reference",
+      "revision_ids": [
+        "rev-initial",
+        "rev-boundary",
+        "rev-authenticated"
+      ],
+      "rule_pack_id": "reference-rules",
+      "rule_pack_version": "1.0.0",
+      "includes": [
+        "model",
+        "rules",
+        "revisions",
+        "review",
+        "diff"
+      ],
+      "digest_required": true
+    },
+    "import_clean_browser": {
+      "project_id": "project-reference",
+      "current_revision_id": "rev-authenticated",
+      "review_preserved": true,
+      "diff_preserved": true,
+      "digest_equal": true
+    },
+    "restart_restore": {
+      "current_revision_id": "rev-authenticated",
+      "revision_history_preserved": true,
+      "review_preserved": true,
+      "diff_preserved": true,
+      "restore_digest_equal": true,
+      "rejected_write_preserves_state": true
+    }
+  }
+}

@@ -6,10 +6,12 @@
   "commits": [
     {
       "id": "C01",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C01.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Reference specification, synthetic fixtures and validator implemented; acceptance requires actual CI on this change."
     },
     {
       "id": "C02",

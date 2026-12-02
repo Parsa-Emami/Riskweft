@@ -1,26 +1,124 @@
 {
+  "schema_version": 1,
   "project": "RiskWeft",
-  "status": "planned acceptance contract; not executed domain proof",
-  "input": "repository-authored synthetic licensed fixtures",
+  "status": "frozen specification; engine execution pending",
+  "engine_execution": "not_executed",
+  "provenance": {
+    "author": "RiskWeft contributors",
+    "origin": "repository-authored synthetic specification",
+    "license": "Apache-2.0",
+    "license_path": "LICENSE",
+    "contains_real_data": false
+  },
+  "fixtures": {
+    "positive": "tests/fixtures/riskweft/C01/positive.json",
+    "invalid": "tests/fixtures/riskweft/C01/invalid.json",
+    "expected": "tests/fixtures/riskweft/C01/expected.json"
+  },
   "steps": [
-    "Open synthetic model",
-    "add boundary",
-    "evaluate",
-    "inspect explained threat",
-    "edit flow",
-    "semantic diff",
-    "export",
-    "import on clean browser."
+    {
+      "id": "open_model",
+      "action": "Open the synthetic model",
+      "expected_state": "Load the repository-owned model without uploading data.",
+      "on_error": "Reject invalid model without replacing accepted state.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "open_model"
+      }
+    },
+    {
+      "id": "add_boundary",
+      "action": "Add trust boundary",
+      "expected_state": "Group API and store in the service boundary while retaining stable IDs.",
+      "on_error": "Reject unknown boundary member.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "add_boundary"
+      }
+    },
+    {
+      "id": "evaluate",
+      "action": "Evaluate twice",
+      "expected_state": "Evaluate identical model and rule pack twice; compare semantic digests and findings.",
+      "on_error": "Reject unsupported rule version without publishing results.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "evaluate"
+      }
+    },
+    {
+      "id": "inspect_threat",
+      "action": "Inspect and review explained threat",
+      "expected_state": "Inspect matched facts, rule, revision and mitigation; save synthetic review.",
+      "on_error": "Reject unknown finding or revision.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "inspect_threat"
+      }
+    },
+    {
+      "id": "edit_flow",
+      "action": "Edit authentication on flow",
+      "expected_state": "Change only flow-request authentication and create a revision.",
+      "on_error": "Reject stale base revision.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "edit_flow"
+      }
+    },
+    {
+      "id": "semantic_diff",
+      "action": "Compare revisions",
+      "expected_state": "Show the semantic authentication change and removed finding, not layout differences.",
+      "on_error": "Reject comparison across unrelated projects.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "semantic_diff"
+      }
+    },
+    {
+      "id": "export_bundle",
+      "action": "Export portable bundle",
+      "expected_state": "Export model, rules, revisions, review and diff with an integrity digest.",
+      "on_error": "Do not emit a successful bundle on serialization failure.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "export_bundle"
+      }
+    },
+    {
+      "id": "import_clean_browser",
+      "action": "Import in clean browser",
+      "expected_state": "Import into an isolated clean browser; compare identity, review, diff and digest.",
+      "on_error": "Reject unsupported or corrupted bundle without replacing accepted state.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "import_clean_browser"
+      }
+    },
+    {
+      "id": "restart_restore",
+      "action": "Restart and restore",
+      "expected_state": "Restart, read persisted state, restore export and compare history and integrity.",
+      "on_error": "Rejected writes or corrupted restores preserve the last valid state.",
+      "expected_ref": {
+        "fixture": "expected",
+        "key": "restart_restore"
+      }
+    }
   ],
   "expected_invariants": [
     "Canvas is a projection",
     "Stable IDs and semantic normalization",
     "Threats retain matched facts and revision provenance"
   ],
-  "negative_uat": [
-    "مدل API با یک trust boundary بساز و تهدید را همراه rule ID و facts ببین",
-    "همان فایل و rule pack را دوباره ارزیابی کن؛ hash و findings برابر باشند",
-    "JSON export را در مرورگر جدید وارد کن؛ داده، review و diff حفظ شوند"
+  "negative_cases": [
+    "dangling-flow",
+    "duplicate-component",
+    "unknown-boundary",
+    "unsupported-version",
+    "corrupt-export",
+    "stale-revision"
   ],
   "clean_host_commands": [
     "git clone https://github.com/Parsa-Emami/Riskweft.git",
@@ -33,5 +131,12 @@
     "the entire workflow",
     "restart and restore",
     "no paid/cloud account or sibling clone"
-  ]
+  ],
+  "limits": {
+    "components": 200,
+    "flows": 500,
+    "import_max_mib": 10,
+    "rule_deadline_seconds": 5
+  },
+  "domain_contract": "C01 fixture specification; final typed wire contracts are C04"
 }

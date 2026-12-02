@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "kind": "positive",
+  "provenance": {
+    "author": "RiskWeft contributors",
+    "origin": "repository-authored synthetic specification",
+    "license": "Apache-2.0",
+    "license_path": "LICENSE",
+    "contains_real_data": false
+  },
+  "model": {
+    "project_id": "project-reference",
+    "revision_id": "rev-initial",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "name": "Example client",
+        "owner": "external",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "name": "Example API",
+        "owner": "example-team",
+        "boundary_id": null
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "name": "Example store",
+        "owner": "example-team",
+        "boundary_id": null
+      }
+    ],
+    "flows": [
+      {
+        "id": "flow-request",
+        "source_id": "client",
+        "target_id": "api",
+        "protocol": "HTTPS",
+        "authentication": "none",
+        "data_classification": "synthetic"
+      },
+      {
+        "id": "flow-store",
+        "source_id": "api",
+        "target_id": "store",
+        "protocol": "TLS",
+        "authentication": "service-identity",
+        "data_classification": "synthetic"
+      }
+    ],
+    "trust_boundaries": []
+  },
+  "rule_pack": {
+    "id": "reference-rules",
+    "version": "1.0.0",
+    "rules": [
+      {
+        "id": "RW-REF-SPOOF-001",
+        "version": "1.0.0",
+        "category": "spoofing",
+        "match": {
+          "crosses_boundary": true,
+          "authentication": "none",
+          "target_kind": "process"
+        },
+        "mitigation": "Require verified client authentication at the API boundary."
+      }
+    ]
+  },
+  "actions": {
+    "add_boundary": {
+      "id": "boundary-service",
+      "name": "Service trust boundary",
+      "owner": "example-team",
+      "component_ids": [
+        "api",
+        "store"
+      ],
+      "revision_id": "rev-boundary"
+    },
+    "edit_flow": {
+      "id": "flow-request",
+      "authentication": "verified-client",
+      "revision_id": "rev-authenticated"
+    },
+    "review": {
+      "finding_id": "finding-request-spoofing",
+      "status": "accepted-for-remediation",
+      "reason": "Synthetic reference review"
+    }
+  }
+}

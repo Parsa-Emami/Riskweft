@@ -1,0 +1,20 @@
+{
+  "planning_template": false,
+  "commit_id": "C01",
+  "scope": "Frozen reference specification only; engine execution not performed",
+  "base_commit": "52d21eeff2def0415837c761f770409c73894889",
+  "source_identity": null,
+  "environment": null,
+  "commands": [],
+  "results": [],
+  "fixture_paths": [
+    "tests/fixtures/riskweft/C01/positive.json",
+    "tests/fixtures/riskweft/C01/invalid.json",
+    "tests/fixtures/riskweft/C01/expected.json"
+  ],
+  "fixture_license": "Apache-2.0",
+  "observed_limitations": [
+    "Local environment cannot reach GitHub through git transport; CI execution pending."
+  ],
+  "passed": false
+}

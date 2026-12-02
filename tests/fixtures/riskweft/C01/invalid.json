@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "invalid",
+  "provenance": {
+    "author": "RiskWeft contributors",
+    "origin": "repository-authored synthetic specification",
+    "license": "Apache-2.0",
+    "license_path": "LICENSE",
+    "contains_real_data": false
+  },
+  "cases": [
+    {
+      "id": "dangling-flow",
+      "operation": "import",
+      "patch": {
+        "path": "flows/0/target_id",
+        "value": "missing-component"
+      },
+      "error_code": "UNKNOWN_COMPONENT",
+      "state_unchanged": true
+    },
+    {
+      "id": "duplicate-component",
+      "operation": "import",
+      "patch": {
+        "path": "components/1/id",
+        "value": "client"
+      },
+      "error_code": "DUPLICATE_ID",
+      "state_unchanged": true
+    },
+    {
+      "id": "unknown-boundary",
+      "operation": "import",
+      "patch": {
+        "path": "components/1/boundary_id",
+        "value": "missing-boundary"
+      },
+      "error_code": "UNKNOWN_BOUNDARY",
+      "state_unchanged": true
+    },
+    {
+      "id": "unsupported-version",
+      "operation": "import-bundle",
+      "patch": {
+        "path": "schema_version",
+        "value": 999
+      },
+      "error_code": "UNSUPPORTED_VERSION",
+      "state_unchanged": true
+    },
+    {
+      "id": "corrupt-export",
+      "operation": "restore",
+      "patch": {
+        "path": "digest",
+        "value": "invalid"
+      },
+      "error_code": "INTEGRITY_MISMATCH",
+      "state_unchanged": true
+    },
+    {
+      "id": "stale-revision",
+      "operation": "commit",
+      "patch": {
+        "path": "base_revision_id",
+        "value": "rev-initial"
+      },
+      "error_code": "STALE_REVISION",
+      "state_unchanged": true
+    }
+  ]
+}
