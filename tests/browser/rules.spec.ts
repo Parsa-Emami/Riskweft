@@ -36,3 +36,18 @@ test('360px invalid draft, stopped topology Worker and keyboard compilation rema
   await page.setViewportSize({width:360,height:800});await ready(page);await draft(page).fill('{');await page.getByRole('button',{name:'Stop engine'}).click();
   await panel(page).getByRole('button',{name:'Compile rule pack'}).focus();await page.keyboard.press('Enter');await expect(status(page)).toContainText('Compiled 2 rules');await panel(page).getByRole('button',{name:'Attach compiled digest'}).focus();await page.keyboard.press('Enter');await expect(status(page)).toContainText('INVALID_JSON');expect(await draft(page).inputValue()).toBe('{');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('forged Worker compilation response cannot become attachable',async({page,context})=>{
+  await ready(page);const before=await draft(page).inputValue();
+  const asset=/\/assets\/rule-worker-[^/]+\.js(?:\?.*)?$/;
+  await context.route(asset,route=>route.fulfill({status:200,contentType:'text/javascript',body:'self.onmessage=e=>self.postMessage({id:e.data.id,result:{ok:true,compiled:{algorithm:"riskweft-rule-pack-v1-sha256",digest:"'+'0'.repeat(64)+'",pack:{}}}});'}));
+  await panel(page).getByRole('button',{name:'Compile rule pack'}).click();await expect(status(page)).toContainText('WORKER_FAILED');await expect(panel(page).getByRole('button',{name:'Attach compiled digest'})).toBeDisabled();expect(await draft(page).inputValue()).toBe(before);
+  await context.unroute(asset);await compile(page);
+});
+test('editing rule text during an actual stalled Worker invalidates job and permits fresh compilation',async({page})=>{
+  await ready(page);const before=await draft(page).inputValue();
+  await page.evaluate(()=>{const Native=window.Worker;Object.defineProperty(window,'nativeRuleWorker',{value:Native,configurable:true});window.Worker=class extends Native{constructor(url:URL|string,options?:WorkerOptions){super(url,options);if(options?.name==='riskweft-rules')this.postMessage=()=>{document.documentElement.dataset.ruleStalled='yes';};}};});
+  const created=page.waitForEvent('worker',{predicate:w=>w.url().includes('rule-worker')});await panel(page).getByRole('button',{name:'Compile rule pack'}).click();const worker=await created;await expect(page.locator('html')).toHaveAttribute('data-rule-stalled','yes');
+  let closed=false;worker.on('close',()=>{closed=true;});await input(page).fill(JSON.stringify({...pack,version:2}));await expect.poll(()=>closed).toBe(true);await expect(status(page)).toContainText('compile again');await expect(panel(page).getByRole('button',{name:'Attach compiled digest'})).toBeDisabled();expect(await draft(page).inputValue()).toBe(before);
+  await page.evaluate(()=>{window.Worker=(window as unknown as {nativeRuleWorker:typeof Worker}).nativeRuleWorker;});await compile(page);await expect(panel(page)).toContainText('version 2');
+});

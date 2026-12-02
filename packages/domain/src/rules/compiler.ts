@@ -87,6 +87,6 @@ export function probeRule(rule:Rule,revision:ArchitectureRevision,flowId:string)
   if(!flow)throw new Error('Unknown flow.');
   const source=model.component(flow.source_id)!,target=model.component(flow.target_id)!;
   const facts:Record<Field,Scalar|undefined>={'flow.protocol':flow.protocol,'flow.authentication':flow.authentication,'flow.data_classification':flow.data_classification,'source.kind':source.kind,'target.kind':target.kind,'source.boundary_id':source.boundary_id,'target.boundary_id':target.boundary_id,'source.owner':source.owner,'target.owner':target.owner,crossing:model.crossesBoundary(flow.id)};
-  const outcomes=rule.conditions.map(c=>{const actual=facts[c.field];const matched=c.op==='missing'?actual===undefined:c.op==='present'?actual!==undefined:actual!==undefined&&(c.op==='eq'?actual===c.value:actual!==c.value);return {field:c.field,actual,matched};});
+  const outcomes=rule.conditions.map(c=>{const actual=facts[c.field];const matched=c.op==='missing'?actual===undefined:c.op==='present'?actual!==undefined:'value' in c&&actual!==undefined&&(c.op==='eq'?actual===c.value:actual!==c.value);return {field:c.field,actual,matched};});
   return {matched:rule.match==='all'?outcomes.every(x=>x.matched):outcomes.some(x=>x.matched),facts:outcomes};
 }
