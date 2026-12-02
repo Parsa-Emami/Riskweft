@@ -18,7 +18,7 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Current features are a roadmap browser, bounded JSON structure preview and local topology inspection. No Python, database, paid/cloud account, public domain or sibling clone is needed for this shell. The browser starts the actual C03 topology-inspection Worker; it does not yet evaluate threats or persist revisions. [Clone guide](docs/engineering/CLONE_TO_RUN.md).
+Open http://127.0.0.1:4173. Current features are a roadmap browser, bounded JSON structure preview, local topology inspection and explicit C05 local-demo recoverable IndexedDB writes. No Python, database, paid/cloud account, public domain or sibling clone is needed for this shell. The browser starts the actual C03 topology-inspection Worker; it does not yet evaluate threats; the explicit local-demo panel can persist the accepted head. [Clone guide](docs/engineering/CLONE_TO_RUN.md).
 
 ## Full product endpoint
 

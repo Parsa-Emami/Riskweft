@@ -1,0 +1,18 @@
+{
+  "license": "Apache-2.0",
+  "cases": [
+    "missing session",
+    "expired session",
+    "revoked session",
+    "forged session",
+    "unrelated scope",
+    "private provider unavailable",
+    "stale generation",
+    "operation replay conflict",
+    "revision reuse",
+    "corrupt head",
+    "interrupted transaction",
+    "quota exceeded",
+    "bounded ledger"
+  ]
+}

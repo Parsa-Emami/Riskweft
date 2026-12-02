@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { EngineClient, type EngineState } from './client';
+import { StoragePanel } from '../storage/StoragePanel';
 import sample from '../../../../tests/fixtures/riskweft/C03/positive.json';
 
 const initial: EngineState = {phase:'stopped',health:null,projection:null,message:'Local worker stopped.',lifecycleError:null};
@@ -14,7 +15,7 @@ export function EnginePanel() {
   return <section className="panel" aria-label="Local engine">
     <div className="eyebrow">Browser-local runtime · C04</div>
     <h2>Architecture topology inspection</h2>
-    <p>Run the local TypeScript worker on a bounded version 1 architecture revision. This is not a security assessment or persistent import.</p>
+    <p>Run the local TypeScript worker on a bounded version 1 architecture revision. Inspection is separate from explicit local storage; this is not a security assessment.</p>
     <p aria-live="polite" data-testid="engine-state">{state.phase}: {state.message}</p>
     {state.lifecycleError&&<p className="muted" data-testid="engine-error-code">{state.lifecycleError.code}</p>}
     {state.health&&<p data-testid="engine-version" className="muted">Engine {state.health.version} · protocol {state.health.protocol} · core not ready</p>}
@@ -22,6 +23,7 @@ export function EnginePanel() {
     <label htmlFor="engine-input">Bootstrap architecture revision JSON</label>
     <textarea id="engine-input" rows={7} value={input} onChange={event=>setInput(event.target.value)} style={{display:'block',width:'100%',boxSizing:'border-box',marginBlock:'0.75rem'}} />
     <div className="filters"><button type="button" onClick={()=>setInput(JSON.stringify(sample,null,2))}>Load synthetic revision</button><button type="button" onClick={()=>client.current?.inspect(input)} disabled={state.phase!=='ready'}>Inspect revision</button></div>
+    <StoragePanel input={input} restore={text=>{setInput(text);client.current?.inspect(text);}}/>
     {state.projection&&<div className="preview" aria-label="Topology result" data-testid="topology-result">
       <h3>{state.projection.revision_id}</h3>
       <p>Project: {state.projection.project_id}</p>

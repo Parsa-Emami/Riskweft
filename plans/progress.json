@@ -42,10 +42,12 @@
     },
     {
       "id": "C05",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "docs/evidence/C05.json"
+      ],
       "source_identity": null,
-      "notes": ""
+      "notes": "Local authoritative storage and regressions implemented; real browser CI and CR-01 pending."
     },
     {
       "id": "C06",

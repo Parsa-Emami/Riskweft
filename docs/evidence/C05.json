@@ -1,0 +1,13 @@
+{
+  "planning_template": false,
+  "commit_id": "C05",
+  "scope": "Recoverable local authoritative storage",
+  "passed": false,
+  "source_identity": null,
+  "base_commit": "e9330b7b26249dfbd423b0607c5cf5136badc19d",
+  "commands": [],
+  "results": [],
+  "observed_limitations": [
+    "Real browser acceptance and cumulative review pending."
+  ]
+}
