@@ -38,6 +38,7 @@ function route(source:DiagramNode,target:DiagramNode,index:number,total:number):
 export function projectDiagram(value:ArchitectureRevision,preview?:{id:string;point:Point}):DiagramProjection{
   const model=ArchitectureModel.from(value),revision=model.revision;
   const occupied=new Set<string>();
+  for(const component of revision.components){const stored=value.layout&&Object.hasOwn(value.layout,component.id)?value.layout[component.id]:undefined;if(stored)occupied.add(stored.x+','+stored.y);}
   const nodes=sorted(revision.components).map((component,index)=>{
     const stored=value.layout&&Object.hasOwn(value.layout,component.id)?value.layout[component.id]:undefined;
     let point=stored??{x:60+(index%5)*150,y:80+Math.floor(index/5)*120};
@@ -60,7 +61,8 @@ export function projectDiagram(value:ArchitectureRevision,preview?:{id:string;po
     const members=nodes.filter(n=>n.boundary_id===boundary.id);
     return {id:boundary.id,name:boundary.name??boundary.id,members:members.map(n=>n.id),box:members.length?bounds(members,62):{x:30+(index%5)*155,y:nodeBottom+120+Math.floor(index/5)*95,width:135,height:65}};
   });
-  const extent=[...nodes,...edges.map(e=>e.label),...boundaries.flatMap(b=>[{x:b.box.x,y:b.box.y},{x:b.box.x+b.box.width,y:b.box.y+b.box.height}])];
+  const routePoints=edges.flatMap(e=>{const coords=e.path.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)?.map(Number)??[];const points:Point[]=[];for(let i=0;i+1<coords.length;i+=2)points.push({x:coords[i],y:coords[i+1]});return points;});
+  const extent=[...nodes,...edges.map(e=>e.label),...routePoints,...boundaries.flatMap(b=>[{x:b.box.x,y:b.box.y},{x:b.box.x+b.box.width,y:b.box.y+b.box.height}])];
   return {version:1,project_id:revision.project_id,revision_id:revision.revision_id,nodes,edges,boundaries,bounds:bounds(extent,70)};
 }
 export function readDiagram(text:string):DiagramResult{

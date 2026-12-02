@@ -1,9 +1,9 @@
-import {useMemo,useRef,useState,useId,type PointerEvent,type KeyboardEvent} from 'react';
+import {useEffect,useMemo,useRef,useState,useId,type PointerEvent,type KeyboardEvent} from 'react';
 import {readDraft} from '../../../../packages/domain/src/editor.ts';
 import {projectDiagram,moveDiagramNode,NODE_WIDTH,NODE_HEIGHT,COORD_LIMIT,type Point,type Box,type DiagramNode} from '../../../../packages/domain/src/diagram.ts';
 
 type Props={input:string;epoch:number;apply:(text:string,epoch:number)=>boolean;engineReady:boolean;componentSelection:string;flowSelection:string;selectComponent:(id:string)=>void;selectFlow:(id:string)=>void};
-type Gesture={pointer:number;epoch:number;start:Point;view:Box;id:string|null;origin:Point;current:Point;moved:boolean};
+type Gesture={pointer:number;epoch:number;start:Point;view:Box;inverse:DOMMatrix;id:string|null;origin:Point;current:Point;moved:boolean};
 const clamp=(n:number)=>Math.max(-COORD_LIMIT,Math.min(COORD_LIMIT,Math.round(n)));
 const short=(s:string,max=13)=>Array.from(s).length>max?Array.from(s).slice(0,max-1).join('')+'…':s;
 function fit(box:Box):Box{
@@ -24,6 +24,13 @@ export function Canvas({input,epoch,apply,engineReady,componentSelection,flowSel
   const selected=diagram?.nodes.find(n=>n.id===componentSelection);
   const selectedFlow=diagram?.edges.find(e=>e.id===flowSelection);
   const setView=(box:Box)=>setCamera({key,box});
+  useEffect(()=>{
+    const g=gesture.current;
+    if(!g||g.epoch===epoch)return;
+    gesture.current=null;setPreview(null);
+    if(svg.current?.hasPointerCapture(g.pointer))svg.current.releasePointerCapture(g.pointer);
+    setMessage('DRAFT_CHANGED: Layout gesture cancelled; newer draft retained.');
+  },[epoch]);
   const selectNode=(id:string)=>{selectComponent(id);selectFlow('');};
   const selectEdge=(id:string)=>{selectFlow(id);selectComponent('');};
   const toPoint=(clientX:number,clientY:number):Point|null=>{
@@ -39,24 +46,24 @@ export function Canvas({input,epoch,apply,engineReady,componentSelection,flowSel
   };
   const start=(event:PointerEvent<SVGElement>,node:DiagramNode|null)=>{
     if(event.button!==0||!event.isPrimary||gesture.current)return;
-    const point=toPoint(event.clientX,event.clientY);if(!point||!svg.current)return;
+    const point=toPoint(event.clientX,event.clientY);const matrix=svg.current?.getScreenCTM();if(!point||!svg.current||!matrix)return;
     event.preventDefault();event.stopPropagation();
     if(node){selectNode(node.id);event.currentTarget.focus();}
-    try{svg.current.setPointerCapture(event.pointerId);}catch{return;}
-    gesture.current={pointer:event.pointerId,epoch,start:point,view,id:node?.id??null,origin:node?{x:node.x,y:node.y}:point,current:node?{x:node.x,y:node.y}:point,moved:false};
+    let inverse:DOMMatrix;try{inverse=matrix.inverse();svg.current.setPointerCapture(event.pointerId);}catch{return;}
+    setView(view);
+    gesture.current={pointer:event.pointerId,epoch,start:point,view,inverse,id:node?.id??null,origin:node?{x:node.x,y:node.y}:point,current:node?{x:node.x,y:node.y}:point,moved:false};
   };
   const move=(event:PointerEvent<SVGSVGElement>)=>{
     const g=gesture.current;if(!g||g.pointer!==event.pointerId||g.epoch!==epoch)return;
     const rect=svg.current?.getBoundingClientRect();if(!rect||rect.width<=0||rect.height<=0)return;
+    const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(g.inverse);if(!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
     if(g.id){
-      const p=toPoint(event.clientX,event.clientY);if(!p)return;
       const next={x:clamp(g.origin.x+p.x-g.start.x),y:clamp(g.origin.y+p.y-g.start.y)};
       g.moved=g.moved||Math.abs(next.x-g.origin.x)+Math.abs(next.y-g.origin.y)>2;g.current=next;
       if(g.moved)setPreview({epoch,id:g.id,point:next});
     }else{
-      const p=toPoint(event.clientX,event.clientY);if(!p)return;
       const dx=p.x-g.start.x,dy=p.y-g.start.y;
-      setView({...view,x:view.x-dx,y:view.y-dy});g.moved=true;
+      setView({...g.view,x:g.view.x-dx,y:g.view.y-dy});g.moved=true;
     }
   };
   const end=(event:PointerEvent<SVGSVGElement>,cancel=false)=>{
@@ -65,6 +72,12 @@ export function Canvas({input,epoch,apply,engineReady,componentSelection,flowSel
     if(svg.current?.hasPointerCapture(event.pointerId))svg.current.releasePointerCapture(event.pointerId);
     if(cancel||g.epoch!==epoch){setMessage('Layout gesture cancelled; draft unchanged.');return;}
     if(g.id&&g.moved)commit(g.id,g.current,g.epoch);
+  };
+  const cancelGesture=()=>{
+    const g=gesture.current;if(!g)return;
+    gesture.current=null;setPreview(null);
+    if(svg.current?.hasPointerCapture(g.pointer))svg.current.releasePointerCapture(g.pointer);
+    setMessage('Layout gesture cancelled; draft unchanged.');
   };
   const keyboard=(event:KeyboardEvent<SVGGElement>,node:DiagramNode)=>{
     const moves:Record<string,Point>={ArrowLeft:{x:-10,y:0},ArrowRight:{x:10,y:0},ArrowUp:{x:0,y:-10},ArrowDown:{x:0,y:10}};
@@ -86,7 +99,7 @@ export function Canvas({input,epoch,apply,engineReady,componentSelection,flowSel
         <button type="button" onClick={()=>setView({...view,x:view.x-view.width*.15})}>Pan left</button><button type="button" onClick={()=>setView({...view,x:view.x+view.width*.15})}>Pan right</button><button type="button" onClick={()=>setView({...view,y:view.y-view.height*.15})}>Pan up</button><button type="button" onClick={()=>setView({...view,y:view.y+view.height*.15})}>Pan down</button>
       </div>
       {!diagram.nodes.length&&<p>No components to display. Create a component in the editor.</p>}
-      <svg ref={svg} className="diagram-svg" data-testid="diagram-svg" role="group" aria-label="Directed architecture graph" viewBox={[view.x,view.y,view.width,view.height].join(' ')} onPointerDown={e=>start(e,null)} onPointerMove={move} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)}>
+      <svg ref={svg} className="diagram-svg" data-testid="diagram-svg" role="group" aria-label="Directed architecture graph" viewBox={[view.x,view.y,view.width,view.height].join(' ')} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();cancelGesture();}}} onPointerDown={e=>start(e,null)} onPointerMove={move} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)}>
         <defs><marker id={marker+'-normal'} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9caec6"/></marker><marker id={marker+'-crossing'} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f2ca77"/></marker></defs>
         {diagram.boundaries.map(b=><g key={b.id} data-testid={'diagram-boundary-'+b.id}><title>{b.name+' · members: '+(b.members.join(', ')||'None')}</title><rect {...b.box} rx="12" className="diagram-boundary"/><text x={b.box.x+9} y={b.box.y+15} className="diagram-boundary-label">{short(b.name,20)}</text></g>)}
         {diagram.edges.map(e=><g key={e.id} data-testid={'diagram-flow-'+e.id} data-crossing={String(e.crossing)} role="button" tabIndex={0} aria-label={'Flow '+e.id+': '+e.source_id+' to '+e.target_id+(e.crossing?', boundary crossing':'')} aria-pressed={flowSelection===e.id} onPointerDown={event=>event.stopPropagation()} onClick={()=>selectEdge(e.id)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEdge(e.id);}}}>

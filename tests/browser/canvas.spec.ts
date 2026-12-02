@@ -38,3 +38,19 @@ test('real IndexedDB accepted revision stays identical during layout changes and
   const snapshot=()=>page.evaluate(()=>new Promise<unknown>((resolve,reject)=>{const open=indexedDB.open('riskweft-local-c05',1);open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction('workspace'),get=tx.objectStore('workspace').getAll();tx.oncomplete=()=>{db.close();resolve(get.result);};tx.onabort=()=>{db.close();reject(tx.error);};};}));
   const before=await snapshot();await panel(page).getByLabel('Diagram component').selectOption('api');await panel(page).getByRole('button',{name:'Move down'}).click();await expect(status(page)).toContainText('Layout updated');expect(await snapshot()).toEqual(before);await expect(page.getByTestId('storage-generation')).toHaveText('1');await expect(page.getByTestId('accepted-semantic-hash')).toHaveText(hash);await storage.getByRole('button',{name:'Recover accepted revision'}).click();await expect(page.getByTestId('storage-status')).toHaveText('Recovered revision-c03 · generation 1');await expect.poll(async()=>(await draft(page)).layout).toBeUndefined();await expect(node(page,'api')).toBeVisible();expect(await snapshot()).toEqual(before);
 });
+
+test('actual background pan uses a fixed gesture transform and leaves draft unchanged',async({page})=>{
+  await ready(page);await graph(page).scrollIntoViewIfNeeded();
+  const before=await input(page).inputValue(),initial=(await graph(page).getAttribute('viewBox'))!.split(' ').map(Number),rect=await graph(page).boundingBox();if(!rect)throw Error('Graph unavailable');
+  const position=await graph(page).evaluate((el:SVGSVGElement)=>{
+    const matrix=el.getScreenCTM()!,view=el.viewBox.baseVal;
+    const point=new DOMPoint(view.x+view.width*.08,view.y+view.height*.08).matrixTransform(matrix);
+    return {x:point.x,y:point.y,scale:matrix.a};
+  });
+  await page.mouse.move(position.x,position.y);await page.mouse.down();await page.mouse.move(position.x+35,position.y+18,{steps:5});await page.mouse.up();
+  const moved=(await graph(page).getAttribute('viewBox'))!.split(' ').map(Number);expect(moved[0]).toBeCloseTo(initial[0]-35/position.scale,0);expect(moved[1]).toBeCloseTo(initial[1]-18/position.scale,0);expect(moved.slice(2)).toEqual(initial.slice(2));expect(await input(page).inputValue()).toBe(before);
+});
+test('invalid draft unmount during active drag cancels gesture and later drag recovers',async({page})=>{
+  await ready(page);const point=await center(page,'api');await page.mouse.move(point.x,point.y);await page.mouse.down();await page.mouse.move(point.x+22,point.y+16);
+  await input(page).fill('{');await expect(graph(page)).toHaveCount(0);await page.mouse.up();await input(page).fill(JSON.stringify(revision));await expect(node(page,'api')).toBeVisible();const again=await center(page,'api');await page.mouse.move(again.x,again.y);await page.mouse.down();await page.mouse.move(again.x+30,again.y+15,{steps:4});await page.mouse.up();await expect(status(page)).toContainText('Layout updated');expect((await draft(page)).layout.api).not.toEqual(revision.layout.api);
+});

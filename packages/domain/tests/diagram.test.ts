@@ -38,3 +38,13 @@ test('ambiguous typed namespace layout rejects move without changing model',()=>
 test('bounded layout rejects adding a key to a full coordinate map',()=>{
   const full={...revision,layout:Object.fromEntries(Array.from({length:900},(_,i)=>['p'+i,{x:0,y:0}]))};assert.equal(moveDiagramNode(JSON.stringify(full),'api',{x:1,y:2}).ok,false);
 });
+
+test('default positions reserve existing imported coordinates before assigning missing nodes',()=>{
+  const source={...revision,layout:{store:{x:60,y:80}}};const diagram=projectDiagram(source);
+  assert.deepEqual(diagram.nodes.find(n=>n.id==='store')&&[diagram.nodes.find(n=>n.id==='store')!.x,diagram.nodes.find(n=>n.id==='store')!.y],[60,80]);
+  assert.equal(new Set(diagram.nodes.map(n=>n.x+','+n.y)).size,3);
+});
+test('fit bounds include every finite edge control point even for parallel and reciprocal routes',()=>{
+  const source={...revision,flows:Array.from({length:25},(_,i)=>({id:'loop-'+i,source_id:'api',target_id:'api'}))};const d=projectDiagram(source);
+  for(const edge of d.edges){const coords=edge.path.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)!.map(Number);for(let i=0;i<coords.length;i+=2){assert.ok(coords[i]>=d.bounds.x&&coords[i]<=d.bounds.x+d.bounds.width);assert.ok(coords[i+1]>=d.bounds.y&&coords[i+1]<=d.bounds.y+d.bounds.height);}}
+});
