@@ -240,10 +240,10 @@
     },
     {
       "id": "C27",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Negative UAT matrix, native adapter authorization, HTTP and XSS tests plus deletion cancellation/path hardening implemented; exact-source security CI pending."
     },
     {
       "id": "C28",

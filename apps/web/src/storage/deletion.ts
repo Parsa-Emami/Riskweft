@@ -30,10 +30,13 @@ export class ScopedDeletion{
   });}finally{db.close();}
  }
  async preview(session:Session):Promise<DeletionPreview>{
-  this.pending.delete(session);const s=await this.transaction(session);this.authority.check(session,this.scope);
+  this.authority.check(session,this.scope);this.pending.delete(session);const s=await this.transaction(session);this.authority.check(session,this.scope);
   const id=crypto.randomUUID(),k=s.keys.filter(x=>Array.isArray(x)&&x[2]!=='reset-v1');demand(k.length>0,'INVALID_OPERATION','No persisted project data to delete.');
   this.pending.set(session,{id,bytes:JSON.stringify(s)});
   return {id,records:k.length,revisions:k.filter(x=>Array.isArray(x)&&x[2]==='revision').length,reviews:k.some(x=>Array.isArray(x)&&x[2]==='triage-v1'),controls:k.some(x=>Array.isArray(x)&&x[2]==='controls-v1'),phrase:deletionPhrase(this.scope)};
+ }
+ cancel(session:Session,id:string):void{
+  this.authority.check(session,this.scope);if(this.pending.get(session)?.id===id)this.pending.delete(session);
  }
  async erase(session:Session,id:string,phrase:string):Promise<void>{
   this.authority.check(session,this.scope);const preview=this.pending.get(session);

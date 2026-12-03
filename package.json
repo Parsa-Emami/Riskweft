@@ -25,7 +25,7 @@
     "plan": "node scripts/roadmap.mjs",
     "release:check": "node scripts/roadmap.mjs release-check",
     "test:clone": "node scripts/clone-smoke.mjs",
-    "test:domain": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/*.test.ts && playwright test tests/browser/engine.spec.ts tests/browser/storage.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/model.spec.ts tests/browser/hash.spec.ts tests/browser/revisions.spec.ts tests/browser/import.spec.ts tests/browser/editor.spec.ts tests/browser/canvas.spec.ts tests/browser/keyboard.spec.ts tests/browser/rules.spec.ts tests/browser/stride.spec.ts tests/browser/review03.spec.ts tests/browser/evaluation.spec.ts tests/browser/provenance.spec.ts tests/browser/triage.spec.ts tests/browser/controls.spec.ts tests/browser/diff.spec.ts tests/browser/conflicts.spec.ts tests/browser/bundle.spec.ts tests/browser/report.spec.ts tests/browser/history.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts",
+    "test:domain": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/*.test.ts && playwright test tests/browser/engine.spec.ts tests/browser/storage.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/model.spec.ts tests/browser/hash.spec.ts tests/browser/revisions.spec.ts tests/browser/import.spec.ts tests/browser/editor.spec.ts tests/browser/canvas.spec.ts tests/browser/keyboard.spec.ts tests/browser/rules.spec.ts tests/browser/stride.spec.ts tests/browser/review03.spec.ts tests/browser/evaluation.spec.ts tests/browser/provenance.spec.ts tests/browser/triage.spec.ts tests/browser/controls.spec.ts tests/browser/diff.spec.ts tests/browser/conflicts.spec.ts tests/browser/bundle.spec.ts tests/browser/report.spec.ts tests/browser/history.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts tests/browser/security.spec.ts",
     "validate:reviews": "node scripts/verify-review-gates.mjs",
     "test:contracts": "node --test tests/contracts/*.test.mjs",
     "test:storage": "node --test packages/domain/tests/storage.test.ts && playwright test tests/browser/storage.spec.ts",
@@ -49,7 +49,8 @@
     "test:report": "node --test packages/domain/tests/report.test.ts && playwright test tests/browser/report.spec.ts",
     "test:history": "node --test packages/domain/tests/history.test.ts && playwright test tests/browser/history.spec.ts",
     "test:offline": "playwright test tests/browser/offline.spec.ts",
-    "test:portable": "node --test packages/domain/tests/portable.test.ts && playwright test tests/browser/portable.spec.ts"
+    "test:portable": "node --test packages/domain/tests/portable.test.ts && playwright test tests/browser/portable.spec.ts",
+    "test:security": "node --test tests/domain/security.test.mjs && playwright test tests/browser/security.spec.ts"
   },
   "dependencies": {
     "react": "19.3.1",
