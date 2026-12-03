@@ -29,8 +29,8 @@ jobs:
         run: npm run validate:plan && npm run validate:reviews
       - name: Build actual browser engine
         run: npm run build
-      - name: Install locked Playwright Chromium
-        run: npx --no-install playwright install --with-deps chromium
+      - name: Install locked Playwright Chromium and Firefox
+        run: npx --no-install playwright install --with-deps chromium firefox
       - name: Execute real engine, contracts and provider integration
         run: npm run test:runtime
       - name: Upload source-bound runtime reports

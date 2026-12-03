@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {recoverPortableDraft} from '../src/portable.ts';
+import {exportBundle} from '../src/export.ts';
+import {evaluateThreats} from '../src/threats.ts';
+import {bundledStrideText} from '../src/rules/stride.ts';
+import {emptyJournal} from '../src/triage.ts';
+import {semanticHash} from '../src/canonical.ts';
+const scope={owner:'local-demo',project:'project-c03'},root=new URL('../../../tests/fixtures/riskweft/C26/',import.meta.url),names=['positive.json','negative.json','README.md'],raw=names.map(n=>readFileSync(new URL(n,root))),f=JSON.parse(raw[0].toString()),n=JSON.parse(raw[1].toString()).cases;
+const revision=JSON.stringify(f.revision),proof=await evaluateThreats(revision,bundledStrideText);assert.ok(proof.ok);const b=await exportBundle(revision,bundledStrideText,JSON.stringify(proof),emptyJournal(scope),scope);assert.ok(b.ok);
+test('recover validated unsigned source as a new semantic draft only',async()=>{const r=await recoverPortableDraft(b.text,scope,f.target,b.digest);assert.ok(r.ok);const model=JSON.parse(r.text);assert.equal(model.revision_id,f.target);assert.equal(model.layout,undefined);assert.equal(r.semanticDigest,(await semanticHash(model)).digest);assert.equal(r.semanticDigest,proof.report.semantic_hash.digest);assert.equal(r.sourceRevisionId,f.revision.revision_id);assert.deepEqual(Object.keys(model).sort(),Object.keys(JSON.parse(JSON.parse(JSON.parse(b.text).payload).revisionText)).sort());console.log(JSON.stringify({scope:'C26 recovery',fixture_sha256:Object.fromEntries(names.map((name,i)=>[name,createHash('sha256').update(raw[i]).digest('hex')])),semantic_hash:r.semanticDigest}));});
+test('tampered, wrong digest, missing evidence, unsupported signer and same-ID recovery reject',async()=>{const e=JSON.parse(b.text),missing={format:e.format,schema_version:e.schema_version,integrity:e.integrity};for(const [text,target,digest,code] of [[b.text+' ',f.target,b.digest,n.modified],[b.text,f.target,'0'.repeat(64),n.wrong_digest],[JSON.stringify(missing),f.target,b.digest,n.missing],[JSON.stringify({...e,signer:'untrusted'}),f.target,b.digest,n.signer],[b.text,f.revision.revision_id,b.digest,n.same_id]]){const r=await recoverPortableDraft(text,scope,target,digest);assert.equal(r.ok,false);if(!r.ok)assert.equal(r.code,code);}});
+test('layout changes do not alter recovered semantic bytes',async()=>{const moved=JSON.stringify({...f.revision,layout:{api:{x:55,y:61}}});const other=await exportBundle(moved,bundledStrideText,JSON.stringify(proof),emptyJournal(scope),scope);assert.ok(other.ok);assert.equal(other.text,b.text);assert.deepEqual(await recoverPortableDraft(other.text,scope,f.target,other.digest),await recoverPortableDraft(b.text,scope,f.target,b.digest));});
