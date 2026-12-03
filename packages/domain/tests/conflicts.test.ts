@@ -20,3 +20,16 @@ test('project, revision identity and target identity are validated',async()=>{fo
 test('layout-only differences and key order cannot change preview identity',async()=>{const p=await result();const order=(r:ArchitectureRevision)=>({...r,components:[...r.components].reverse(),flows:[...r.flows].reverse(),layout:{api:{x:50,y:80}}});assert.deepEqual((await result(order(base),order(local),order(incoming))).preview,p.preview);const r=await result(base,{...base,revision_id:'layout-left',layout:{api:{x:1,y:2}}},{...base,revision_id:'layout-right',layout:{api:{x:3,y:4}}});assert.equal(r.outcome,'merged');assert.equal(r.preview.conflicts.length,0);});
 test('rule pack disagreement and optional field removal are distinct',async()=>{const l={...local,rule_pack_digest:'a'.repeat(64)},i={...incoming,rule_pack_digest:'b'.repeat(64)};const r=await result(base,l,i);assert.ok(r.preview.conflicts.some(c=>c.field==='rule_pack_digest'));assert.equal(r.text,null);const {name,...rest}=base.components.find(c=>c.id==='api')!;const removed={...base,revision_id:'no-name',components:base.components.map(c=>c.id==='api'?rest:c)};const p=await result(base,removed,incoming);assert.equal(p.preview.conflicts[0].local.state,'absent');});
 test('malformed input and oversized resolution list fail without mutation',async()=>{const a=JSON.stringify(base),r=await mergeRevisions(a,'{',JSON.stringify(incoming),target);assert.equal(r.ok,false);const tooMany=await run(base,local,incoming,Array(10001).fill({conflictId:'x',choice:'base'}));assert.equal(tooMany.ok,false);assert.equal(JSON.stringify(base),a);});
+
+test('decisions are bound to exact semantic input and target, even for the same field',async()=>{
+ const p=await result(),id=p.preview.conflicts[0].id,choice=[{conflictId:id,choice:'local'}];
+ const changed={...local,components:local.components.map(c=>c.id==='api'?{...c,name:'Changed local API'}:c)};
+ const next=await result(base,changed,incoming);assert.equal(next.preview.conflicts[0].entityId,p.preview.conflicts[0].entityId);assert.equal(next.preview.conflicts[0].field,p.preview.conflicts[0].field);assert.notEqual(next.preview.conflicts[0].id,id);
+ for(const r of [await run(base,changed,incoming,choice),await run(base,local,incoming,choice,'another-target'),await run(base,local,{...incoming,revision_id:'new-head-id'},choice)]){assert.equal(r.ok,false);if(!r.ok)assert.equal(r.code,'INVALID_RESOLUTION');assert.ok(!('text' in r));}
+ const moved={...local,layout:{api:{x:123,y:456}}};const good=await result(base,moved,incoming,choice);assert.equal(good.outcome,'merged');assert.equal(good.preview.digest.digest,p.preview.digest.digest);
+});
+test('partial resolution of multiple conflicts never publishes a candidate',async()=>{
+ const l={...local,rule_pack_digest:'a'.repeat(64)},i={...incoming,rule_pack_digest:'b'.repeat(64)},p=await result(base,l,i);assert.equal(p.preview.conflicts.length,2);
+ const one=await result(base,l,i,[{conflictId:p.preview.conflicts[0].id,choice:'local'}]);assert.equal(one.outcome,'conflicts');assert.equal(one.text,null);
+ const all=await result(base,l,i,p.preview.conflicts.map(c=>({conflictId:c.id,choice:'incoming'})));assert.equal(all.outcome,'merged');assert.equal(JSON.parse(all.text!).rule_pack_digest,'b'.repeat(64));
+});

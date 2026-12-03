@@ -1,0 +1,417 @@
+{
+  "review_id": "CR-04",
+  "commit_id": "C20",
+  "status": "verified",
+  "passed": true,
+  "reviewer_type": "internal assistant source review with actual GitHub CI; not an independent external security audit",
+  "review_scope": "C16-C20 changed production source since accepted CR-03 (8499908), regression source and fault harnesses, fixture/license and evidence inventory, cumulative C01-C20 architecture and cross-module boundaries. Focus on deterministic typed model, source-bound evidence, review/control journals, immutable archive, semantic comparison and recovery. No claim of future C28 hardware, external authentication, or full penetration testing.",
+  "reviewed_git_commit": "725add53ca8162f81cda739b7ad113f88e7e2043",
+  "reviewed_git_tree": "6ad93a62332088d8c36946558f7e8ff95ad22519",
+  "source_identity": "sha256:d49cfdcec27f944a3c766e788525515a075b408470062a0c72a97f61ea47612a",
+  "reviewed_paths": [
+    "README.md",
+    "apps/web/src/engine/EnginePanel.tsx",
+    "apps/web/src/engine/EvaluationPanel.tsx",
+    "apps/web/src/engine/RulePanel.tsx",
+    "apps/web/src/engine/ThreatInspector.tsx",
+    "apps/web/src/pages/ControlsPanel.tsx",
+    "apps/web/src/pages/Threats.tsx",
+    "apps/web/src/storage/RevisionDiffPanel.tsx",
+    "apps/web/src/storage/StoragePanel.tsx",
+    "apps/web/src/storage/adapter.ts",
+    "apps/web/src/storage/controls.ts",
+    "apps/web/src/storage/triage.ts",
+    "apps/web/src/styles.css",
+    "apps/web/src/workers/evaluate.ts",
+    "apps/web/src/workers/verify-evaluation.ts",
+    "docs/agents/SESSION_HANDOFF.json",
+    "docs/architecture/C19-CONTROLS.md",
+    "docs/architecture/C20-REVISION-DIFF.md",
+    "docs/architecture/EVALUATION.md",
+    "docs/architecture/THREAT_PROVENANCE.md",
+    "docs/architecture/THREAT_TRIAGE.md",
+    "docs/engineering/ENGINE_TESTS.md",
+    "docs/evidence/C16.json",
+    "docs/evidence/C17.json",
+    "docs/evidence/C18.json",
+    "docs/evidence/C19.json",
+    "docs/reviews/C20-draft.json",
+    "package.json",
+    "packages/domain/src/controls.ts",
+    "packages/domain/src/diff.ts",
+    "packages/domain/src/evaluation.ts",
+    "packages/domain/src/rules/compiler.ts",
+    "packages/domain/src/threats.ts",
+    "packages/domain/src/triage.ts",
+    "packages/domain/tests/controls.test.ts",
+    "packages/domain/tests/diff.test.ts",
+    "packages/domain/tests/provenance.test.ts",
+    "packages/domain/tests/replay.test.ts",
+    "packages/domain/tests/triage.test.ts",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "product/project.json",
+    "scripts/runtime-discovery.mjs",
+    "tests/browser/controls.spec.ts",
+    "tests/browser/diff.spec.ts",
+    "tests/browser/evaluation.spec.ts",
+    "tests/browser/provenance.spec.ts",
+    "tests/browser/triage.spec.ts",
+    "tests/fixtures/riskweft/C16/README.md",
+    "tests/fixtures/riskweft/C16/negative.json",
+    "tests/fixtures/riskweft/C16/positive.json",
+    "tests/fixtures/riskweft/C17/README.md",
+    "tests/fixtures/riskweft/C17/negative.json",
+    "tests/fixtures/riskweft/C17/positive.json",
+    "tests/fixtures/riskweft/C18/README.md",
+    "tests/fixtures/riskweft/C18/negative.json",
+    "tests/fixtures/riskweft/C18/positive.json",
+    "tests/fixtures/riskweft/C19/README.md",
+    "tests/fixtures/riskweft/C19/negative.json",
+    "tests/fixtures/riskweft/C19/positive.json",
+    "tests/fixtures/riskweft/C20/README.md",
+    "tests/fixtures/riskweft/C20/negative.json",
+    "tests/fixtures/riskweft/C20/positive.json"
+  ],
+  "changed_since_CR03": [
+    "README.md",
+    "apps/web/src/engine/EnginePanel.tsx",
+    "apps/web/src/engine/EvaluationPanel.tsx",
+    "apps/web/src/engine/RulePanel.tsx",
+    "apps/web/src/engine/ThreatInspector.tsx",
+    "apps/web/src/pages/ControlsPanel.tsx",
+    "apps/web/src/pages/Threats.tsx",
+    "apps/web/src/storage/RevisionDiffPanel.tsx",
+    "apps/web/src/storage/StoragePanel.tsx",
+    "apps/web/src/storage/adapter.ts",
+    "apps/web/src/storage/controls.ts",
+    "apps/web/src/storage/triage.ts",
+    "apps/web/src/styles.css",
+    "apps/web/src/workers/evaluate.ts",
+    "apps/web/src/workers/verify-evaluation.ts",
+    "docs/agents/SESSION_HANDOFF.json",
+    "docs/architecture/C19-CONTROLS.md",
+    "docs/architecture/C20-REVISION-DIFF.md",
+    "docs/architecture/EVALUATION.md",
+    "docs/architecture/THREAT_PROVENANCE.md",
+    "docs/architecture/THREAT_TRIAGE.md",
+    "docs/engineering/ENGINE_TESTS.md",
+    "docs/evidence/C16.json",
+    "docs/evidence/C17.json",
+    "docs/evidence/C18.json",
+    "docs/evidence/C19.json",
+    "docs/reviews/C20-draft.json",
+    "package.json",
+    "packages/domain/src/controls.ts",
+    "packages/domain/src/diff.ts",
+    "packages/domain/src/evaluation.ts",
+    "packages/domain/src/rules/compiler.ts",
+    "packages/domain/src/threats.ts",
+    "packages/domain/src/triage.ts",
+    "packages/domain/tests/controls.test.ts",
+    "packages/domain/tests/diff.test.ts",
+    "packages/domain/tests/provenance.test.ts",
+    "packages/domain/tests/replay.test.ts",
+    "packages/domain/tests/triage.test.ts",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "product/project.json",
+    "scripts/runtime-discovery.mjs",
+    "tests/browser/controls.spec.ts",
+    "tests/browser/diff.spec.ts",
+    "tests/browser/evaluation.spec.ts",
+    "tests/browser/provenance.spec.ts",
+    "tests/browser/triage.spec.ts",
+    "tests/fixtures/riskweft/C16/README.md",
+    "tests/fixtures/riskweft/C16/negative.json",
+    "tests/fixtures/riskweft/C16/positive.json",
+    "tests/fixtures/riskweft/C17/README.md",
+    "tests/fixtures/riskweft/C17/negative.json",
+    "tests/fixtures/riskweft/C17/positive.json",
+    "tests/fixtures/riskweft/C18/README.md",
+    "tests/fixtures/riskweft/C18/negative.json",
+    "tests/fixtures/riskweft/C18/positive.json",
+    "tests/fixtures/riskweft/C19/README.md",
+    "tests/fixtures/riskweft/C19/negative.json",
+    "tests/fixtures/riskweft/C19/positive.json",
+    "tests/fixtures/riskweft/C20/README.md",
+    "tests/fixtures/riskweft/C20/negative.json",
+    "tests/fixtures/riskweft/C20/positive.json"
+  ],
+  "areas": {
+    "architecture": "Immutable indexed architecture, canonical semantic identity and typed diff preserve separation from layout. Evaluation and provenance are source-recomputed; review/control state remains separate scoped journals. Existing storage schema unchanged.",
+    "correctness": "Stable rename vs ID replacement; direct/derived flow facts, optional absent/null, empty boundary, project scope and deterministic directional hashes. Stale control status no longer inherits new version. Selected diff is fenced by semantic identity. Unknown completion settles with explicit replay.",
+    "security": "Strict parser, exact pack binding, bounded input/result and source recomputation, local capability checks, literal text and fail-closed invalid history. Same-origin full chain rewrite and dual-worker shared compromise are outside local-demo trust model.",
+    "dependency_integrity": "No new package or lockfile changes across C16-C20. Clean locked installation and online resource verification passed; pinned action warning recorded as residual.",
+    "tests": "373 distinct independent runtime tests (9 C20 domain, 7 C20 native browser; 11 controls domain including stale status), full test:domain and test:browser, build, clone and packaging passed with 0 failed/skipped/flaky in independent runtime discovery.",
+    "performance": "Bounded model, 500 flows, 64 rules, 4096 findings and 4 MiB result, bounded journals and paginated review/evaluation; no unlimited retry. C28 target-hardware benchmark remains pending.",
+    "accessibility": "Native labeled selects, focusable table, keyboard activation, explicit invalid states and 360px regression; not a full assistive-technology certification.",
+    "documentation": "Work cards, architecture docs, synthetic Apache-2.0 fixtures, historical evidence binding and project state reviewed. Scope remains local-demo; no core-ready or release claim.",
+    "rollback_recovery": "Native strict IndexedDB CAS, complete prior/new state after writer termination, quota and corruption rejection, same-operation replay across writers and in same tab; no destructive repair, no schema migration. Timeout reports unknown outcome rather than falsely promising rollback."
+  },
+  "findings": [
+    {
+      "id": "CR04-01",
+      "severity": "high",
+      "description": "Stale mapping displayed newer control verification status beside earlier version.",
+      "status": "resolved",
+      "resolution_evidence": "eb5789e correction and latest 11/11 control domain tests in 47023342772; stale mapping status null."
+    },
+    {
+      "id": "CR04-02",
+      "severity": "medium",
+      "description": "Diff projection originally keyed only by revision ID.",
+      "status": "resolved",
+      "resolution_evidence": "eb5789e requires matching retained semantic hashes; latest C20 browser corruption rejection and read-only identity tests in 47023342772."
+    },
+    {
+      "id": "CR04-03",
+      "severity": "medium",
+      "description": "Earlier C20 checks and source acceptance absent.",
+      "status": "resolved",
+      "resolution_evidence": "Five successful workflows on 506ea71; tested merge 725add5 has identical source tree, 373 runtime tests and bound artifact."
+    },
+    {
+      "id": "CR04-04",
+      "severity": "medium",
+      "description": "Local journal hashes do not provide external attestation/anti-rollback.",
+      "status": "accepted_residual",
+      "residual_risk": "Explicit local-demo scope; full same-origin rewrite, deletion, external identity and trusted timestamps not protected by a self-contained hash chain."
+    },
+    {
+      "id": "CR04-05",
+      "severity": "high",
+      "description": "Lost completion acknowledgement of completed IndexedDB transaction could leave same-tab caller pending indefinitely.",
+      "status": "resolved",
+      "resolution_evidence": "506ea71 always settles timeout with unknown-outcome interruption, prevents late callbacks and preserves operation identity. Actual native same-tab replay regression passed in runtime 47023342772 and twice in web 47023342678."
+    },
+    {
+      "id": "CR04-06",
+      "severity": "medium",
+      "description": "Target hardware performance and browser/assistive device breadth not yet measured.",
+      "status": "accepted_residual",
+      "residual_risk": "Locked Linux Chromium scope accepted; explicit C28 measurement and later release acceptance remain necessary."
+    },
+    {
+      "id": "CR04-07",
+      "severity": "low",
+      "description": "Pinned upload-artifact action emits Node.js 20 deprecation warning.",
+      "status": "accepted_residual",
+      "residual_risk": "Runner forces Node.js 24 and both artifact uploads succeeded; review compatible pinned upgrade in future supply-chain maintenance."
+    }
+  ],
+  "critical_high_unresolved": 0,
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "run_id": 47023342715
+    },
+    {
+      "command": "npm run validate:reviews",
+      "exit_code": 0,
+      "run_id": 47023342772
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "run_id": 47023342678
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "run_id": 47023342678
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run_id": 47023342678
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "run_id": 47023342678
+    },
+    {
+      "command": "npm run test:clone -- --engine",
+      "exit_code": 0,
+      "run_id": 47023342678
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "run_id": 47023342678
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "run_id": 47023342772
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git rev-parse HEAD^{tree}",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "prerequisites.json"
+    },
+    {
+      "command": "node scripts/roadmap.mjs validate",
+      "exit_code": 0,
+      "artifact": "plan.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs",
+      "exit_code": 0,
+      "artifact": "resources.json"
+    },
+    {
+      "command": "git ls-files -z",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/bootstrap.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_bootstrap.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/domain-contracts.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_domain-contracts.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-discovery.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-discovery.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/controls.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_controls.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diagram.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diagram.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diff.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diff.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/editor.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_editor.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/hash.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_hash.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/import.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_import.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/model.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_model.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/provenance.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_provenance.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/replay.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_replay.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/revisions.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_revisions.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/rules.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_rules.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/storage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_storage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/stride.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_stride.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/table.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_table.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/triage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/canvas.spec.ts tests/browser/controls.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/hash.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/provenance.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/workspace.spec.ts",
+      "exit_code": 0,
+      "artifact": "browser.json"
+    },
+    {
+      "command": "npm run test:clone -- --engine",
+      "exit_code": 0,
+      "artifact": "clone.log"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git --version",
+      "exit_code": 0,
+      "artifact": null
+    }
+  ],
+  "limitations": "Internal cumulative review of changed source and test coverage; not a guarantee of absence of bugs, physical power-loss durability, or external security certification."
+}

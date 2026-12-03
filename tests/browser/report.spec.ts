@@ -20,3 +20,15 @@ test('unavailable Worker and cancelled generation have no partial download',asyn
  await page.evaluate(()=>{const Real=window.Worker;window.Worker=class extends Real{private held=false;constructor(url:string|URL,options?:WorkerOptions){super(url,options);this.held=options?.name==='riskweft-report';}postMessage(...args:any[]){if(!this.held)(super.postMessage as any)(...args);}};});
  await report(page).getByRole('button',{name:'Prepare current printable report'}).click();await expect(report(page).getByRole('button',{name:'Cancel report'})).toBeEnabled();await report(page).getByRole('button',{name:'Cancel report'}).click();await expect(status(page)).toContainText('REPORT_CANCELLED');await expect(report(page).getByRole('button',{name:'Download printable HTML'})).toBeDisabled();expect(await snapshot(page)).toEqual(before);
 });
+
+test('forged primary HTML with matching self-reported digest is rejected by independent verifier',async({page,context})=>{
+ await ready(page);const before=await snapshot(page);
+ const asset=/\/assets\/report-[^/]+\.js(?:\?.*)?$/;
+ await context.route(asset,async route=>{const response=await route.fetch(),body=await response.text();await route.fulfill({response,body:`const nativePost=self.postMessage.bind(self);self.postMessage=async m=>{if(m.result?.ok){const r=m.result.report;r.html='<html><script>globalThis.reportInjected=true</script></html>';const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(r.html));r.digest=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');}nativePost(m);};\n`+body});});
+ await report(page).getByRole('button',{name:'Prepare current printable report'}).click();await expect(status(page)).toContainText('REPORT_FAILED',{timeout:22000});await expect(report(page).getByRole('button',{name:'Download printable HTML'})).toBeDisabled();expect(await snapshot(page)).toEqual(before);
+ await context.unroute(asset);await prepare(page);const bytes=await download(page);expect(bytes.toString()).not.toContain('<script>globalThis.reportInjected=true</script>');expect(await snapshot(page)).toEqual(before);
+});
+test('source change during stalled generation prevents publishing and permits a fresh report',async({page})=>{
+ await ready(page);const before=await snapshot(page);await page.evaluate(()=>{const Real=window.Worker;let once=true;window.Worker=class extends Real{constructor(url:string|URL,options?:WorkerOptions){super(url,options);if(options?.name==='riskweft-report'&&once){once=false;this.postMessage=()=>{document.documentElement.dataset.reportHeld='yes';};}}};});
+ await report(page).getByRole('button',{name:'Prepare current printable report'}).click();await expect(page.locator('html')).toHaveAttribute('data-report-held','yes');await draft(page).fill('{');await expect(report(page).getByRole('button',{name:'Download printable HTML'})).toBeDisabled();await report(page).getByRole('button',{name:'Cancel report'}).click();await expect(status(page)).toContainText('REPORT_CANCELLED');expect(await snapshot(page)).toEqual(before);
+});

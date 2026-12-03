@@ -25,7 +25,7 @@ const same=(a:MergeValue,b:MergeValue)=>JSON.stringify(a)===JSON.stringify(b);
 const failure=(code:Extract<MergeResult,{ok:false}>['code'],message:string):MergeResult=>({ok:false,code,message});
 const exact=(v:unknown,keys:string[]):v is Record<string,unknown>=>!!v&&typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const validChoice=(x:unknown):x is MergeChoice=>x==='local'||x==='incoming'||x==='base';
-const conflictId=(collection:Conflict['collection'],id:string,field:string)=>JSON.stringify([collection,id,field]);
+const conflictId=(binding:string,collection:Conflict['collection'],id:string,field:string)=>binding+':'+JSON.stringify([collection,id,field]);
 function index(r:ArchitectureRevision,c:Collection):Map<string,Entity>{
  return new Map(r[c].map(row=>[row.id,{...row} as Entity]));
 }
@@ -42,10 +42,13 @@ export async function mergeRevisions(baseText:string,localText:string,incomingTe
   const [bh,lh,ih]=await Promise.all([semanticHash(base),semanticHash(local),semanticHash(incoming)]);
   const identities=[{revisionId:base.revision_id,semanticHash:bh},{revisionId:local.revision_id,semanticHash:lh},{revisionId:incoming.revision_id,semanticHash:ih}];
   for(let x=0;x<identities.length;x++)for(let y=x+1;y<identities.length;y++)if(identities[x].revisionId===identities[y].revisionId&&!equalSemanticHash(identities[x].semanticHash,identities[y].semanticHash))return failure('REVISION_ID_CONFLICT','One revision ID cannot identify divergent semantic content.');
+  // Bind every choice to this exact semantic comparison and target, not just an entity/field.
+  // Layout and ordering remain non-semantic; a changed revision or target requires a new decision.
+  const binding=await digestText(MERGE_ALGORITHM+'\n'+JSON.stringify([base.project_id,identities,targetId]));
   const conflicts:Conflict[]=[],used=new Set<string>();let unresolved=false;
   const choose=(collection:Conflict['collection'],entityId:string,field:string,reason:Conflict['reason'],b:MergeValue,l:MergeValue,i:MergeValue):MergeValue=>{
    if(same(l,i))return l;if(same(b,l))return i;if(same(b,i))return l;
-   const id=conflictId(collection,entityId,field);conflicts.push({id,collection,entityId,field,reason,base:b,local:l,incoming:i});const choice=choices.get(id);
+   const id=conflictId(binding,collection,entityId,field);conflicts.push({id,collection,entityId,field,reason,base:b,local:l,incoming:i});const choice=choices.get(id);
    if(!choice){unresolved=true;return b;}
    used.add(id);return choice==='base'?b:choice==='local'?l:i;
   };
