@@ -1,0 +1,439 @@
+{
+  "review_id": "CR-05",
+  "commit_id": "C25",
+  "status": "verified",
+  "passed": true,
+  "reviewer_type": "Internal assistant source review with actual GitHub CI; not independent external security audit",
+  "review_scope": "C21-C25 cumulative changed-path inventory and focused production source review: merge, portable bundle, printable output, revision restore/deletion and offline shell; prior accepted evidence and regression results. Not an exhaustive independent line-by-line external audit.",
+  "reviewed_git_commit": "9dda4b8556134ac8623aa52d90161386c7606905",
+  "reviewed_git_tree": "bafdb8437f9ecb6f8223022fde1febe1cb196ed0",
+  "source_identity": "sha256:9ddebc5c12bf2844627a1b44a4d7a3efe8f1b6997f1215c69fd7b59355721a33",
+  "reviewed_paths": [
+    "apps/web/public/manifest.webmanifest",
+    "apps/web/src/main.tsx",
+    "apps/web/src/pages/BundlePanel.tsx",
+    "apps/web/src/pages/History.tsx",
+    "apps/web/src/pages/Offline.tsx",
+    "apps/web/src/pages/Report.tsx",
+    "apps/web/src/pages/Threats.tsx",
+    "apps/web/src/storage/RevisionMergePanel.tsx",
+    "apps/web/src/storage/StoragePanel.tsx",
+    "apps/web/src/storage/adapter.ts",
+    "apps/web/src/storage/controls.ts",
+    "apps/web/src/storage/deletion.ts",
+    "apps/web/src/storage/reset-fence.ts",
+    "apps/web/src/storage/triage.ts",
+    "apps/web/src/styles.css",
+    "apps/web/src/sw.ts",
+    "apps/web/src/workers/report.ts",
+    "apps/web/src/workers/verify-report.ts",
+    "apps/web/tests/history.spec.ts",
+    "apps/web/tests/offline.spec.ts",
+    "apps/web/tests/report.spec.ts",
+    "docs/agents/SESSION_HANDOFF.json",
+    "docs/architecture/C21-REVISION-MERGE.md",
+    "docs/architecture/C22-PORTABLE-BUNDLE.md",
+    "docs/architecture/C23-PRINTABLE-REPORT.md",
+    "docs/architecture/C24-REVISION-HISTORY.md",
+    "docs/architecture/C25-OFFLINE-SHELL.md",
+    "docs/engineering/C23-LOCAL-RENDERER-CHECK.md",
+    "docs/evidence/C21.json",
+    "docs/evidence/C22.json",
+    "docs/evidence/C23.json",
+    "docs/evidence/C24.json",
+    "package.json",
+    "packages/domain/src/export.ts",
+    "packages/domain/src/history.ts",
+    "packages/domain/src/merge.ts",
+    "packages/domain/src/report-document.ts",
+    "packages/domain/src/report.ts",
+    "packages/domain/tests/conflicts.test.ts",
+    "packages/domain/tests/history.test.ts",
+    "packages/domain/tests/report.test.ts",
+    "packages/domain/tests/roundtrip.test.ts",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "scripts/build-offline-shell.mjs",
+    "scripts/generate-pwa-icons.mjs",
+    "scripts/runtime-discovery.mjs",
+    "scripts/serve-web.mjs",
+    "tests/browser/bundle.spec.ts",
+    "tests/browser/conflicts.spec.ts",
+    "tests/browser/history.spec.ts",
+    "tests/browser/offline.spec.ts",
+    "tests/browser/report.spec.ts",
+    "tests/fixtures/riskweft/C21/README.md",
+    "tests/fixtures/riskweft/C21/negative.json",
+    "tests/fixtures/riskweft/C21/positive.json",
+    "tests/fixtures/riskweft/C22/README.md",
+    "tests/fixtures/riskweft/C22/negative.json",
+    "tests/fixtures/riskweft/C22/positive.json",
+    "tests/fixtures/riskweft/C23/README.md",
+    "tests/fixtures/riskweft/C23/negative.json",
+    "tests/fixtures/riskweft/C23/positive.json",
+    "tests/fixtures/riskweft/C24/README.md",
+    "tests/fixtures/riskweft/C24/negative.json",
+    "tests/fixtures/riskweft/C24/positive.json",
+    "tests/fixtures/riskweft/C25/README.md",
+    "tests/fixtures/riskweft/C25/negative.json",
+    "tests/fixtures/riskweft/C25/positive.json"
+  ],
+  "changed_since_CR04": [
+    "apps/web/public/manifest.webmanifest",
+    "apps/web/src/main.tsx",
+    "apps/web/src/pages/BundlePanel.tsx",
+    "apps/web/src/pages/History.tsx",
+    "apps/web/src/pages/Offline.tsx",
+    "apps/web/src/pages/Report.tsx",
+    "apps/web/src/pages/Threats.tsx",
+    "apps/web/src/storage/RevisionMergePanel.tsx",
+    "apps/web/src/storage/StoragePanel.tsx",
+    "apps/web/src/storage/adapter.ts",
+    "apps/web/src/storage/controls.ts",
+    "apps/web/src/storage/deletion.ts",
+    "apps/web/src/storage/reset-fence.ts",
+    "apps/web/src/storage/triage.ts",
+    "apps/web/src/styles.css",
+    "apps/web/src/sw.ts",
+    "apps/web/src/workers/report.ts",
+    "apps/web/src/workers/verify-report.ts",
+    "apps/web/tests/history.spec.ts",
+    "apps/web/tests/offline.spec.ts",
+    "apps/web/tests/report.spec.ts",
+    "docs/agents/SESSION_HANDOFF.json",
+    "docs/architecture/C21-REVISION-MERGE.md",
+    "docs/architecture/C22-PORTABLE-BUNDLE.md",
+    "docs/architecture/C23-PRINTABLE-REPORT.md",
+    "docs/architecture/C24-REVISION-HISTORY.md",
+    "docs/architecture/C25-OFFLINE-SHELL.md",
+    "docs/engineering/C23-LOCAL-RENDERER-CHECK.md",
+    "docs/evidence/C21.json",
+    "docs/evidence/C22.json",
+    "docs/evidence/C23.json",
+    "docs/evidence/C24.json",
+    "package.json",
+    "packages/domain/src/export.ts",
+    "packages/domain/src/history.ts",
+    "packages/domain/src/merge.ts",
+    "packages/domain/src/report-document.ts",
+    "packages/domain/src/report.ts",
+    "packages/domain/tests/conflicts.test.ts",
+    "packages/domain/tests/history.test.ts",
+    "packages/domain/tests/report.test.ts",
+    "packages/domain/tests/roundtrip.test.ts",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "scripts/build-offline-shell.mjs",
+    "scripts/generate-pwa-icons.mjs",
+    "scripts/runtime-discovery.mjs",
+    "scripts/serve-web.mjs",
+    "tests/browser/bundle.spec.ts",
+    "tests/browser/conflicts.spec.ts",
+    "tests/browser/history.spec.ts",
+    "tests/browser/offline.spec.ts",
+    "tests/browser/report.spec.ts",
+    "tests/fixtures/riskweft/C21/README.md",
+    "tests/fixtures/riskweft/C21/negative.json",
+    "tests/fixtures/riskweft/C21/positive.json",
+    "tests/fixtures/riskweft/C22/README.md",
+    "tests/fixtures/riskweft/C22/negative.json",
+    "tests/fixtures/riskweft/C22/positive.json",
+    "tests/fixtures/riskweft/C23/README.md",
+    "tests/fixtures/riskweft/C23/negative.json",
+    "tests/fixtures/riskweft/C23/positive.json",
+    "tests/fixtures/riskweft/C24/README.md",
+    "tests/fixtures/riskweft/C24/negative.json",
+    "tests/fixtures/riskweft/C24/positive.json",
+    "tests/fixtures/riskweft/C25/README.md",
+    "tests/fixtures/riskweft/C25/negative.json",
+    "tests/fixtures/riskweft/C25/positive.json"
+  ],
+  "areas": {
+    "architecture": "Typed domain, projection, storage and workers remain separated; immutable ledger, scoped reset and opt-in versioned shell.",
+    "correctness": "Source-bound merge decisions, canonical bundle bytes, dual-worker report reproduction, explicit restore and atomic deletion, verified offline assets and safe waiting update.",
+    "security": "Untrusted portable input cannot replace accepted state; escaped report CSP, explicit deletion phrase and CAS, old-session reset fence, pinned asset verification and cache allowlist.",
+    "dependency_integrity": "No new dependencies or lockfile changes; locked build and resource checks passed.",
+    "tests": "441 distinct tests, all five exact-source workflows; five native offline scenarios plus cumulative C21-C24 regressions.",
+    "performance": "Bounded model and report sizes; shell installation and complete readiness scan tested on CI hardware, target performance not certified until C28.",
+    "accessibility": "Keyboard restore, report preparation and 360px previous regressions passed; offline status live text and explicit controls, not exhaustive assistive technology review.",
+    "documentation": "Architecture notes C21-C25, fixture licenses, evidence and limitations; explicit offline update/repair instructions.",
+    "rollback_recovery": "Failed install removes candidate cache, old active version retained; safe waiting activation, native IndexedDB unchanged, corrupted assets repair only against pinned version."
+  },
+  "findings": [
+    {
+      "id": "CR05-01",
+      "severity": "high",
+      "description": "Offline status previously trusted a worker message without checking current cached asset integrity.",
+      "status": "resolved",
+      "resolution_evidence": "6af8bfc verifies complete pinned inventory and explicit repair; corruption/repair scenario passed twice in web CI and once in runtime."
+    },
+    {
+      "id": "CR05-02",
+      "severity": "high",
+      "description": "C24 new restore selector collided with retained revision selector; stale control test inadvertently renewed session.",
+      "status": "resolved",
+      "resolution_evidence": "18b95ad distinct accessible name and old-session write rejection before renewal; C24 accepted 436 tests and cumulative C25 441 tests."
+    },
+    {
+      "id": "CR05-03",
+      "severity": "high",
+      "description": "Single worker self-reported hash did not authenticate report output; source-change handling raced cancellation.",
+      "status": "resolved",
+      "resolution_evidence": "0612baf and 725d527 dual-worker reproduction, source invalidation, forged output rejection and fresh regeneration passed C23 and cumulative C25."
+    },
+    {
+      "id": "CR05-04",
+      "severity": "medium",
+      "description": "Canonical bundle and merge decisions are local evidence, not independent authenticity or freshness.",
+      "status": "accepted_residual",
+      "residual_risk": "Unsigned detached import never grants authority; same-origin compromise and whole-chain rehash outside local demo boundary. Cross-engine portability C26 and external trust distinct."
+    },
+    {
+      "id": "CR05-05",
+      "severity": "medium",
+      "description": "Browser/OS install UI, quota eviction, physical durability, secure deletion and target hardware are not fully measured.",
+      "status": "accepted_residual",
+      "residual_risk": "Locked Chromium native service worker/cache/IndexedDB tested, not OS installation or full browser/platform matrix; C26/C28/C30 remain required."
+    },
+    {
+      "id": "CR05-06",
+      "severity": "medium",
+      "description": "Pinned shell validates public config shape but configuration is captured for installed build; no defense against compromised origin or shared code.",
+      "status": "accepted_residual",
+      "residual_risk": "Reconnect and deploy new build after operator config change; same-origin malicious code beyond supported threat boundary."
+    }
+  ],
+  "critical_high_unresolved": 0,
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "run_id": 47043323529
+    },
+    {
+      "command": "npm run validate:reviews",
+      "exit_code": 0,
+      "run_id": 47043323508
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "run_id": 47043323513
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "run_id": 47043323513
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run_id": 47043323513
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "run_id": 47043323513
+    },
+    {
+      "command": "npm run test:clone -- --engine",
+      "exit_code": 0,
+      "run_id": 47043323513
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "run_id": 47043323513
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "run_id": 47043323508
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git rev-parse HEAD^{tree}",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "prerequisites.json"
+    },
+    {
+      "command": "node scripts/roadmap.mjs validate",
+      "exit_code": 0,
+      "artifact": "plan.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs",
+      "exit_code": 0,
+      "artifact": "resources.json"
+    },
+    {
+      "command": "git ls-files -z",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/bootstrap.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_bootstrap.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/domain-contracts.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_domain-contracts.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-discovery.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-discovery.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/conflicts.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_conflicts.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/controls.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_controls.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diagram.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diagram.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diff.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diff.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/editor.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_editor.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/hash.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_hash.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/history.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_history.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/import.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_import.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/model.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_model.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/provenance.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_provenance.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/replay.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_replay.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/report.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_report.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/revisions.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_revisions.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/roundtrip.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_roundtrip.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/rules.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_rules.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/storage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_storage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/stride.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_stride.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/table.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_table.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/triage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/bundle.spec.ts tests/browser/canvas.spec.ts tests/browser/conflicts.spec.ts tests/browser/controls.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/hash.spec.ts tests/browser/history.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/offline.spec.ts tests/browser/provenance.spec.ts tests/browser/report.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/workspace.spec.ts",
+      "exit_code": 0,
+      "artifact": "browser.json"
+    },
+    {
+      "command": "npm run test:clone -- --engine",
+      "exit_code": 0,
+      "artifact": "clone.log"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git --version",
+      "exit_code": 0,
+      "artifact": null
+    }
+  ]
+}

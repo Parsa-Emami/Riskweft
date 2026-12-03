@@ -222,10 +222,12 @@
     },
     {
       "id": "C25",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Opt-in pinned shell installation, safe update, offline editor and five browser integration tests implemented; exact-source CI and mandatory CR-05 pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C25.json"
+      ],
+      "source_identity": "sha256:9ddebc5c12bf2844627a1b44a4d7a3efe8f1b6997f1215c69fd7b59355721a33",
+      "notes": "Verified tested merge 9dda4b8 (same tree as 6af8bfc), 441 runtime tests, five offline scenarios, five successful exact PR workflows, CR-05 recorded."
     },
     {
       "id": "C26",
