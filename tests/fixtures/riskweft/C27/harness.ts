@@ -28,8 +28,10 @@ export async function run(scope:Scope,revision:unknown){
   const cancelled=await resultCode(()=>store.deletion.erase(current,fresh.id,fresh.phrase));
   const wrongConfirmation=await resultCode(()=>store.deletion.erase(current,fresh.id,'DELETE other-project'));
   const deniedOpens=opens-1;
+  const nativeProvider=globalThis.indexedDB,descriptor=Object.getOwnPropertyDescriptor(globalThis,'indexedDB');
   Object.defineProperty(globalThis,'indexedDB',{configurable:true,value:undefined});
-  try{for(const [name,fn] of Object.entries(operations(scope,current)))if(name!=='deletion_erase')provider[name]=await resultCode(fn);}finally{Reflect.deleteProperty(globalThis,'indexedDB');}
+  try{for(const [name,fn] of Object.entries(operations(scope,current)))if(name!=='deletion_erase')provider[name]=await resultCode(fn);}finally{if(descriptor)Object.defineProperty(globalThis,'indexedDB',descriptor);else{Reflect.deleteProperty(globalThis,'indexedDB');if(globalThis.indexedDB!==nativeProvider)Object.defineProperty(globalThis,'indexedDB',{configurable:true,value:nativeProvider});}}
+  if(globalThis.indexedDB!==nativeProvider)throw Error('Native IndexedDB restoration failed');
   return {results,privateIdentity,expiredDeletion,forgedDeletion,cancelled,wrongConfirmation,deniedOpens,provider,unchanged:before===await inventory()};
  }finally{IDBFactory.prototype.open=real;}
 }

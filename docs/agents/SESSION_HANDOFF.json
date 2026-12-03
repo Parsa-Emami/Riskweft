@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-03",
   "base_commit": "a23763f8a3cfb3d921d5a2c00805292673c5f99a",
-  "scope": "C26 verified; C27 security UAT candidate",
+  "scope": "C27 harness restores exact native IndexedDB descriptor after provider fault; corrected exact-source CI required",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -33,12 +33,18 @@
   ],
   "commands": [
     {
-      "command": "C26 accepted runtime",
-      "exit_code": 0,
-      "run_id": 47044347265
+      "command": "C27 prior runtime",
+      "exit_code": 1,
+      "run_id": 47045816846,
+      "attempt": 2
     },
     {
-      "command": "C27 exact-source tests",
+      "command": "C27 prior web",
+      "exit_code": 1,
+      "run_id": 47045817095
+    },
+    {
+      "command": "C27 corrected exact-source CI",
       "exit_code": null
     }
   ],
@@ -141,7 +147,7 @@
     "tests/fixtures/riskweft/C27/harness.ts"
   ],
   "blockers": [
-    "C27 exact-source CI and security observations required before acceptance/C28."
+    "Prior native harness removed the original IndexedDB global descriptor, preventing the final inventory comparison. Corrected restoration must pass all gates before C28."
   ],
   "next_task": "C27",
   "core_ready": false,
