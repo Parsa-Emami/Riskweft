@@ -1,3 +1,5 @@
+import {History} from '../pages/History';
+import {prepareRestore} from '../../../../packages/domain/src/history.ts';
 import {useEffect,useRef,useState} from 'react';
 import {LocalAuthority,StorageError,type Session} from '../../../../packages/domain/src/storage.ts';
 import type {RevisionRecord} from '../../../../packages/domain/src/revisions.ts';
@@ -49,6 +51,9 @@ export function StoragePanel({input,restore,epoch}:{input:string;restore:(text:s
     }
     operation.current=null;
   });
+  const previewDeletion=async()=>{if(running.current||!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');running.current=true;setBusy(true);try{const p=await adapter.deletion.preview(token.current);setMessage('Deletion preview ready; no persisted data changed.');return p;}catch(e){setMessage(e instanceof StorageError?e.code+': '+e.message:'STORAGE_UNAVAILABLE: Deletion preview failed.');throw e;}finally{running.current=false;setBusy(false);}};
+  const erase=(id:string,phrase:string)=>void run(async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');await adapter.deletion.erase(token.current,id,phrase);token.current=null;operation.current=null;setEnabled(false);setRevisions([]);setUnavailable(0);setParent(null);setSelected('');setAcceptedHash(null);setGeneration(0);setMessage('Saved project data deleted. Current in-memory draft retained; reload or re-enable local sessions before further writes.');});
+  const stageRestore=(source:string,target:string)=>void run(async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');const text=await prepareRestore(await adapter.archive(token.current),scope,source,target,generation);if(!restoreCurrent(text)){setMessage('DRAFT_CHANGED: Newer draft retained; restore not staged.');return;}operation.current=null;setMessage('Restored revision staged under '+target+'. Accepted history unchanged until explicit commit.');});
   return <section aria-label="Local storage" className="preview">
     <h3>Recoverable local storage</h3>
     <p>Explicit local demo scope: project-c03. Saves append immutable revisions and update the accepted head only after an atomic transaction. Layout is not persisted. This is not private or multi-user authentication.</p>
@@ -58,6 +63,7 @@ export function StoragePanel({input,restore,epoch}:{input:string;restore:(text:s
     {enabled&&<div><p data-testid="revision-history-summary">Retained revisions: {revisions.length} · unavailable legacy revisions: {unavailable}</p><label>Retained revision <select aria-label="Retained revision" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Select revision</option>{revisions.map(row=><option key={row.revisionId} value={row.revisionId}>{row.generation} · {row.revisionId}</option>)}</select></label> <button type="button" disabled={busy||!selected} onClick={()=>void run(async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');const archive=await adapter.archive(token.current);const row=archive.revisions.find(r=>r.revisionId===selected);if(!row)throw new StorageError('INTEGRITY_MISMATCH','Selected retained revision unavailable; recover accepted head.');if(!restoreCurrent(row.text)){setMessage('DRAFT_CHANGED: Newer draft retained; accepted head unchanged.');return;}setMessage('Loaded retained revision '+row.revisionId+' as draft; accepted head unchanged. Use a new revision ID to commit.');})}>Load retained revision as draft</button></div>}
     {enabled&&<RevisionDiffPanel revisions={revisions} busy={busy} readArchive={async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');return adapter.archive(token.current);}}/>}
     {enabled&&<RevisionMergePanel revisions={revisions} input={input} generation={generation} busy={busy} epoch={epoch} readArchive={async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');return adapter.archive(token.current);}} stage={(text,expected)=>{if(!token.current||epoch()!==expected||running.current)return false;restore(text);return true;}}/>}
+    {enabled&&<History revisions={revisions} generation={generation} busy={busy} stage={stageRestore} preview={previewDeletion} erase={erase}/>}
     <div className="filters">
       <button type="button" disabled={busy} onClick={enable}>Enable local demo storage</button>
       <button type="button" disabled={busy||!enabled} onClick={save}>Commit revision locally</button>

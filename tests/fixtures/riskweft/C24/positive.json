@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "first": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "history-first",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "api": {
+        "x": 30,
+        "y": 40
+      }
+    }
+  },
+  "second": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "history-second",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api",
+        "authentication": "verified-client"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "api": {
+        "x": 30,
+        "y": 40
+      }
+    }
+  },
+  "target": "restored-original",
+  "expected": {
+    "generation": 3,
+    "confirmation": "DELETE project-c03"
+  }
+}
