@@ -67,6 +67,8 @@ try{
   demand(pinnedChromium?.browserVersion===browserVersion,'Installed Chromium differs from locked Playwright browser version.');
   const clone=lastJSON(run('npm',['run','test:clone','--','--engine'],'clone.log',240000));
   demand(clone.passed&&clone.stagedTree===tree&&clone.browserEngine&&clone.browserStorage&&!clone.coreReady,'Actual clean clone engine/storage proof missing.');
+  const performance=lastJSON(run('bash',['scripts/benchmark-target.sh'],'performance.json',180000));
+  demand(performance.scope==='C28 measured local workload'&&performance.passed===true&&performance.target_qualified===true&&performance.source.commit===head&&performance.source.git_tree===tree&&performance.measurement.oom_events===0&&performance.measurement.oom_kills===0,'C28 constrained performance proof missing or mismatched.');
   const final=lastJSON(run('python3',['scripts/verify_ci_source.py','--output','dist/runtime-ci/source-after.json'],'source-after.log'));
   demand(final.passed&&final.commit===head&&final.git_tree===tree&&final.current_source_identity===source.current_source_identity,'Source changed during verification.');
   const afterStatus=run('git',['status','--porcelain','--untracked-files=normal']).trim();
@@ -75,15 +77,15 @@ try{
   const manifest={scope:'C06 runtime CI',passed:true,commit:head,git_tree:tree,source_identity:source.current_source_identity,core_ready:false,
     toolchain:{...resources.versions,chromium:browserVersion,chromium_revision:pinnedChromium.revision,python:run('python3',['--version']).trim(),git:run('git',['--version']).trim()},
     hardware:{platform:platform(),arch:arch(),kernel:release(),available_parallelism:availableParallelism(),ram_bytes:totalmem()},
-    fixtures:fixtureHashes,fixture_license:'Apache-2.0',prerequisites:prereqs.phases,review:prereqs.review,collection:collected,counts,clone,commands,
+    fixtures:fixtureHashes,fixture_license:'Apache-2.0',prerequisites:prereqs.phases,review:prereqs.review,collection:collected,counts,clone,performance,commands,
     artifacts:[...artifacts].map(([name,bytes])=>({name,bytes:bytes.length,sha256:sha256(bytes)})),
     signature_scope:'ephemeral CI-run integrity only; no release signer identity or independent attestation'};
   const {privateKey,publicKey}=generateKeyPairSync('ed25519');
   const trustedKey=publicKey.export({type:'spki',format:'pem'});
   const envelope=sealEvidence(manifest,privateKey);
-  const expected={commit:head,git_tree:tree,source_identity:source.current_source_identity,requiredArtifacts:['source-before.json','source-after.json','prerequisites.json','resources.json','browser.json','clone.log']};
+  const expected={commit:head,git_tree:tree,source_identity:source.current_source_identity,requiredArtifacts:['source-before.json','source-after.json','prerequisites.json','resources.json','browser.json','clone.log','performance.json']};
   const checked=verifyEvidence(envelope,trustedKey,expected,artifacts);
   writeFileSync(join(out,'evidence.json'),JSON.stringify(envelope,null,2)+'\n');
   writeFileSync(join(out,'run-public-key.txt'),trustedKey);
-  console.log(JSON.stringify({scope:manifest.scope,passed:checked.passed,commit:head,git_tree:tree,source_identity:manifest.source_identity,toolchain:manifest.toolchain,hardware:manifest.hardware,fixtures:fixtureHashes,prerequisites:prereqs.phases,review:prereqs.review,collection:collected,counts,clone,commands,artifact_inventory:manifest.artifacts,signer:checked.signer,signature_scope:manifest.signature_scope,core_ready:false}));
+  console.log(JSON.stringify({scope:manifest.scope,passed:checked.passed,commit:head,git_tree:tree,source_identity:manifest.source_identity,toolchain:manifest.toolchain,hardware:manifest.hardware,fixtures:fixtureHashes,prerequisites:prereqs.phases,review:prereqs.review,collection:collected,counts,clone,performance,commands,artifact_inventory:manifest.artifacts,signer:checked.signer,signature_scope:manifest.signature_scope,core_ready:false}));
 }catch(error){console.error('RUNTIME CI FAILED: '+error.message);process.exitCode=1;}

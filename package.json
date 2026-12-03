@@ -50,7 +50,10 @@
     "test:history": "node --test packages/domain/tests/history.test.ts && playwright test tests/browser/history.spec.ts",
     "test:offline": "playwright test tests/browser/offline.spec.ts",
     "test:portable": "node --test packages/domain/tests/portable.test.ts && playwright test tests/browser/portable.spec.ts",
-    "test:security": "node --test tests/domain/security.test.mjs && playwright test tests/browser/security.spec.ts"
+    "test:security": "node --test tests/domain/security.test.mjs && playwright test tests/browser/security.spec.ts",
+    "benchmark:local": "node scripts/benchmark-local.mjs",
+    "benchmark:target": "bash scripts/benchmark-target.sh",
+    "test:benchmark": "node --test tests/domain/benchmark.test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "fixture_license": "Apache-2.0",
+  "hardware": {
+    "cpu_quota_cores": 2,
+    "memory_bytes": 4294967296,
+    "min_free_disk_bytes": 2147483648
+  },
+  "samples": 10,
+  "revision_bytes": 1048576,
+  "deadline_ms": 5000,
+  "target": {
+    "components": 200,
+    "flows": 500,
+    "boundaries": 200,
+    "matched_flows": 100,
+    "expected_findings": 100,
+    "expected_pairs": 4000
+  },
+  "overload": {
+    "extra_flows": 1,
+    "expected": "INVALID_REVISION",
+    "dense_expected": "complete-or-bounded-rejection",
+    "allowed_dense_errors": [
+      "LIMIT_EXCEEDED",
+      "DEADLINE_EXCEEDED"
+    ]
+  },
+  "notes": "CPU quota and cgroup memory ceiling, not dedicated physical hardware. The disk figure is minimum free capacity, not a disk quota. Sampled workload is not an exhaustive worst-case guarantee."
+}

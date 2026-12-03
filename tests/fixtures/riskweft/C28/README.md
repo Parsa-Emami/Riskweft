@@ -1,0 +1,3 @@
+# C28 synthetic workloads
+
+Apache-2.0, no real data. Versioned compact generation recipes expand deterministically to an architecture of 200 components, 500 distinct flows and 200 trust boundaries. The mixed workload matches exactly 100 of 4,000 rule/flow pairs. The dense variant retains the same topology counts and intentionally increases matching predicates; it may be rejected by the existing result/deadline budgets, never published partially. The over-limit recipe adds one flow. The browser benchmark measures the actual shipped app in a persistent profile and repeats after closing/relaunching Chromium; no mock storage or mock evaluator. Fixtures and scenario are hashed, and actual measurements—not assumed targets—are recorded.

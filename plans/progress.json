@@ -249,10 +249,10 @@
     },
     {
       "id": "C28",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Deterministic workload recipes, bounded actual browser benchmark and Linux cgroup target runner wired into runtime; exact-source measured evidence pending."
     },
     {
       "id": "C29",
