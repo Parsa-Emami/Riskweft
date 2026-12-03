@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-03",
   "base_commit": "c280703796ce2009f84275c5e8e758bf17296f52",
-  "scope": "C27 verified; C28 measured-workload candidate",
+  "scope": "C28 preserved frozen C01 reference limits; runtime limits separately recorded",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -34,16 +34,12 @@
   ],
   "commands": [
     {
-      "command": "C27 accepted runtime",
-      "exit_code": 0,
-      "run_id": 47046475021
+      "command": "Initial C28 web-foundation",
+      "exit_code": 1,
+      "run_id": 47047976132
     },
     {
-      "command": "C28 constrained browser benchmark",
-      "exit_code": null
-    },
-    {
-      "command": "C28 exact-source tests",
+      "command": "Corrected C28 exact-source CI",
       "exit_code": null
     }
   ],
@@ -160,7 +156,7 @@
     "docs/evidence/performance.json"
   ],
   "blockers": [
-    "No measured target evidence until exact-source constrained benchmark and all CI gates pass."
+    "Initial web-foundation failed frozen reference equality. Corrected metadata separation; exact corrected-source CI and constrained measurement still required."
   ],
   "next_task": "C28",
   "core_ready": false,

@@ -45,12 +45,8 @@
   "limits": {
     "components": 200,
     "flows": 500,
-    "import_max_mib": 1,
-    "rule_deadline_seconds": 5,
-    "boundaries": 200,
-    "evaluation_result_max_mib": 4,
-    "findings": 4096,
-    "concurrent_requests": 1
+    "import_max_mib": 10,
+    "rule_deadline_seconds": 5
   },
   "hardware": "اجرای عمومی static hosting؛ هدف مرورگر با 4 GiB RAM. هیچ DB سرور لازم نیست.",
   "weeks": "4–7 هفته برای MVP شخصی",
@@ -154,5 +150,17 @@
     "complete_v1_at": "C40",
     "core_ready": false,
     "architecture": "docs/architecture/ADR-0003-open-source-local-first.md"
+  },
+  "runtime_limits": {
+    "components": 200,
+    "flows": 500,
+    "import_max_mib": 1,
+    "rule_deadline_seconds": 5,
+    "boundaries": 200,
+    "evaluation_result_max_mib": 4,
+    "findings": 4096,
+    "concurrent_requests": 1,
+    "classification": "Implemented contract ceilings, not a performance guarantee",
+    "baseline_limits": "The original C01 reference contract is historical; do not interpret its 10 MiB input target as an implemented runtime limit."
   }
 }
