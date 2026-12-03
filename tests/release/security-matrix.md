@@ -1,6 +1,6 @@
 # C27 security acceptance matrix
 
-Candidate until exact-source CI is complete. Tests are synthetic and isolated, no live user data.
+Verified on b33ded4; see docs/evidence/C27.json. Tests are synthetic and isolated, no live user data.
 
 | Surface | Required negative test | Evidence source |
 |---|---|---|

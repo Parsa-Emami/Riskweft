@@ -1,6 +1,6 @@
 # RiskWeft C27 threat model
 
-Status: candidate; acceptance requires exact-source CI evidence. Supported boundary: loopback browser-local Linux profile, repository-authored synthetic data, explicit local-demo capability, no remote execution, uploads, API authority, external provider or private identity. Assets, user draft, immutable revision history, review/control journals, portable report, rule/evaluation workers and cache are separate trust surfaces. Canvas is only a projection; layout is excluded from semantic identity.
+Status: verified on b33ded4 for supported local-demo scope; see docs/evidence/C27.json. Supported boundary: loopback browser-local Linux profile, repository-authored synthetic data, explicit local-demo capability, no remote execution, uploads, API authority, external provider or private identity. Assets, user draft, immutable revision history, review/control journals, portable report, rule/evaluation workers and cache are separate trust surfaces. Canvas is only a projection; layout is excluded from semantic identity.
 
 | Threat | Control / boundary |
 |---|---|

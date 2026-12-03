@@ -240,10 +240,12 @@
     },
     {
       "id": "C27",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Negative UAT matrix, native adapter authorization, HTTP and XSS tests plus deletion cancellation/path hardening implemented; exact-source security CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C27.json"
+      ],
+      "source_identity": "sha256:e352ca4c9eed7530a5a934ebba97571f25ce26c71924d696e9dbe0ea6c982f3a",
+      "notes": "Exact tested merge b33ded4, 450 runtime tests, four dedicated tests, 48 invalid capability operations denied before provider open, all five workflows passed."
     },
     {
       "id": "C28",
