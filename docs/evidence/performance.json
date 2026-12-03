@@ -1,0 +1,9 @@
+{
+  "planning_template": true,
+  "commit_id": "C28",
+  "passed": false,
+  "scope": "Pending actual measured target evidence",
+  "required_artifact": "dist/runtime-ci/performance.json",
+  "scenario": "tests/scenarios/target-workload.json",
+  "note": "No latency or hardware capacity claim until actual constrained run passes. Replace this placeholder with observed exact-source evidence at acceptance."
+}

@@ -45,8 +45,12 @@
   "limits": {
     "components": 200,
     "flows": 500,
-    "import_max_mib": 10,
-    "rule_deadline_seconds": 5
+    "import_max_mib": 1,
+    "rule_deadline_seconds": 5,
+    "boundaries": 200,
+    "evaluation_result_max_mib": 4,
+    "findings": 4096,
+    "concurrent_requests": 1
   },
   "hardware": "اجرای عمومی static hosting؛ هدف مرورگر با 4 GiB RAM. هیچ DB سرور لازم نیست.",
   "weeks": "4–7 هفته برای MVP شخصی",

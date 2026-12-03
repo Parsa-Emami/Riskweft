@@ -3,7 +3,7 @@ import {EVALUATION_LIMITS,type EvaluationRequest,type EvaluationReport} from '..
 import type {ThreatResult,Provenance} from '../../../../packages/domain/src/threats.ts';
 import {Threats} from '../pages/Threats';
 import {ThreatInspector} from './ThreatInspector';
-import {MAX_REVISION_BYTES} from '../../../../packages/domain/src/contracts.ts';
+import {MAX_REVISION_BYTES,LIMITS} from '../../../../packages/domain/src/contracts.ts';
 import {RULE_LIMITS} from '../../../../packages/domain/src/rules/compiler.ts';
 type Props={input:string;epoch:()=>number;packText:string|null;selectFlow:(id:string)=>void};
 type Job={id:number;epoch:number;packText:string;workers:Worker[];timer:ReturnType<typeof setTimeout>|null;responses:[string|null,string|null];completed:number;total:number|null};
@@ -32,7 +32,7 @@ export function EvaluationPanel({input,epoch,packText,selectFlow}:Props){
       try{
         const data=event.data;
         if(!data||data.protocol!==1||data.id!==job.id||job.responses[index]!==null){finish(job,'WORKER_FAILED: Invalid evaluation response.');return;}
-        if(data.type==='progress'&&index===0&&Object.keys(data).length===5&&Number.isSafeInteger(data.total)&&data.total>=0&&data.total<=500&&Number.isSafeInteger(data.completed)&&data.completed>=job.completed&&data.completed<=data.total&&(job.total===null||job.total===data.total)){
+        if(data.type==='progress'&&index===0&&Object.keys(data).length===5&&Number.isSafeInteger(data.total)&&data.total>=0&&data.total<=LIMITS.flows&&Number.isSafeInteger(data.completed)&&data.completed>=job.completed&&data.completed<=data.total&&(job.total===null||job.total===data.total)){
           job.completed=data.completed;job.total=data.total;setProgress({completed:data.completed,total:data.total});return;
         }
         if(data.type!=='result'||Object.keys(data).length!==4||typeof data.text!=='string'||data.text.length>EVALUATION_LIMITS.resultBytes){finish(job,'WORKER_FAILED: Invalid evaluation envelope.');return;}
@@ -56,7 +56,7 @@ export function EvaluationPanel({input,epoch,packText,selectFlow}:Props){
     }catch{finish(job,'WORKER_FAILED: Evaluation unavailable.');}
   };
   return <section aria-label="Architecture evaluation" className="preview evaluation-panel">
-    <h3>Architecture threat evaluation</h3><p>Compile a rule pack and attach its digest above, then evaluate every flow. Findings are model risk indicators, not verified vulnerabilities. No draft or accepted history is written by evaluation.</p>
+    <h3>Architecture threat evaluation</h3><p>Compile a rule pack and attach its digest above, then evaluate every flow. Findings are model risk indicators, not verified vulnerabilities. No draft or accepted history is written by evaluation.</p><p className="muted">Contract ceilings: {LIMITS.components} components, {LIMITS.flows} flows, {LIMITS.boundaries} boundaries, {MAX_REVISION_BYTES/1048576} MiB input, {EVALUATION_LIMITS.resultBytes/1048576} MiB combined result and {EVALUATION_LIMITS.deadlineMs/1000} s evaluation deadline. One evaluation job at a time. Dense models can exceed the result or deadline budget; no partial report is published. These ceilings are not a performance guarantee.</p>
     <div className="filters"><button type="button" disabled={busy||packText===null} onClick={start}>Evaluate architecture</button><button type="button" disabled={!busy} onClick={()=>{if(active.current)finish(active.current,'CANCELLED: Evaluation stopped; no partial report.');}}>Cancel evaluation</button></div>
     {!packText&&<p className="muted">Compile a rule pack to enable evaluation.</p>}
     <p role="status" aria-live="polite" data-testid="evaluation-status">{report&&!visible?'Draft or rule pack changed; evaluate again.':message}</p>
