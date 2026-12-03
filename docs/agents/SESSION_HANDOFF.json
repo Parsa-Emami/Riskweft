@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-03",
-  "base_commit": "f16fc71360990b57fa826ecaab4dad9719206f36",
-  "scope": "C29 fix occupied-port regression without leaking raw errors",
+  "base_commit": "9ede0e15e2fbf0594c79636b241bc8539d3ce200",
+  "scope": "C29 exact-source acceptance and merge",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -31,22 +31,34 @@
     "C25",
     "C26",
     "C27",
-    "C28"
+    "C28",
+    "C29"
   ],
   "commands": [
     {
-      "command": "Initial C29 runtime",
+      "command": "contracts",
       "exit_code": 0,
-      "run_id": 47050156433
+      "run_id": 47052826764
     },
     {
-      "command": "Initial C29 web",
-      "exit_code": 1,
-      "run_id": 47050156675
+      "command": "plan-consistency",
+      "exit_code": 0,
+      "run_id": 47052826772
     },
     {
-      "command": "Corrected C29 exact-source CI",
-      "exit_code": null
+      "command": "control-plane",
+      "exit_code": 0,
+      "run_id": 47052826731
+    },
+    {
+      "command": "runtime-engine",
+      "exit_code": 0,
+      "run_id": 47052826781
+    },
+    {
+      "command": "web-foundation",
+      "exit_code": 0,
+      "run_id": 47052826818
     }
   ],
   "changed_paths": [
@@ -172,15 +184,16 @@
     "tests/fixtures/riskweft/C29/README.md",
     "tests/web/engine-readiness.test.mjs",
     "tests/domain/diagnostics.test.mjs",
-    "tests/browser/diagnostics.spec.ts"
+    "tests/browser/diagnostics.spec.ts",
+    "docs/evidence/C29.json"
   ],
   "blockers": [
-    "Fixed EADDRINUSE allowlisted error code; corrected-source CI required before C30."
+    "C30 full clone-to-value, archive history/diff transport and CR-06 remain unverified."
   ],
-  "next_task": "C29",
+  "next_task": "C30",
   "core_ready": false,
-  "candidate_source": "95e7b26c7aacefaecf5e777d7d84ce9a39bebdda",
-  "verified_git_commit": "1754728053c60f091e636fa3fd0bd9fa405fad74",
-  "verified_git_tree": "d39dcd3ab61e5729e27e79149926cf036724ab14",
-  "source_identity": "sha256:d068a5dee2a4e9398699cf01512a7ea2f13c1b42ccc73d51584d28923c8b45a9"
+  "candidate_source": "a71bbf20c01b50fca56fb6da56618abbb65409db",
+  "verified_git_commit": "8dddf88445754247bf2e37a72e9c422c4f16b9b9",
+  "verified_git_tree": "bd6e6931bd3fa91fb6a2985b81f9cd6c544791e7",
+  "source_identity": "sha256:f1228e249cb793ea617f3d03701399d640c8936abb3c4d62ba0f43c3f0c20fae"
 }

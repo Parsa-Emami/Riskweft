@@ -259,10 +259,12 @@
     },
     {
       "id": "C29",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Separate shell, live topology Worker, SHA-256, native read-only archive and quota readiness with bounded redacted diagnostics. Tests and exact-source CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C29.json"
+      ],
+      "source_identity": "sha256:f1228e249cb793ea617f3d03701399d640c8936abb3c4d62ba0f43c3f0c20fae",
+      "notes": "Exact tested merge 8dddf88 (same tree as actual merge 9df6fa0); 458 runtime tests, seven dedicated C29 tests and five successful workflows. C30 next."
     },
     {
       "id": "C30",

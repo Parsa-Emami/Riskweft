@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "1754728053c60f091e636fa3fd0bd9fa405fad74",
+  "reviewed_commit": "8dddf88445754247bf2e37a72e9c422c4f16b9b9",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -39,11 +39,12 @@
     "verified C25 integrity-pinned offline shell, safe waiting upgrade, offline evaluation/commit/recovery and CR-05",
     "verified C26 detached portable draft recovery across locked Chromium and Firefox",
     "verified C27 supported-profile negative UAT, scoped cancellation and static routing hardening",
-    "verified C28 constrained measured workload, overload and interruption recovery; measured P95 360.834 ms for synthetic mixed 200/500/200 workload"
+    "verified C28 constrained measured workload, overload and interruption recovery; measured P95 360.834 ms for synthetic mixed 200/500/200 workload",
+    "verified C29 separate shell and native browser readiness, bounded redacted diagnostics, explicit provider failures and restart integrity"
   ],
-  "engine": "Verified C28 resource envelope and bounded overload; C29 next",
-  "next_task": "C29",
+  "engine": "Verified C29 runtime readiness and redacted diagnostics; C30 next",
+  "next_task": "C30",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C28_MEASURED_PERFORMANCE_VERIFIED"
+  "local_engine_status": "C29_RUNTIME_READINESS_VERIFIED"
 }
