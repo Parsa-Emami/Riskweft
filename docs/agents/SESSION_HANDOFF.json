@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-03",
   "base_commit": "9ede0e15e2fbf0594c79636b241bc8539d3ce200",
-  "scope": "C29 exact-source acceptance and merge",
+  "scope": "C29 acceptance evidence durable source binding",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -188,12 +188,13 @@
     "docs/evidence/C29.json"
   ],
   "blockers": [
+    "Post-acceptance runtime prerequisite failure fixed by binding actual reachable merge; corrected main CI pending.",
     "C30 full clone-to-value, archive history/diff transport and CR-06 remain unverified."
   ],
   "next_task": "C30",
   "core_ready": false,
   "candidate_source": "a71bbf20c01b50fca56fb6da56618abbb65409db",
-  "verified_git_commit": "8dddf88445754247bf2e37a72e9c422c4f16b9b9",
+  "verified_git_commit": "9df6fa09d5fc19d23df5a5bc46f2484151073031",
   "verified_git_tree": "bd6e6931bd3fa91fb6a2985b81f9cd6c544791e7",
   "source_identity": "sha256:f1228e249cb793ea617f3d03701399d640c8936abb3c4d62ba0f43c3f0c20fae"
 }
