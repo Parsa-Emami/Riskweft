@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "9dda4b8556134ac8623aa52d90161386c7606905",
+  "reviewed_commit": "015779349b7bdd130e7ace14379f616400ba5c47",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -36,11 +36,12 @@
     "verified C22 canonical unsigned portable report with semantic identity, reproduced threats, preserved local review history and detached non-authoritative inspection",
     "verified C23 offline printable HTML with escaped architecture and threat evidence, assumptions/limitations, detached review snapshot, dual-worker reproduction and stale/cancel recovery",
     "verified C24 immutable revision restore and confirmed atomic project-scoped deletion with session fencing and native recovery",
-    "verified C25 integrity-pinned offline shell, safe waiting upgrade, offline evaluation/commit/recovery and CR-05"
+    "verified C25 integrity-pinned offline shell, safe waiting upgrade, offline evaluation/commit/recovery and CR-05",
+    "verified C26 detached portable draft recovery across locked Chromium and Firefox"
   ],
-  "engine": "Verified C25 offline PWA shell; C26 portable cross-browser recovery next",
-  "next_task": "C26",
+  "engine": "Verified C26 cross-browser recovery; C27 security UAT next",
+  "next_task": "C27",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C25_OFFLINE_SHELL_VERIFIED"
+  "local_engine_status": "C26_PORTABILITY_VERIFIED"
 }

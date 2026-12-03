@@ -231,10 +231,12 @@
     },
     {
       "id": "C26",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Explicit portable model recovery and cross-engine Chromium/Firefox integration implemented; exact-source CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C26.json"
+      ],
+      "source_identity": "sha256:b7346cabd4274fe171194c3ec412de51d3983441150d1716292d477c2d93cb81",
+      "notes": "Exact tested merge 0157793, 446 runtime tests, three domain and two cross-browser C26 tests, all five workflows passed."
     },
     {
       "id": "C27",
