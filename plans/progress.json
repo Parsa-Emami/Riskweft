@@ -186,10 +186,10 @@
     },
     {
       "id": "C21",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "C20 verified on main; C21 exact candidate synchronized; source-bound conflict choice IDs and native recovery regressions added; acceptance pending."
     },
     {
       "id": "C22",

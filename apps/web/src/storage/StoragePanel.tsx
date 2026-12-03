@@ -4,6 +4,7 @@ import type {RevisionRecord} from '../../../../packages/domain/src/revisions.ts'
 import {semanticHash} from '../../../../packages/domain/src/canonical.ts';
 import {IndexedDbStorage} from './adapter';
 import {RevisionDiffPanel} from './RevisionDiffPanel';
+import {RevisionMergePanel} from './RevisionMergePanel';
 const scope={owner:'local-demo',project:'project-c03'};
 export function StoragePanel({input,restore,epoch}:{input:string;restore:(text:string)=>void;epoch:()=>number}){
   const [authority]=useState(()=>new LocalAuthority(scope));
@@ -56,6 +57,7 @@ export function StoragePanel({input,restore,epoch}:{input:string;restore:(text:s
     {acceptedHash&&<p className="muted">Accepted semantic hash: <code data-testid="accepted-semantic-hash">{acceptedHash}</code></p>}
     {enabled&&<div><p data-testid="revision-history-summary">Retained revisions: {revisions.length} · unavailable legacy revisions: {unavailable}</p><label>Retained revision <select aria-label="Retained revision" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Select revision</option>{revisions.map(row=><option key={row.revisionId} value={row.revisionId}>{row.generation} · {row.revisionId}</option>)}</select></label> <button type="button" disabled={busy||!selected} onClick={()=>void run(async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');const archive=await adapter.archive(token.current);const row=archive.revisions.find(r=>r.revisionId===selected);if(!row)throw new StorageError('INTEGRITY_MISMATCH','Selected retained revision unavailable; recover accepted head.');if(!restoreCurrent(row.text)){setMessage('DRAFT_CHANGED: Newer draft retained; accepted head unchanged.');return;}setMessage('Loaded retained revision '+row.revisionId+' as draft; accepted head unchanged. Use a new revision ID to commit.');})}>Load retained revision as draft</button></div>}
     {enabled&&<RevisionDiffPanel revisions={revisions} busy={busy} readArchive={async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');return adapter.archive(token.current);}}/>}
+    {enabled&&<RevisionMergePanel revisions={revisions} input={input} generation={generation} busy={busy} epoch={epoch} readArchive={async()=>{if(!token.current)throw new StorageError('IDENTITY_REQUIRED','Enable local demo storage.');return adapter.archive(token.current);}} stage={(text,expected)=>{if(!token.current||epoch()!==expected||running.current)return false;restore(text);return true;}}/>}
     <div className="filters">
       <button type="button" disabled={busy} onClick={enable}>Enable local demo storage</button>
       <button type="button" disabled={busy||!enabled} onClick={save}>Commit revision locally</button>

@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-03",
   "base_commit": "6c08ad44cb1f4dee45cd554672f1b1f638b341b3",
-  "scope": "C20 verified on exact tested source and CR-04 passed; C21 is next; stacked branches require synchronization with C20 acceptance.",
+  "scope": "C20 verified; C21 synchronized and audited; exact-source CI pending",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -27,214 +27,18 @@
   ],
   "commands": [
     {
-      "command": "npm run validate:plan",
+      "command": "C20 main exact CI",
       "exit_code": 0,
-      "run_id": 47023342715
+      "run_id": 47024004320
     },
     {
-      "command": "npm run validate:reviews",
+      "command": "C21 prior runtime",
       "exit_code": 0,
-      "run_id": 47023342772
+      "run_id": 46941055137
     },
     {
-      "command": "npm run build",
-      "exit_code": 0,
-      "run_id": 47023342678
-    },
-    {
-      "command": "npm test",
-      "exit_code": 0,
-      "run_id": 47023342678
-    },
-    {
-      "command": "npm run test:domain",
-      "exit_code": 0,
-      "run_id": 47023342678
-    },
-    {
-      "command": "npm run test:browser",
-      "exit_code": 0,
-      "run_id": 47023342678
-    },
-    {
-      "command": "npm run test:clone -- --engine",
-      "exit_code": 0,
-      "run_id": 47023342678
-    },
-    {
-      "command": "npm run package:web",
-      "exit_code": 0,
-      "run_id": 47023342678
-    },
-    {
-      "command": "npm run test:runtime",
-      "exit_code": 0,
-      "run_id": 47023342772
-    },
-    {
-      "command": "git rev-parse HEAD",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "git rev-parse HEAD^{tree}",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "git status --porcelain --untracked-files=normal",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-before.json",
-      "exit_code": 0,
-      "artifact": "source-before.log"
-    },
-    {
-      "command": "python3 scripts/verify_runtime_prerequisites.py",
-      "exit_code": 0,
-      "artifact": "prerequisites.json"
-    },
-    {
-      "command": "node scripts/roadmap.mjs validate",
-      "exit_code": 0,
-      "artifact": "plan.log"
-    },
-    {
-      "command": "node scripts/verify-resources.mjs",
-      "exit_code": 0,
-      "artifact": "resources.json"
-    },
-    {
-      "command": "git ls-files -z",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/bootstrap.test.mjs",
-      "exit_code": 0,
-      "artifact": "domain-tests_domain_bootstrap.test.mjs.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/domain-contracts.test.mjs",
-      "exit_code": 0,
-      "artifact": "contracts-tests_contracts_domain-contracts.test.mjs.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-discovery.test.mjs",
-      "exit_code": 0,
-      "artifact": "contracts-tests_contracts_runtime-discovery.test.mjs.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
-      "exit_code": 0,
-      "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/controls.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_controls.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diagram.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_diagram.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diff.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_diff.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/editor.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_editor.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/hash.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_hash.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/import.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_import.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/model.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_model.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/provenance.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_provenance.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/replay.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_replay.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/revisions.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_revisions.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/rules.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_rules.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/storage.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_storage.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/stride.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_stride.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/table.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_table.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/triage.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/canvas.spec.ts tests/browser/controls.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/hash.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/provenance.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/workspace.spec.ts",
-      "exit_code": 0,
-      "artifact": "browser.json"
-    },
-    {
-      "command": "npm run test:clone -- --engine",
-      "exit_code": 0,
-      "artifact": "clone.log"
-    },
-    {
-      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-after.json",
-      "exit_code": 0,
-      "artifact": "source-after.log"
-    },
-    {
-      "command": "git status --porcelain --untracked-files=normal",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "python3 --version",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "git --version",
-      "exit_code": 0,
-      "artifact": null
+      "command": "C21 current runtime and browser",
+      "exit_code": null
     }
   ],
   "changed_paths": [
@@ -258,10 +62,19 @@
     "docs/reviews/C20-draft.json",
     "docs/evidence/C20.json",
     "docs/reviews/C20.json",
-    "docs/architecture/C20-REVISION-DIFF.md"
+    "docs/architecture/C20-REVISION-DIFF.md",
+    "apps/web/src/storage/RevisionMergePanel.tsx",
+    "apps/web/src/storage/StoragePanel.tsx",
+    "docs/architecture/C21-REVISION-MERGE.md",
+    "packages/domain/src/merge.ts",
+    "packages/domain/tests/conflicts.test.ts",
+    "tests/browser/conflicts.spec.ts",
+    "tests/fixtures/riskweft/C21/README.md",
+    "tests/fixtures/riskweft/C21/negative.json",
+    "tests/fixtures/riskweft/C21/positive.json"
   ],
   "blockers": [
-    "C21-C23 are separately implemented candidates; synchronize accepted C20 metadata and timeout correction, then run exact-source CI and accept sequentially."
+    "C21 latest exact-source CI and formal evidence pending; C22/C23 must retain C21 acceptance and new fixes."
   ],
   "next_task": "C21",
   "core_ready": false,
