@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-03",
   "base_commit": "7190d561554c76b009b9673394a223bbdb51bed3",
-  "scope": "C22 verified; C23 synchronized and hardened; exact-source CI pending",
+  "scope": "C23 source invalidation hardened after web-foundation race failure; corrected CI pending",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -29,17 +29,17 @@
   ],
   "commands": [
     {
-      "command": "C22 accepted runtime",
+      "command": "Prior C23 runtime",
       "exit_code": 0,
-      "run_id": 47037857147
+      "run_id": 47038650508
     },
     {
-      "command": "C23 earlier runtime",
-      "exit_code": 0,
-      "run_id": 46939403207
+      "command": "Prior C23 web-foundation",
+      "exit_code": 1,
+      "run_id": 47038650529
     },
     {
-      "command": "C23 latest runtime and browser",
+      "command": "Corrected C23 exact-source CI",
       "exit_code": null
     }
   ],
@@ -95,7 +95,7 @@
     "docs/architecture/C23-PRINTABLE-REPORT.md"
   ],
   "blockers": [
-    "C23 exact-source runtime and web checks must pass before official acceptance."
+    "Prior browser suite failed when stale-source test attempted to click already-disabled Cancel; require corrected exact-source CI and evidence before verification."
   ],
   "next_task": "C23",
   "core_ready": false,
