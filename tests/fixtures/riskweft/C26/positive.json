@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "revision": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "revision-c03",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": "service"
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": "service"
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api"
+      },
+      {
+        "id": "persist",
+        "source_id": "api",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "id": "service"
+      }
+    ],
+    "layout": {
+      "client": {
+        "x": 10,
+        "y": 30
+      },
+      "api": {
+        "x": 100,
+        "y": 30
+      }
+    },
+    "rule_pack_digest": "f59015e1204393e1a643308f9fc5991bdeab6de398200afd5516a4e9252eee3d"
+  },
+  "review": {
+    "state": "accepted",
+    "rationale": "Review <script>globalThis.reportInjected=true</script> & <img src=https://invalid.example/x onerror=alert(1)> \"quoted\""
+  },
+  "target": "portable-recovered",
+  "newer": "portable-newer"
+}

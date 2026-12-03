@@ -1,0 +1,3 @@
+# Portable recovery evidence template
+
+This is a template, not an acceptance record. Record the exact tested Git commit/tree and source identity, pinned Playwright/browser versions and revisions, host environment, commands and exits, synthetic fixture license and SHA-256, exported file and semantic digests, cross-browser import and recovery observations, malformed/untrusted input results, and unchanged accepted storage snapshots. Record limitations explicitly. A matching fingerprint is not signer authentication. Never import review history as local authority. An explicit new-ID model import only stages a draft; acceptance requires a separate commit.

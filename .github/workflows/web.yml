@@ -26,7 +26,7 @@ jobs:
       - run: npm run validate:plan
       - run: npm run build
       - run: npm test
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: npx --no-install playwright install --with-deps chromium firefox
       - run: npm run test:domain
       - run: npm run test:browser
       - run: npm run test:clone -- --engine
