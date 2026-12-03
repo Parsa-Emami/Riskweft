@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": {
+    "tampered": "INTEGRITY_MISMATCH",
+    "missing": "INVALID_BUNDLE",
+    "signer": "INVALID_BUNDLE",
+    "forgedProof": "INVALID_EVIDENCE",
+    "forgedReview": "INVALID_REVIEWS",
+    "wrongScope": "SCOPE_MISMATCH"
+  }
+}

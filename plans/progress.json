@@ -195,10 +195,10 @@
     },
     {
       "id": "C22",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "C21 verified; canonical envelope and payload correction, trust-boundary and real browser regressions added; exact-source CI pending."
     },
     {
       "id": "C23",

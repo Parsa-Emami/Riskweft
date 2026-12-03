@@ -24,3 +24,5 @@
 .revision-diff{min-width:0;max-width:100%;overflow-wrap:anywhere}.revision-diff .filters label{flex:1 1 160px;min-width:0;max-width:100%}.revision-diff .filters select{min-width:0;width:100%;max-width:100%}.revision-diff .threat-facts{min-width:0;max-width:100%}.revision-diff button:disabled{opacity:.5;cursor:not-allowed}
 
 [aria-label="Revision merge"] fieldset{min-width:0;max-width:100%;margin:12px 0;padding:10px;border:1px solid #46566e;border-radius:8px;overflow-wrap:anywhere}[aria-label="Revision merge"] legend{max-width:100%;white-space:normal;overflow-wrap:anywhere}[aria-label="Revision merge"] dd{margin-inline-start:0;overflow-wrap:anywhere}[aria-label="Revision merge"] input,[aria-label="Revision merge"] select{min-width:0;width:100%;max-width:100%}
+
+[aria-label="Portable report bundle"] input{min-width:0;width:100%;max-width:100%}[aria-label="Portable report bundle"] details{min-width:0;overflow-wrap:anywhere}
