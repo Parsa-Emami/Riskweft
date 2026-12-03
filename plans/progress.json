@@ -204,10 +204,12 @@
     },
     {
       "id": "C23",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "C22 verified; C23 synchronized, independent printable output verification and browser regressions added; exact-source CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C23.json"
+      ],
+      "source_identity": "sha256:ae5894fc81f0afa3be5c0f4df4a1afd4989fb58b68e6914a3496d79eabb5cbd3",
+      "notes": "Verified tested merge f2db33a (same tree as 725d527), 426 runtime tests, 13 dedicated C23 tests and five successful exact PR workflows. Resolved prior stale-source regression."
     },
     {
       "id": "C24",
