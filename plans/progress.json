@@ -204,10 +204,10 @@
     },
     {
       "id": "C23",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "C22 verified; C23 synchronized, independent printable output verification and browser regressions added; exact-source CI pending."
     },
     {
       "id": "C24",

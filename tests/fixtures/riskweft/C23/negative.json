@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": {
+    "tampered": "INTEGRITY_MISMATCH",
+    "invalid": "INVALID_BUNDLE",
+    "cancelled": "REPORT_CANCELLED",
+    "unavailable": "REPORT_UNAVAILABLE",
+    "stale": "SOURCE_CHANGED"
+  }
+}
