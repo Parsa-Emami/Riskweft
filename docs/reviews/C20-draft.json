@@ -1,7 +1,7 @@
 {
   "review_id": "CR-04",
   "commit_id": "C20",
-  "status": "in_progress",
+  "status": "superseded",
   "passed": false,
   "reviewer_type": "internal assistant source inspection; not external audit",
   "review_scope": "Five latest main commits plus changed-file inventory C15..C20 and focused review of C16 evaluation, C17 provenance, C18 triage, C19 controls, C20 diff and persistence/UI boundaries.",
@@ -96,5 +96,6 @@
       "exit_code": null
     }
   ],
-  "limitations": "Focused source inspection and changed-file inventory, not exhaustive cumulative file-by-file audit; final review record docs/reviews/C20.json must wait until exact-source tests and remaining review."
+  "limitations": "Historical working review only. Final source-bound CR-04 findings and passing commands are in docs/reviews/C20.json.",
+  "superseded_by": "docs/reviews/C20.json"
 }

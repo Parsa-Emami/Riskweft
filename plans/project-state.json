@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "918a3a4b44622a72521add52c1bcc3e4b58dccdc",
+  "reviewed_commit": "725add53ca8162f81cda739b7ad113f88e7e2043",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -29,11 +29,13 @@
     "verified C16 all-flow deterministic evaluation, stable finding IDs and digest-bound report, dual actual Workers, bounded cancellation and read-only findings UI",
     "verified C17 typed threats with 20 contextual facts, explicit missing/derived/declared distinctions, stable mitigation identity, evidence and provenance digest, source-recomputed Worker validation and fresh-tab recovery",
     "verified C18 evidence-bound local threat review state machine, immutable logical decision history, strict IndexedDB CAS, replay, stale/inactive detection and accessible triage UI",
-    "verified C19 local-demo controls, requirement lifecycle, source-bound mitigation mapping and independent atomic IndexedDB journal"
+    "verified C19 local-demo controls, requirement lifecycle, source-bound mitigation mapping and independent atomic IndexedDB journal",
+    "verified C20 deterministic stable-ID typed revision diff, explained flow changes, semantic-only projection and real native recovery tests",
+    "CR-04 cumulative internal source review with corrected stale control status and bounded lost-ack recovery; zero unresolved critical/high findings in reviewed scope"
   ],
-  "engine": "Verified C19 control mapping and requirement traceability; C20 revision comparison next",
-  "next_task": "C20",
+  "engine": "Verified C20 revision comparison and bounded native acknowledgement recovery; C21 explicit merge next",
+  "next_task": "C21",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C19_CONTROLS_VERIFIED"
+  "local_engine_status": "C20_REVISION_DIFF_VERIFIED"
 }

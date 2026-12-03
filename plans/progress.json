@@ -177,10 +177,12 @@
     },
     {
       "id": "C20",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "C19 verified; C20 candidate synchronized with main; CI and CR-04 pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C20.json"
+      ],
+      "source_identity": "sha256:d49cfdcec27f944a3c766e788525515a075b408470062a0c72a97f61ea47612a",
+      "notes": "Verified actual tested merge 725add5 (same tree as 506ea71): 373 runtime tests, 16 dedicated C20 tests and five successful PR workflows; mandatory CR-04 completed with zero unresolved high/critical findings."
     },
     {
       "id": "C21",
