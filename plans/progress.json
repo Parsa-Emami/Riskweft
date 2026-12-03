@@ -213,10 +213,12 @@
     },
     {
       "id": "C24",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Restore and scoped deletion candidate implemented; native IDB recovery/fencing coverage added. Exact-source CI required before formal verification."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C24.json"
+      ],
+      "source_identity": "sha256:57aa26d3de9fdca9436233ad1fc9c36417b540be7c097d1b2f6804924aa93841",
+      "notes": "Verified tested merge 7e57718 (same tree as 18b95ad), 436 runtime tests, 10 dedicated C24 tests and five successful exact PR workflows."
     },
     {
       "id": "C25",
