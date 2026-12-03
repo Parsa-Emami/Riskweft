@@ -1,8 +1,10 @@
+import {ResetFence,resetKey} from './reset-fence';
 import {LocalAuthority,StorageError,demand,type Scope,type Session} from '../../../../packages/domain/src/storage.ts';
 import {emptyControls,verifyControls,planControls,type ControlJournal,type ControlRequest} from '../../../../packages/domain/src/controls.ts';
 import {openDatabase,normalize,checkQuota} from './adapter';
 export class IndexedDbControls{
   private busy=false;
+  private readonly fence=new ResetFence();
   private readonly scope:Scope;
   private readonly authority:LocalAuthority;
   constructor(scope:Scope,authority:LocalAuthority){this.scope=Object.freeze({...scope});this.authority=authority;}
@@ -17,8 +19,8 @@ export class IndexedDbControls{
       tx.onabort=()=>fail(failure??tx.error??new DOMException('Aborted','AbortError'));
       tx.oncomplete=()=>{if(finished)return;if(failure){fail(failure);return;}finished=true;clearTimeout(timer);resolve(result);};
       try{
-        const store=tx.objectStore('workspace'),key=[this.scope.owner,this.scope.project,'controls-v1'],read=store.get(key);
-        read.onsuccess=()=>{try{this.authority.check(session,this.scope);const current=read.result===undefined?emptyControls(this.scope):read.result;result=apply?apply(current,store,key):current;}catch(error){failure=error;try{tx.abort();}catch{fail(error);}}};
+        const store=tx.objectStore('workspace'),key=[this.scope.owner,this.scope.project,'controls-v1'],read=store.get(key),reset=store.get(resetKey(this.scope));let count=0;
+        const ready=()=>{if(finished||++count!==2)return;try{this.authority.check(session,this.scope);this.fence.check(session,reset.result);const current=read.result===undefined?emptyControls(this.scope):read.result;result=apply?apply(current,store,key):current;}catch(error){failure=error;try{tx.abort();}catch{fail(error);}}};read.onsuccess=ready;reset.onsuccess=ready;
       }catch(error){failure=error;try{tx.abort();}catch{fail(error);}}
     });
   }

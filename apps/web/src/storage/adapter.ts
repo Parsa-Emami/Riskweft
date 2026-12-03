@@ -1,3 +1,5 @@
+import {ResetFence,resetKey} from './reset-fence';
+import {ScopedDeletion} from './deletion';
 import {planRevisionCommit,verifyRevisionSnapshot,revisionArchive,type RevisionSnapshot,type RevisionArchive,type RevisionStoragePort} from '../../../../packages/domain/src/revisions.ts';
 import {revisionRange,validateRevisionKeys,appendRevisions} from './revisions.ts';
 import {LocalAuthority,StorageError,demand,stableId,type Scope,type Session,type Head,type CommitRequest,type CommitResult} from '../../../../packages/domain/src/storage.ts';
@@ -26,7 +28,7 @@ export function openDatabase():Promise<IDBDatabase>{
     request.onsuccess=()=>{const db=request.result;if(settled){db.close();return;}settled=true;clearTimeout(timer);db.onversionchange=()=>db.close();resolve(db);};
   });
 }
-function snapshotTransaction(db:IDBDatabase,scope:Scope,mode:IDBTransactionMode,apply?:(current:RevisionSnapshot,store:IDBObjectStore)=>CommitResult):Promise<RevisionSnapshot|CommitResult>{
+function snapshotTransaction(db:IDBDatabase,scope:Scope,mode:IDBTransactionMode,checkReset:(value:unknown)=>void,apply?:(current:RevisionSnapshot,store:IDBObjectStore)=>CommitResult):Promise<RevisionSnapshot|CommitResult>{
   return new Promise((resolve,reject)=>{
     let tx:IDBTransaction;
     try{tx=db.transaction(STORE,mode,mode==='readwrite'?{durability:'strict'}:undefined);}catch(error){reject(normalize(error));return;}
@@ -44,12 +46,12 @@ function snapshotTransaction(db:IDBDatabase,scope:Scope,mode:IDBTransactionMode,
     tx.oncomplete=()=>{if(settled)return;if(failure||result===undefined){fail(failure);return;}settled=true;clearTimeout(timer);resolve(result);};
     try{
       const store=tx.objectStore(STORE),head=store.get([scope.owner,scope.project,'head']),ledger=store.get([scope.owner,scope.project,'ledger']);
-      const range=revisionRange(scope),history=store.getAll(range,65),keys=store.getAllKeys(range,65);
+      const range=revisionRange(scope),history=store.getAll(range,65),keys=store.getAllKeys(range,65),reset=store.get(resetKey(scope));
       let finished=0;
       const ready=()=>{
-        if(settled||++finished!==4)return;
+        if(settled||++finished!==5)return;
         try{
-          const h=head.result,l=ledger.result;
+          checkReset(reset.result);const h=head.result,l=ledger.result;
           demand((h===undefined)===(l===undefined),'INTEGRITY_MISMATCH','Incomplete atomic storage state.');
           demand(h===undefined||(h!==null&&Array.isArray(l)),'INTEGRITY_MISMATCH','Malformed stored records.');
           validateRevisionKeys(scope,keys.result,history.result);
@@ -57,7 +59,7 @@ function snapshotTransaction(db:IDBDatabase,scope:Scope,mode:IDBTransactionMode,
           result=apply?apply(snapshot,store):snapshot;
         }catch(error){failure=error;try{tx.abort();}catch{fail(error);}}
       };
-      head.onsuccess=ready;ledger.onsuccess=ready;history.onsuccess=ready;keys.onsuccess=ready;
+      head.onsuccess=ready;ledger.onsuccess=ready;history.onsuccess=ready;keys.onsuccess=ready;reset.onsuccess=ready;
     }catch(error){failure=error;try{tx.abort();}catch{fail(error);}}
   });
 }
@@ -72,16 +74,18 @@ export class IndexedDbStorage implements RevisionStoragePort {
   private busy=false;
   private readonly scope:Scope;
   private readonly authority:LocalAuthority;
+  private readonly fence=new ResetFence();
+  readonly deletion:ScopedDeletion;
   constructor(scope:Scope,authority:LocalAuthority){
     demand(stableId(scope.owner)&&stableId(scope.project),'SCOPE_DENIED','Invalid storage scope.');
-    this.scope=Object.freeze({...scope});this.authority=authority;
+    this.scope=Object.freeze({...scope});this.authority=authority;this.deletion=new ScopedDeletion(this.scope,this.authority,this.fence);
   }
   async archive(session:Session):Promise<RevisionArchive>{
     this.authority.check(session,this.scope);
     let db:IDBDatabase|undefined;
     try{
       db=await openDatabase();
-      const snapshot=await snapshotTransaction(db,this.scope,'readonly') as RevisionSnapshot;
+      const snapshot=await snapshotTransaction(db,this.scope,'readonly',value=>this.fence.check(session,value)) as RevisionSnapshot;
       await verifyRevisionSnapshot(snapshot,this.scope);
       const archive=await revisionArchive(snapshot);
       this.authority.check(session,this.scope);return archive;
@@ -96,11 +100,11 @@ export class IndexedDbStorage implements RevisionStoragePort {
     try{
       const captured={operationId:request.operationId,expectedGeneration:request.expectedGeneration,text:request.text,expectedParentRevisionId:request.expectedParentRevisionId};
       db=await openDatabase();
-      const before=await snapshotTransaction(db,this.scope,'readonly') as RevisionSnapshot;
+      const before=await snapshotTransaction(db,this.scope,'readonly',value=>this.fence.check(session,value)) as RevisionSnapshot;
       const planned=await planRevisionCommit(before,this.scope,captured);this.authority.check(session,this.scope);
       if(!planned.result.replayed)await checkQuota({head:planned.snapshot.head,receipts:planned.snapshot.receipts,additions:planned.additions});
       this.authority.check(session,this.scope);
-      return await snapshotTransaction(db,this.scope,'readwrite',(current,store)=>{
+      return await snapshotTransaction(db,this.scope,'readwrite',value=>this.fence.check(session,value),(current,store)=>{
         this.authority.check(session,this.scope);
         demand(JSON.stringify(current)===JSON.stringify(before),'STALE_GENERATION','Concurrent writer changed storage; reload before retry.');
         const next=planned;
