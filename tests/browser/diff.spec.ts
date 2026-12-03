@@ -38,3 +38,24 @@ test('historical bytes corrupted after loading invalidate comparison without ove
  await page.evaluate(()=>new Promise<void>((resolve,reject)=>{const open=indexedDB.open('riskweft-local-c05',1);open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction('workspace','readwrite'),s=tx.objectStore('workspace'),key=['local-demo','project-c03','revision',1],r=s.get(key);r.onsuccess=()=>s.put({...r.result,text:r.result.text+' '},key);tx.oncomplete=()=>{db.close();resolve();};tx.onabort=()=>{db.close();reject(tx.error);};};}));const broken=await snapshot(page);
  await panel(page).getByRole('button',{name:'Compare revisions'}).click();await expect(page.getByTestId('revision-diff-status')).toContainText('INTEGRITY_MISMATCH');await expect(page.getByTestId('revision-diff-result')).toHaveCount(0);expect(await snapshot(page)).toEqual(broken);
 });
+
+test('lost completion acknowledgement releases same-tab writer and exact retry never duplicates history',async({page})=>{
+ await enable(page);await commit(page,first);await gen(page,1);
+ await page.evaluate(()=>{
+  const original=IDBDatabase.prototype.transaction;
+  IDBDatabase.prototype.transaction=function(store,mode,options){
+   const tx=original.call(this,store,mode,options);
+   if(mode==='readwrite'){
+    IDBDatabase.prototype.transaction=original;
+    tx.addEventListener('complete',event=>{event.stopImmediatePropagation();document.documentElement.dataset.diffSameTabAckLost='yes';},{once:true});
+   }
+   return tx;
+  };
+ });
+ await commit(page,second);await expect(page.locator('html')).toHaveAttribute('data-diff-same-tab-ack-lost','yes');
+ const accepted=await snapshot(page);expect(accepted.head.generation).toBe(2);expect(accepted.ledger.length).toBe(2);expect(accepted.history.length).toBe(2);
+ await expect(status(page)).toContainText('INTERRUPTED: Transaction acknowledgement timed out',{timeout:10000});
+ await expect(storage(page).getByRole('button',{name:'Commit revision locally'})).toBeEnabled();await gen(page,1);
+ await storage(page).getByRole('button',{name:'Commit revision locally'}).click();await expect(status(page)).toContainText('Replayed receipt');await gen(page,2);
+ expect(await snapshot(page)).toEqual(accepted);await compare(page);await expect(page.getByTestId('revision-diff-summary')).toContainText('1 renamed');
+});

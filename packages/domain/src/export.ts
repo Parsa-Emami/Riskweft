@@ -29,6 +29,8 @@ async function inspect(payloadText:string,scope:Scope,digest:string):Promise<Imp
  let p:unknown;
  try{p=parseStrictJson(payloadText);}catch{return fail('INVALID_BUNDLE','Invalid or ambiguous payload.');}
  if(!exact(p,['schema_version','revisionText','packText','proofText','reviewText','semantic_hash'])||p.schema_version!==1||!bounded(p.revisionText)||!bounded(p.packText)||!bounded(p.proofText)||!bounded(p.reviewText)||!exact(p.semantic_hash,['algorithm','digest'])||p.semantic_hash.algorithm!=='riskweft-semantic-v1-sha256'||!hash(p.semantic_hash.digest))return fail('INVALID_BUNDLE','Unsupported or incomplete report payload.');
+ const canonicalPayload:Payload={schema_version:1,revisionText:p.revisionText,packText:p.packText,proofText:p.proofText,reviewText:p.reviewText,semantic_hash:{algorithm:'riskweft-semantic-v1-sha256',digest:p.semantic_hash.digest}};
+ if(JSON.stringify(canonicalPayload)!==payloadText)return fail('INTEGRITY_MISMATCH','Payload bytes are not canonical.');
  const revision=readDraft(p.revisionText);
  if(!revision.ok||revisionWithoutLayout(p.revisionText)!==p.revisionText)return fail('INVALID_BUNDLE','Expected canonical semantic revision without layout.');
  if(scope.owner!=='local-demo'||revision.revision.project_id!==scope.project)return fail('SCOPE_MISMATCH','Bundle belongs to a different project.');
@@ -59,7 +61,8 @@ export async function importBundle(text:string,scope:Scope,expectedDigest?:strin
  try{
   const v=parseStrictJson(text);
   if(!exact(v,['format','schema_version','payload','integrity'])||v.format!==BUNDLE_FORMAT||v.schema_version!==1||!bounded(v.payload)||!exact(v.integrity,['algorithm','digest'])||v.integrity.algorithm!==BUNDLE_ALGORITHM||!hash(v.integrity.digest))return fail('INVALID_BUNDLE','Unsupported envelope, missing evidence or unsupported signer.');
-  if(JSON.stringify(v)!==text)return fail('INTEGRITY_MISMATCH','Envelope bytes are not canonical.');
+  const canonicalEnvelope:Envelope={format:BUNDLE_FORMAT,schema_version:1,payload:v.payload,integrity:{algorithm:BUNDLE_ALGORITHM,digest:v.integrity.digest}};
+  if(JSON.stringify(canonicalEnvelope)!==text)return fail('INTEGRITY_MISMATCH','Envelope bytes are not canonical.');
   const actual=await fingerprint(v.payload);
   if(actual!==v.integrity.digest||(expectedDigest!==undefined&&(!hash(expectedDigest)||expectedDigest!==actual)))return fail('INTEGRITY_MISMATCH','Report fingerprint mismatch.');
   return await inspect(v.payload,scope,actual);
