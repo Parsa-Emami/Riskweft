@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-02",
   "base_commit": "9e2b3ea023711df20fcf64f84c463fadbc2518d4",
-  "scope": "C19 verified; C20 synchronized candidate and CR-04 pending",
+  "scope": "C20 exact-tree prior CI passed; additional CR-04 same-tab lost acknowledgement correction pending CI",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -26,184 +26,18 @@
   ],
   "commands": [
     {
-      "command": "npm run build",
+      "command": "Prior C20 runtime-engine",
       "exit_code": 0,
-      "run_id": 46934630361
+      "run_id": 46938863774
     },
     {
-      "command": "npm run test:runtime",
+      "command": "Prior C20 web-foundation",
       "exit_code": 0,
-      "run_id": 46934630361
+      "run_id": 46938863948
     },
     {
-      "command": "npm run test:domain",
-      "exit_code": 0,
-      "run_id": 46934630349
-    },
-    {
-      "command": "npm run test:browser",
-      "exit_code": 0,
-      "run_id": 46934630349
-    },
-    {
-      "command": "git rev-parse HEAD",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "git rev-parse HEAD^{tree}",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "git status --porcelain --untracked-files=normal",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-before.json",
-      "exit_code": 0,
-      "artifact": "source-before.log"
-    },
-    {
-      "command": "python3 scripts/verify_runtime_prerequisites.py",
-      "exit_code": 0,
-      "artifact": "prerequisites.json"
-    },
-    {
-      "command": "node scripts/roadmap.mjs validate",
-      "exit_code": 0,
-      "artifact": "plan.log"
-    },
-    {
-      "command": "node scripts/verify-resources.mjs",
-      "exit_code": 0,
-      "artifact": "resources.json"
-    },
-    {
-      "command": "git ls-files -z",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/bootstrap.test.mjs",
-      "exit_code": 0,
-      "artifact": "domain-tests_domain_bootstrap.test.mjs.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/domain-contracts.test.mjs",
-      "exit_code": 0,
-      "artifact": "contracts-tests_contracts_domain-contracts.test.mjs.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-discovery.test.mjs",
-      "exit_code": 0,
-      "artifact": "contracts-tests_contracts_runtime-discovery.test.mjs.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
-      "exit_code": 0,
-      "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/controls.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_controls.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diagram.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_diagram.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/editor.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_editor.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/hash.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_hash.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/import.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_import.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/model.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_model.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/provenance.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_provenance.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/replay.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_replay.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/revisions.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_revisions.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/rules.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_rules.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/storage.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_storage.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/stride.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_stride.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/table.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_table.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/triage.test.ts",
-      "exit_code": 0,
-      "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
-    },
-    {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/canvas.spec.ts tests/browser/controls.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/hash.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/provenance.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/workspace.spec.ts",
-      "exit_code": 0,
-      "artifact": "browser.json"
-    },
-    {
-      "command": "npm run test:clone -- --engine",
-      "exit_code": 0,
-      "artifact": "clone.log"
-    },
-    {
-      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-after.json",
-      "exit_code": 0,
-      "artifact": "source-after.log"
-    },
-    {
-      "command": "git status --porcelain --untracked-files=normal",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "python3 --version",
-      "exit_code": 0,
-      "artifact": null
-    },
-    {
-      "command": "git --version",
-      "exit_code": 0,
-      "artifact": null
+      "command": "Latest C20 test:runtime",
+      "exit_code": null
     }
   ],
   "changed_paths": [
@@ -221,10 +55,13 @@
     "docs/architecture/C19-CONTROLS.md",
     "docs/agents/SESSION_HANDOFF.json",
     "docs/evidence/C19.json",
-    "plans/project-state.json"
+    "plans/project-state.json",
+    "apps/web/src/storage/adapter.ts",
+    "tests/browser/diff.spec.ts",
+    "docs/reviews/C20-draft.json"
   ],
   "blockers": [
-    "C20 exact-source runtime and mandatory cumulative review outstanding."
+    "C20 latest exact-source runtime and mandatory final CR-04 record outstanding; do not mark verified before CR04-05 regression passes."
   ],
   "next_task": "C20",
   "core_ready": false,

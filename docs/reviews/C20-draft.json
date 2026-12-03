@@ -5,7 +5,7 @@
   "passed": false,
   "reviewer_type": "internal assistant source inspection; not external audit",
   "review_scope": "Five latest main commits plus changed-file inventory C15..C20 and focused review of C16 evaluation, C17 provenance, C18 triage, C19 controls, C20 diff and persistence/UI boundaries.",
-  "reviewed_git_commit": "699765e344c383b45019ec145e9ff40ac9a84885",
+  "reviewed_git_commit": "eb5789e85bf190ca732cc4809afc0c180f4ca4f3",
   "reviewed_paths": [
     "packages/domain/src/evaluation.ts",
     "packages/domain/src/threats.ts",
@@ -36,47 +36,63 @@
     "correctness": "Found stale control status projection and diff result identity fencing; corrections submitted.",
     "security": "Current evidence recomputation and strict parsers inspected; local hash chains are not signatures or external authority.",
     "dependency_integrity": "No new dependencies in C19/C20; main six workflows passed; pending candidate proof.",
-    "tests": "C19 17 dedicated and main runtime 356 passed; C20 exact-source tests and correction regression pending.",
+    "tests": "Prior exact-tree Runtime CI: 372 tests, including 9 domain and 6 browser C20 tests and 11 control domain tests; additional same-tab lost-ACK regression pending.",
     "performance": "Bounded model and journals inspected; hardware target measurement remains C28.",
     "accessibility": "Native controls and scrollable tables inspected; new browser and keyboard evidence pending.",
     "documentation": "C19 acceptance recorded and docs updated; C20 remains candidate.",
-    "rollback_recovery": "Existing CAS and operation ledger preserved; C20 writer termination and replay proof pending."
+    "rollback_recovery": "Prior native writer close, quota, replay and corrupt history tests passed. New timeout settlement regression must pass before final review."
   },
   "findings": [
     {
       "id": "CR04-01",
       "severity": "high",
       "description": "Stale mapping showed newer control verification status beside earlier version.",
-      "status": "fix_pending_retest"
+      "status": "resolved",
+      "resolution_evidence": "Regression passed in exact-tree runtime 46938863774 (controls.test.ts 11/11)."
     },
     {
       "id": "CR04-02",
       "severity": "medium",
       "description": "Diff projection was keyed only by revision ID; require matching retained semantic hashes.",
-      "status": "fix_pending_retest"
+      "status": "resolved",
+      "resolution_evidence": "Semantic hash fence inspected; C20 browser corruption rejection and read-only identity tests passed in runtime 46938863774."
     },
     {
       "id": "CR04-03",
       "severity": "medium",
       "description": "C20 and C21 branches lack actual CI results; must verify on correct base.",
-      "status": "open"
+      "status": "resolved",
+      "resolution_evidence": "Exact-tree C20 runtime 46938863774 and web 46938863948 passed; C21 separate CI 46941055137 passed but formal acceptance remains separate."
     },
     {
       "id": "CR04-04",
       "severity": "medium",
       "description": "Historical local digest chains do not provide external attestation or anti-rollback.",
-      "status": "residual_pending_review"
+      "status": "accepted_residual",
+      "residual_risk": "Local-demo hash chains detect inconsistent data, not malicious same-origin complete chain rewriting. External signer/authority is not a C20 requirement."
+    },
+    {
+      "id": "CR04-05",
+      "severity": "high",
+      "description": "Missing native revision transaction completion acknowledgement could leave the same-tab caller pending indefinitely: timeout caught abort() on an already completed transaction without rejecting.",
+      "status": "fix_pending_retest",
+      "resolution_evidence": "Always settle timeout with unknown-outcome interruption; retain exact operation identity for explicit replay. Added actual IndexedDB same-tab lost-completion regression."
     }
   ],
   "critical_high_unresolved": 1,
   "commands": [
     {
-      "command": "GitHub Actions runtime on 918a3a4",
+      "command": "GitHub Actions test:runtime exact prior tree",
       "exit_code": 0,
-      "run_id": 46934630361
+      "run_id": 46938863774
     },
     {
-      "command": "C20 exact-source runtime",
+      "command": "GitHub Actions test:domain and test:browser exact prior tree",
+      "exit_code": 0,
+      "run_id": 46938863948
+    },
+    {
+      "command": "Revised C20 exact-source regression",
       "exit_code": null
     }
   ],
