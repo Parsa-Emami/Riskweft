@@ -71,7 +71,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   await stat(resolve(options.root, 'index.html'));
   const server = createWebServer({ root: options.root, config, projectId: product.slug });
   server.maxRequestsPerSocket = 1000;
-  server.on('error', error => { console.error('WEB_UNAVAILABLE: Listener could not start.'); process.exitCode = 1; });
+  server.on('error', error => { console.error(error?.code === 'EADDRINUSE' ? 'WEB_UNAVAILABLE: EADDRINUSE' : 'WEB_UNAVAILABLE: Listener could not start.'); process.exitCode = 1; });
   server.listen(+options.port, options.host, () => console.log(JSON.stringify({ service: product.slug + '-web', host: options.host, port: +options.port, engineReady: false, engineRuntime: 'browser-local' })));
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
     server.close(() => process.exit(0));

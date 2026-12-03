@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-03",
   "base_commit": "f16fc71360990b57fa826ecaab4dad9719206f36",
-  "scope": "C28 verified; C29 operational diagnostics candidate",
+  "scope": "C29 fix occupied-port regression without leaking raw errors",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -35,12 +35,17 @@
   ],
   "commands": [
     {
-      "command": "C28 accepted runtime",
+      "command": "Initial C29 runtime",
       "exit_code": 0,
-      "run_id": 47048207023
+      "run_id": 47050156433
     },
     {
-      "command": "C29 exact-source tests",
+      "command": "Initial C29 web",
+      "exit_code": 1,
+      "run_id": 47050156675
+    },
+    {
+      "command": "Corrected C29 exact-source CI",
       "exit_code": null
     }
   ],
@@ -170,7 +175,7 @@
     "tests/browser/diagnostics.spec.ts"
   ],
   "blockers": [
-    "C29 exact-source runtime/browser/web acceptance and redaction observations required."
+    "Fixed EADDRINUSE allowlisted error code; corrected-source CI required before C30."
   ],
   "next_task": "C29",
   "core_ready": false,
