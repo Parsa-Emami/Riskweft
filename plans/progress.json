@@ -186,10 +186,12 @@
     },
     {
       "id": "C21",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "C20 verified on main; C21 exact candidate synchronized; source-bound conflict choice IDs and native recovery regressions added; acceptance pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C21.json"
+      ],
+      "source_identity": "sha256:75a2abda4e3519a51cec0e18289952b4d03674fc96655f039980decd37d55f7e",
+      "notes": "Verified tested merge 983d3ac (same tree as ba28c4b), 395 runtime tests, 22 dedicated C21 tests, five successful PR workflows. Source-bound decisions and native recovery verified."
     },
     {
       "id": "C22",
