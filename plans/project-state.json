@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "983d3acabeb6171ab2d390ad6e4a8ca185bd9454",
+  "reviewed_commit": "ffc3a16e605a8623c12839e01b2902c1a31e2634",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -32,11 +32,12 @@
     "verified C19 local-demo controls, requirement lifecycle, source-bound mitigation mapping and independent atomic IndexedDB journal",
     "verified C20 deterministic stable-ID typed revision diff, explained flow changes, semantic-only projection and real native recovery tests",
     "CR-04 cumulative internal source review with corrected stale control status and bounded lost-ack recovery; zero unresolved critical/high findings in reviewed scope",
-    "verified C21 source-bound three-way conflict choices, complete graph validation, explicit draft-only staging, atomic commit and native same-tab/fresh-writer recovery"
+    "verified C21 source-bound three-way conflict choices, complete graph validation, explicit draft-only staging, atomic commit and native same-tab/fresh-writer recovery",
+    "verified C22 canonical unsigned portable report with semantic identity, reproduced threats, preserved local review history and detached non-authoritative inspection"
   ],
-  "engine": "Verified C21 explicit revision merge; C22 portable model and report bundle next",
-  "next_task": "C22",
+  "engine": "Verified C22 portable model and report bundle; C23 offline printable report next",
+  "next_task": "C23",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C21_REVISION_MERGE_VERIFIED"
+  "local_engine_status": "C22_PORTABLE_BUNDLE_VERIFIED"
 }

@@ -195,10 +195,12 @@
     },
     {
       "id": "C22",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "C21 verified; canonical envelope and payload correction, trust-boundary and real browser regressions added; exact-source CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C22.json"
+      ],
+      "source_identity": "sha256:bddc6f4e6e0bebe720d9e8e059386ff5ff0db81dba7b2b7f9b51bada1a0b5903",
+      "notes": "Verified tested merge ffc3a16 (same tree as ee205b9), 413 runtime tests, 18 dedicated C22 tests and five successful PR workflows."
     },
     {
       "id": "C23",
