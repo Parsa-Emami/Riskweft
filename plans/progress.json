@@ -259,10 +259,10 @@
     },
     {
       "id": "C29",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Separate shell, live topology Worker, SHA-256, native read-only archive and quota readiness with bounded redacted diagnostics. Tests and exact-source CI pending."
     },
     {
       "id": "C30",

@@ -1,3 +1,4 @@
+import {Diagnostics} from '../pages/Diagnostics';
 import { useEffect, useRef, useState } from 'react';
 import { EngineClient, type EngineState } from './client';
 import { EvaluationPanel } from './EvaluationPanel';
@@ -43,6 +44,7 @@ export function EnginePanel() {
     <RulePanel input={input} epoch={draftEpoch.current} apply={applyDraft} onCompiled={setEvaluationPack}/>
     <StridePanel input={input} epoch={()=>draftEpoch.current}/>
     <EvaluationPanel input={input} epoch={()=>draftEpoch.current} packText={evaluationPack} selectFlow={setFlowSelection}/>
+    <Diagnostics engine={state}/>
     <StoragePanel input={input} epoch={()=>draftEpoch.current} restore={text=>{setInput(text);inspect(text);}}/>
     {state.semanticHash&&state.projection&&inspectedInput===input&&<p className="muted" data-testid="semantic-hash">{state.semanticHash.algorithm}: <code>{state.semanticHash.digest}</code></p>}
     {state.projection&&inspectedInput===input&&<div className="preview" aria-label="Topology result" data-testid="topology-result">
