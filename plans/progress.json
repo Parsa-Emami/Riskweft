@@ -177,10 +177,10 @@
     },
     {
       "id": "C20",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "C19 verified; C20 candidate synchronized with main; CI and CR-04 pending."
     },
     {
       "id": "C21",

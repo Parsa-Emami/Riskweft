@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": {
+    "cross_project": "PROJECT_MISMATCH",
+    "identity_conflict": "REVISION_ID_CONFLICT",
+    "invalid_json": "INVALID_JSON",
+    "dangling_flow": "UNKNOWN_COMPONENT",
+    "duplicate_id": "DUPLICATE_ID"
+  }
+}

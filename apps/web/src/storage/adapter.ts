@@ -30,17 +30,24 @@ function snapshotTransaction(db:IDBDatabase,scope:Scope,mode:IDBTransactionMode,
   return new Promise((resolve,reject)=>{
     let tx:IDBTransaction;
     try{tx=db.transaction(STORE,mode,mode==='readwrite'?{durability:'strict'}:undefined);}catch(error){reject(normalize(error));return;}
-    let result:RevisionSnapshot|CommitResult|undefined,failure:unknown;
-    const timer=setTimeout(()=>{try{tx.abort();failure=new StorageError('INTERRUPTED','Transaction deadline exceeded.');}catch{}},5000);
-    tx.onerror=event=>{const target=event.target as IDBRequest;failure=failure??target.error??tx.error;};
-    tx.onabort=()=>{clearTimeout(timer);reject(normalize(failure??tx.error??new DOMException('Aborted','AbortError')));};
-    tx.oncomplete=()=>{clearTimeout(timer);if(failure||result===undefined)reject(normalize(failure));else resolve(result);};
+    let result:RevisionSnapshot|CommitResult|undefined,failure:unknown,settled=false;
+    const fail=(error:unknown)=>{if(settled)return;settled=true;clearTimeout(timer);reject(normalize(error));};
+    const timer=setTimeout(()=>{
+      // A completed transaction may have lost its acknowledgement. abort() can then
+      // throw InvalidStateError. Always settle the caller without claiming rollback.
+      failure=new StorageError('INTERRUPTED','Transaction acknowledgement timed out; outcome unknown. Retry the same operation or recover accepted state.');
+      try{tx.abort();}catch{}
+      fail(failure);
+    },5000);
+    tx.onerror=event=>{if(settled)return;const target=event.target as IDBRequest;failure=failure??target.error??tx.error;};
+    tx.onabort=()=>fail(failure??tx.error??new DOMException('Aborted','AbortError'));
+    tx.oncomplete=()=>{if(settled)return;if(failure||result===undefined){fail(failure);return;}settled=true;clearTimeout(timer);resolve(result);};
     try{
       const store=tx.objectStore(STORE),head=store.get([scope.owner,scope.project,'head']),ledger=store.get([scope.owner,scope.project,'ledger']);
       const range=revisionRange(scope),history=store.getAll(range,65),keys=store.getAllKeys(range,65);
       let finished=0;
       const ready=()=>{
-        if(++finished!==4)return;
+        if(settled||++finished!==4)return;
         try{
           const h=head.result,l=ledger.result;
           demand((h===undefined)===(l===undefined),'INTEGRITY_MISMATCH','Incomplete atomic storage state.');
@@ -48,10 +55,10 @@ function snapshotTransaction(db:IDBDatabase,scope:Scope,mode:IDBTransactionMode,
           validateRevisionKeys(scope,keys.result,history.result);
           const snapshot:RevisionSnapshot={head:h===undefined?null:h,receipts:l===undefined?[]:l,history:history.result};
           result=apply?apply(snapshot,store):snapshot;
-        }catch(error){failure=error;try{tx.abort();}catch{}}
+        }catch(error){failure=error;try{tx.abort();}catch{fail(error);}}
       };
       head.onsuccess=ready;ledger.onsuccess=ready;history.onsuccess=ready;keys.onsuccess=ready;
-    }catch(error){failure=error;try{tx.abort();}catch{clearTimeout(timer);reject(normalize(error));}}
+    }catch(error){failure=error;try{tx.abort();}catch{fail(error);}}
   });
 }
 export async function checkQuota(snapshot:unknown):Promise<void>{
