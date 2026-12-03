@@ -37,11 +37,12 @@ export function createWebServer({ root, config, projectId }) {
     }
     if (path === '/api' || path.startsWith('/api/')) { send(503, '{"error":"server_engine_not_enabled"}'); return; }
     if (path === '/runtime-config.json') { send(200, JSON.stringify(valid)); return; }
-    const asset = path.startsWith('/assets/');
+    const asset = /^\/assets\/[-A-Za-z0-9_.]+\.(?:js|css)$/.test(path);
     if (!(asset || ['/', '/index.html', '/icon.svg', '/manifest.webmanifest', '/robots.txt', '/sw.js', '/icon-192.png', '/icon-512.png'].includes(path))) { send(404, '{"error":"not_found"}'); return; }
     try {
-      const filename = await realpath(resolve(publicRoot, '.' + (path === '/' ? '/index.html' : path)));
-      if (!within(filename) || !(await stat(filename)).isFile()) { send(404, '{"error":"not_found"}'); return; }
+      const requested = resolve(publicRoot, '.' + (path === '/' ? '/index.html' : path));
+      const filename = await realpath(requested);
+      if (filename !== requested || !within(filename) || !(await stat(filename)).isFile()) { send(404, '{"error":"not_found"}'); return; }
       const bytes = await readFile(filename);
       res.writeHead(200, { 'Content-Type': types[extname(filename)] ?? 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': asset ? 'public, max-age=31536000, immutable' : 'no-store' });
       res.end(req.method === 'HEAD' ? undefined : bytes);

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "identity": {
+    "missing": "IDENTITY_REQUIRED",
+    "forged": "IDENTITY_REQUIRED",
+    "expired": "IDENTITY_EXPIRED",
+    "revoked": "IDENTITY_REPLAYED",
+    "wrong_owner": "SCOPE_DENIED",
+    "wrong_project": "SCOPE_DENIED",
+    "private": "PROVIDER_UNAVAILABLE",
+    "provider": "PROVIDER_UNAVAILABLE",
+    "cancelled_deletion": "INVALID_OPERATION"
+  },
+  "imports": [
+    {
+      "text": "{\"__proto__\":{\"polluted\":true}}",
+      "code": "UNSAFE_KEY"
+    },
+    {
+      "text": "{\"schema_version\":1,\"schema_version\":2}",
+      "code": "DUPLICATE_KEY"
+    },
+    {
+      "text": "{\"constructor\":{\"prototype\":{\"polluted\":true}}}",
+      "code": "UNSAFE_KEY"
+    },
+    {
+      "text": "{",
+      "code": "INVALID_JSON"
+    }
+  ],
+  "http": {
+    "forged_host": 403,
+    "api": 503,
+    "write": 405,
+    "alias": 404,
+    "non_asset": 404
+  }
+}
