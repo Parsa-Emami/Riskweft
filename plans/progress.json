@@ -268,10 +268,10 @@
     },
     {
       "id": "C30",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "C30 initial detached history transport candidate; complete browser wiring, clean clone acceptance, restore and CR-06 pending."
     },
     {
       "id": "C31",

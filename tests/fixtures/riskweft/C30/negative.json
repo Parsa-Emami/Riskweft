@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": [
+    "forged-diff",
+    "broken-parent",
+    "modified-bytes",
+    "wrong-head",
+    "wrong-project",
+    "oversize",
+    "duplicate-key",
+    "incomplete-history"
+  ]
+}
