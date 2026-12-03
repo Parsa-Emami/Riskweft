@@ -1,9 +1,259 @@
 {
-  "planning_template": true,
+  "planning_template": false,
   "commit_id": "C28",
-  "passed": false,
-  "scope": "Pending actual measured target evidence",
-  "required_artifact": "dist/runtime-ci/performance.json",
-  "scenario": "tests/scenarios/target-workload.json",
-  "note": "No latency or hardware capacity claim until actual constrained run passes. Replace this placeholder with observed exact-source evidence at acceptance."
+  "passed": true,
+  "verified_git_commit": "1754728053c60f091e636fa3fd0bd9fa405fad74",
+  "verified_git_tree": "d39dcd3ab61e5729e27e79149926cf036724ab14",
+  "source_identity": "sha256:d068a5dee2a4e9398699cf01512a7ea2f13c1b42ccc73d51584d28923c8b45a9",
+  "fixture_license": "Apache-2.0",
+  "fixture_sha256": {
+    "tests/scenarios/target-workload.json": "84c8487dafe81a6e48122d8f0bc4789c2c6db9490c62320d5f67c6b0cae4fada",
+    "tests/fixtures/riskweft/C28/positive.json": "e678a07e2dcf64769d35c6913d88fdd5a0ca6ec983fa68fb75028519aa32819e",
+    "tests/fixtures/riskweft/C28/negative.json": "b99bdb6f3bbef9e814a96ffec633243d5d1ad6429c1b7e99870a3c29f548ca09",
+    "tests/fixtures/riskweft/C28/README.md": "0914714e3cad2004446a7e01e1b2ebc01d5c60de74c550fe751b5d7790df5644"
+  },
+  "commands": [
+    {
+      "command": "bash scripts/benchmark-target.sh",
+      "exit_code": 0,
+      "artifact": "performance.json"
+    }
+  ],
+  "results": [
+    {
+      "scope": "C28 measured local workload",
+      "passed": true,
+      "target_qualified": true,
+      "source": {
+        "commit": "1754728053c60f091e636fa3fd0bd9fa405fad74",
+        "git_tree": "d39dcd3ab61e5729e27e79149926cf036724ab14"
+      },
+      "fixture_license": "Apache-2.0",
+      "fixture_sha256": {
+        "tests/scenarios/target-workload.json": "84c8487dafe81a6e48122d8f0bc4789c2c6db9490c62320d5f67c6b0cae4fada",
+        "tests/fixtures/riskweft/C28/positive.json": "e678a07e2dcf64769d35c6913d88fdd5a0ca6ec983fa68fb75028519aa32819e",
+        "tests/fixtures/riskweft/C28/negative.json": "b99bdb6f3bbef9e814a96ffec633243d5d1ad6429c1b7e99870a3c29f548ca09",
+        "tests/fixtures/riskweft/C28/README.md": "0914714e3cad2004446a7e01e1b2ebc01d5c60de74c550fe751b5d7790df5644"
+      },
+      "toolchain": {
+        "node": "v24.19.0",
+        "chromium": "156.0.8078.4",
+        "chromium_revision": "1248"
+      },
+      "hardware": {
+        "platform": "linux",
+        "kernel": "7.0.0-1020-azure",
+        "arch": "x64",
+        "host_parallelism": 2,
+        "host_ram_bytes": 16760311808,
+        "cgroup": {
+          "path": "/sys/fs/cgroup/system.slice/run-rd749e2267700449695db8d769083c2d4.scope",
+          "cpu_quota": 2,
+          "memory_limit": 4294967296,
+          "swap_limit": 0
+        },
+        "free_disk_before_bytes": 89018646528,
+        "free_disk_after_bytes": 89016516608
+      },
+      "measurement": {
+        "cpu_usage_usec": 10855322,
+        "memory_peak_bytes": 568606720,
+        "sampled_sum_rss_peak_bytes": 1094860800,
+        "sampled_processes_max": 8,
+        "sample_count": 142,
+        "oom_events": 0,
+        "oom_kills": 0,
+        "throttled_usec": 228066,
+        "profile_disk": {
+          "logical_bytes": 2426677,
+          "allocated_bytes": 1810432,
+          "files": 73
+        },
+        "web_build_disk": {
+          "logical_bytes": 672277,
+          "allocated_bytes": 724992,
+          "files": 18
+        },
+        "storage_estimate": {
+          "quota": 10737450740,
+          "usage": 32500,
+          "usageDetails": {
+            "indexedDB": 32500
+          }
+        }
+      },
+      "workload": {
+        "components": 200,
+        "flows": 500,
+        "boundaries": 200,
+        "matched_flows": 100,
+        "expected_findings": 100,
+        "expected_pairs": 4000,
+        "input_bytes": 110289,
+        "input_sha256": "6cccc3bd5683a766b181a4e34e7e45cabcc1bbbe4c5e47656b43b002cb5fca7e",
+        "rule_digest": "f59015e1204393e1a643308f9fc5991bdeab6de398200afd5516a4e9252eee3d",
+        "semantic_digest": "0941a8751c8c3ce5a48277a40a0b7748701c866b5dcc72c8334200020c320d38",
+        "evaluation_digest": "cbc151e07fa1eecc4df6502c96aaaad3bbc2f54f95d04e8fc9a20858d309df06",
+        "provenance_digest": "a50d49a041e124e03e34a20640cfd8377eab04fe33861f9005daf72a6546d2b1"
+      },
+      "latency": {
+        "samples_ms": [
+          279.827,
+          281.839,
+          312.74,
+          360.834,
+          301.089,
+          318.438,
+          287.284,
+          305.371,
+          290.93,
+          280.638
+        ],
+        "min_ms": 279.827,
+        "p50_ms": 290.93,
+        "p95_ms": 360.834,
+        "max_ms": 360.834
+      },
+      "overload": {
+        "code": "INVALID_REVISION",
+        "latency_ms": 55.146,
+        "partial_report": false
+      },
+      "dense": {
+        "code": "LIMIT_EXCEEDED",
+        "latency_ms": 493.16,
+        "partial_report": false
+      },
+      "saturation": {
+        "attempted_starts": 3,
+        "worker_instances": 2,
+        "accepted_jobs": 1,
+        "latency_ms": 303.735
+      },
+      "cancellation": {
+        "code": "CANCELLED",
+        "latency_ms": 68.431,
+        "partial_report": false
+      },
+      "timeout": {
+        "code": "DEADLINE_EXCEEDED",
+        "latency_ms": 5073.381,
+        "partial_report": false
+      },
+      "recovered": {
+        "accepted_generation": 1,
+        "semantic_digest": "0941a8751c8c3ce5a48277a40a0b7748701c866b5dcc72c8334200020c320d38",
+        "evaluation_digest": "cbc151e07fa1eecc4df6502c96aaaad3bbc2f54f95d04e8fc9a20858d309df06",
+        "provenance_digest": "a50d49a041e124e03e34a20640cfd8377eab04fe33861f9005daf72a6546d2b1",
+        "storage_unchanged": true,
+        "latency_ms": 287.515
+      },
+      "phases": [
+        {
+          "name": "cold_browser_start",
+          "wall_ms": 454.292,
+          "cpu_usec": 436131,
+          "memory_current_bytes": 178434048,
+          "memory_peak_bytes": 178434048
+        },
+        {
+          "name": "compile_rules",
+          "wall_ms": 114.679,
+          "cpu_usec": 160749,
+          "memory_current_bytes": 215957504,
+          "memory_peak_bytes": 217235456
+        },
+        {
+          "name": "load_target_and_commit",
+          "wall_ms": 581.375,
+          "cpu_usec": 684158,
+          "memory_current_bytes": 311746560,
+          "memory_peak_bytes": 311975936
+        },
+        {
+          "name": "target_repeated_evaluation",
+          "wall_ms": 3212.526,
+          "cpu_usec": 4349284,
+          "memory_current_bytes": 404590592,
+          "memory_peak_bytes": 419786752
+        },
+        {
+          "name": "layout_invariance",
+          "wall_ms": 444.35,
+          "cpu_usec": 581756,
+          "memory_current_bytes": 433033216,
+          "memory_peak_bytes": 446373888
+        },
+        {
+          "name": "over_limit_flows",
+          "wall_ms": 159.669,
+          "cpu_usec": 266186,
+          "memory_current_bytes": 437772288,
+          "memory_peak_bytes": 446373888
+        },
+        {
+          "name": "dense_result_budget",
+          "wall_ms": 665.148,
+          "cpu_usec": 864347,
+          "memory_current_bytes": 517582848,
+          "memory_peak_bytes": 568606720
+        },
+        {
+          "name": "single_flight_saturation",
+          "wall_ms": 339.704,
+          "cpu_usec": 526526,
+          "memory_current_bytes": 510832640,
+          "memory_peak_bytes": 568606720
+        },
+        {
+          "name": "real_worker_cancellation",
+          "wall_ms": 68.661,
+          "cpu_usec": 93623,
+          "memory_current_bytes": 512057344,
+          "memory_peak_bytes": 568606720
+        },
+        {
+          "name": "nonresponsive_worker_deadline",
+          "wall_ms": 5075.377,
+          "cpu_usec": 322440,
+          "memory_current_bytes": 479293440,
+          "memory_peak_bytes": 568606720
+        },
+        {
+          "name": "retry_after_interruptions",
+          "wall_ms": 334.357,
+          "cpu_usec": 391026,
+          "memory_current_bytes": 485593088,
+          "memory_peak_bytes": 568606720
+        },
+        {
+          "name": "close_browser",
+          "wall_ms": 49.772,
+          "cpu_usec": 83594,
+          "memory_current_bytes": 126517248,
+          "memory_peak_bytes": 568606720
+        },
+        {
+          "name": "fresh_browser_process_recovery",
+          "wall_ms": 1180.836,
+          "cpu_usec": 1812863,
+          "memory_current_bytes": 349732864,
+          "memory_peak_bytes": 568606720
+        }
+      ],
+      "limitations": [
+        "CPU quota and memory cgroup are actual enforced limits, not exclusive physical hardware; profile and build disk sizes are file bytes, free disk is capacity not quota.",
+        "RSS is sampled sum across processes, may double-count shared pages; cgroup memory peak includes cache.",
+        "Ten wall-clock UI samples include automation overhead; not statistical guarantee or exhaustive worst-case.",
+        "Chromium/Linux only; dense risk workload may be rejected within existing limits."
+      ],
+      "core_ready": false
+    }
+  ],
+  "artifact": {
+    "id": 15691786264,
+    "name": "runtime-1754728053c60f091e636fa3fd0bd9fa405fad74-47048207023-1",
+    "digest": "sha256:161a7ff0473c0e8d7a59db0f2f1d31a716febfb2ceac1960fa1faa704eba5d9a"
+  },
+  "scope": "C28 measured local workload"
 }

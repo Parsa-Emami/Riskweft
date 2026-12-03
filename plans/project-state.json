@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "b33ded43a0b146b9581bea36b2f333bd624325a6",
+  "reviewed_commit": "1754728053c60f091e636fa3fd0bd9fa405fad74",
   "readiness": "WEB_FOUNDATION",
   "core_ready": false,
   "implemented": [
@@ -38,11 +38,12 @@
     "verified C24 immutable revision restore and confirmed atomic project-scoped deletion with session fencing and native recovery",
     "verified C25 integrity-pinned offline shell, safe waiting upgrade, offline evaluation/commit/recovery and CR-05",
     "verified C26 detached portable draft recovery across locked Chromium and Firefox",
-    "verified C27 supported-profile negative UAT, scoped cancellation and static routing hardening"
+    "verified C27 supported-profile negative UAT, scoped cancellation and static routing hardening",
+    "verified C28 constrained measured workload, overload and interruption recovery; measured P95 360.834 ms for synthetic mixed 200/500/200 workload"
   ],
-  "engine": "Verified C27 security UAT; C28 measured workload next",
-  "next_task": "C28",
+  "engine": "Verified C28 resource envelope and bounded overload; C29 next",
+  "next_task": "C29",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C27_SECURITY_UAT_VERIFIED"
+  "local_engine_status": "C28_MEASURED_PERFORMANCE_VERIFIED"
 }

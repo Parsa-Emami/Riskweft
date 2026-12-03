@@ -249,10 +249,13 @@
     },
     {
       "id": "C28",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Deterministic workload recipes, bounded actual browser benchmark and Linux cgroup target runner wired into runtime; exact-source measured evidence pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C28.json",
+        "docs/evidence/performance.json"
+      ],
+      "source_identity": "sha256:d068a5dee2a4e9398699cf01512a7ea2f13c1b42ccc73d51584d28923c8b45a9",
+      "notes": "Exact tested merge 1754728; 453 runtime tests and five successful workflows; measured target 200/500/200 mixed workload under enforced 2 CPU/4 GiB/zero swap, ten samples P95 360.834 ms; dense overload rejected, restart unchanged."
     },
     {
       "id": "C29",
