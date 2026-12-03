@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "license": "Apache-2.0",
+  "cases": {
+    "corrupt_cache": 503,
+    "missing_provider": "OFFLINE_UNAVAILABLE",
+    "failed_upgrade": "retain_active_version",
+    "api": "never_cached"
+  }
+}

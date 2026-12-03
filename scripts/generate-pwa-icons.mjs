@@ -1,0 +1,5 @@
+import {deflateSync} from 'node:zlib';
+import {writeFile} from 'node:fs/promises';
+function crc(b){let c=0xffffffff;for(const byte of b){c^=byte;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+function chunk(name,data){const t=Buffer.from(name),size=Buffer.alloc(4),sum=Buffer.alloc(4);size.writeUInt32BE(data.length);sum.writeUInt32BE(crc(Buffer.concat([t,data])));return Buffer.concat([size,t,data,sum]);}
+for(const n of [192,512]){const h=Buffer.alloc(13);h.writeUInt32BE(n);h.writeUInt32BE(n,4);h[8]=8;h[9]=2;const rows=Buffer.alloc(n*(n*3+1));for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n,v=y/n,mark=(u>.24&&u<.38&&v>.22&&v<.78)||(u>=.38&&u<.68&&v>.22&&v<.34)||(u>=.38&&u<.68&&v>.45&&v<.57)||(u>.56&&u<.7&&v>.3&&v<.49)||(v>.53&&v<.79&&Math.abs(u-(.38+(v-.53)*1.2))<.07);const p=y*(n*3+1)+1+3*x;rows[p]=mark?94:10;rows[p+1]=mark?234:15;rows[p+2]=mark?212:25;}await writeFile('dist/web/icon-'+n+'.png',Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',h),chunk('IDAT',deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]));}

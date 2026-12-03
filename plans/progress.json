@@ -222,10 +222,10 @@
     },
     {
       "id": "C25",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Opt-in pinned shell installation, safe update, offline editor and five browser integration tests implemented; exact-source CI and mandatory CR-05 pending."
     },
     {
       "id": "C26",
