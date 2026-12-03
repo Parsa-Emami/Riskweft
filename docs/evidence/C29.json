@@ -5,7 +5,7 @@
   "scope": "Separate shell liveness/readiness, real browser worker, SHA-256, native scoped storage read integrity and quota; bounded redacted local diagnostics.",
   "passed": true,
   "base_commit": "9ede0e15e2fbf0594c79636b241bc8539d3ce200",
-  "verified_git_commit": "8dddf88445754247bf2e37a72e9c422c4f16b9b9",
+  "verified_git_commit": "9df6fa09d5fc19d23df5a5bc46f2484151073031",
   "verified_git_tree": "bd6e6931bd3fa91fb6a2985b81f9cd6c544791e7",
   "merged_git_commit": "9df6fa09d5fc19d23df5a5bc46f2484151073031",
   "source_identity": "sha256:f1228e249cb793ea617f3d03701399d640c8936abb3c4d62ba0f43c3f0c20fae",
@@ -616,6 +616,12 @@
         "status": "resolved",
         "description": "Occupied-port regression from redaction",
         "resolution": "a71bbf2 retains allowlisted EADDRINUSE without raw error; corrected web CI passed."
+      },
+      {
+        "id": "C29-02",
+        "status": "resolved",
+        "description": "Ephemeral PR merge commit not reachable in main clone; prerequisite validation failed.",
+        "resolution": "Bind durable verified_git_commit to actual merged commit 9df6fa0 with identical tested tree. Preserve ephemeral tested SHA separately. Corrected metadata CI pending."
       }
     ]
   },
@@ -627,5 +633,6 @@
   ],
   "rollback_or_recovery_observation": "Isolated native history snapshot stayed unchanged during diagnostics, offline/provider fault and fresh page; engine restarted and synthetic corrupt history was detected without repair or overwrite.",
   "core_ready": false,
-  "market_validation": "UNVALIDATED"
+  "market_validation": "UNVALIDATED",
+  "tested_pr_merge_commit": "8dddf88445754247bf2e37a72e9c422c4f16b9b9"
 }

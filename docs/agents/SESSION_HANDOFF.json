@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-03",
-  "base_commit": "d190b84ab20fd5e8031e4b58903099e49ea4d7c2",
-  "scope": "C30 initial detached history transport",
+  "base_commit": "46d4ee966108d0c0e9a1a5f38f1df6fd21cef9aa",
+  "scope": "C30 initial detached history transport, synchronized with durable C29 evidence",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -34,7 +34,33 @@
     "C28",
     "C29"
   ],
-  "commands": [],
+  "commands": [
+    {
+      "command": "contracts",
+      "exit_code": 0,
+      "run_id": 47052826764
+    },
+    {
+      "command": "plan-consistency",
+      "exit_code": 0,
+      "run_id": 47052826772
+    },
+    {
+      "command": "control-plane",
+      "exit_code": 0,
+      "run_id": 47052826731
+    },
+    {
+      "command": "runtime-engine",
+      "exit_code": 0,
+      "run_id": 47052826781
+    },
+    {
+      "command": "web-foundation",
+      "exit_code": 0,
+      "run_id": 47052826818
+    }
+  ],
   "changed_paths": [
     "packages/domain/src/history-bundle.ts",
     "packages/domain/tests/history-bundle.test.ts",
@@ -50,8 +76,8 @@
   ],
   "next_task": "C30",
   "core_ready": false,
-  "candidate_source": null,
-  "verified_git_commit": "8dddf88445754247bf2e37a72e9c422c4f16b9b9",
+  "candidate_source": "a71bbf20c01b50fca56fb6da56618abbb65409db",
+  "verified_git_commit": "9df6fa09d5fc19d23df5a5bc46f2484151073031",
   "verified_git_tree": "bd6e6931bd3fa91fb6a2985b81f9cd6c544791e7",
   "source_identity": "sha256:f1228e249cb793ea617f3d03701399d640c8936abb3c4d62ba0f43c3f0c20fae"
 }
