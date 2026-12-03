@@ -1,0 +1,8 @@
+import {expect,type Page} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+export const fixture=JSON.parse(readFileSync('tests/fixtures/riskweft/C25/positive.json','utf8'));
+export const panel=(p:Page)=>p.getByRole('region',{name:'Offline application',exact:true}),status=(p:Page)=>p.getByTestId('offline-status'),local=(p:Page)=>p.getByRole('region',{name:'Local storage',exact:true}),draft=(p:Page)=>p.getByLabel('Bootstrap architecture revision JSON');
+export async function install(p:Page){await panel(p).getByRole('button',{name:'Enable offline shell'}).click();await expect(status(p)).toContainText('Offline shell ready',{timeout:35000});await expect.poll(()=>p.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);}
+export async function enableStorage(p:Page){await local(p).getByRole('button',{name:'Enable local demo storage'}).click();await expect(local(p).getByRole('button',{name:'Commit revision locally'})).toBeEnabled();}
+export async function save(p:Page,model:unknown,n:number){await draft(p).fill(JSON.stringify(model));await local(p).getByRole('button',{name:'Commit revision locally'}).click();await expect(p.getByTestId('storage-generation')).toHaveText(String(n));}
+export async function snapshot(p:Page){return p.evaluate(()=>new Promise<{keys:any[];values:any[]}>((resolve,reject)=>{const open=indexedDB.open('riskweft-local-c05',1);open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction('workspace'),s=tx.objectStore('workspace'),keys=s.getAllKeys(),values=s.getAll();tx.oncomplete=()=>{db.close();resolve({keys:keys.result,values:values.result});};tx.onabort=()=>{db.close();reject(tx.error);};};}));}

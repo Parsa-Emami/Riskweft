@@ -38,7 +38,7 @@ export function createWebServer({ root, config, projectId }) {
     if (path === '/api' || path.startsWith('/api/')) { send(503, '{"error":"server_engine_not_enabled"}'); return; }
     if (path === '/runtime-config.json') { send(200, JSON.stringify(valid)); return; }
     const asset = path.startsWith('/assets/');
-    if (!(asset || ['/', '/index.html', '/icon.svg', '/manifest.webmanifest', '/robots.txt'].includes(path))) { send(404, '{"error":"not_found"}'); return; }
+    if (!(asset || ['/', '/index.html', '/icon.svg', '/manifest.webmanifest', '/robots.txt', '/sw.js', '/icon-192.png', '/icon-512.png'].includes(path))) { send(404, '{"error":"not_found"}'); return; }
     try {
       const filename = await realpath(resolve(publicRoot, '.' + (path === '/' ? '/index.html' : path)));
       if (!within(filename) || !(await stat(filename)).isFile()) { send(404, '{"error":"not_found"}'); return; }
