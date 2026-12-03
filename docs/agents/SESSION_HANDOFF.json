@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-03",
   "base_commit": "901b8e6419af295d2d8f9dd642c3b33efa1901ce",
-  "scope": "C23 verified; C24 candidate implemented; exact-source CI pending",
+  "scope": "C24 corrected selector regression and stale controls-session test; CI pending",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -30,12 +30,17 @@
   ],
   "commands": [
     {
-      "command": "C23 accepted runtime",
-      "exit_code": 0,
-      "run_id": 47040344455
+      "command": "Previous C24 runtime",
+      "exit_code": 1,
+      "run_id": 47041376511
     },
     {
-      "command": "C24 exact-source tests",
+      "command": "Previous C24 web",
+      "exit_code": 1,
+      "run_id": 47041376446
+    },
+    {
+      "command": "Corrected C24 exact-source tests",
       "exit_code": null
     }
   ],
@@ -100,7 +105,7 @@
     "packages/domain/tests/history.test.ts"
   ],
   "blockers": [
-    "C24 runtime and browser acceptance pending; no live user data deleted."
+    "All corrected C24 gates must pass before C25 implementation."
   ],
   "next_task": "C24",
   "core_ready": false,
