@@ -25,7 +25,19 @@ sw.addEventListener('activate',event=>{event.waitUntil((async()=>{
  for(const cache of await caches.keys())if(cache.startsWith(prefix)&&cache!==name)await caches.delete(cache);
  await sw.clients.claim();
 })());});
-sw.addEventListener('message',event=>{if(event.data==='RISKWEFT_SHELL_STATUS'&&event.ports[0])event.ports[0].postMessage({version:SHELL.version,kind:'riskweft-shell'});});
+async function inventory(repair:boolean){
+ const cache=await caches.open(name);
+ for(const path of allowed){
+  try{const response=await cache.match(key(path));if(!response)throw Error('Missing');await check(path,response);continue;}catch{}
+  if(!repair)return false;
+  try{const response=await fetch(key(path),{cache:'no-store',credentials:'omit',redirect:'error'});await check(path,response);await cache.put(key(path),response);}catch{return false;}
+ }
+ return true;
+}
+sw.addEventListener('message',event=>{
+ if(!['RISKWEFT_SHELL_STATUS','RISKWEFT_SHELL_REPAIR'].includes(event.data)||!event.ports[0])return;
+ event.waitUntil((async()=>{let ready=false;try{ready=await inventory(event.data==='RISKWEFT_SHELL_REPAIR');}catch{}event.ports[0].postMessage({version:SHELL.version,kind:'riskweft-shell',ready});})());
+});
 sw.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==sw.location.origin||url.search||request.headers.has('range')||request.headers.has('authorization'))return;
