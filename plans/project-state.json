@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "8bc6715f9e849eca667337e79515585a965515de",
+  "reviewed_commit": "f5aae32c938e8a761d729ac5394cdf2d3e18ec72",
   "readiness": "LOCAL_USABLE",
   "core_ready": true,
   "implemented": [
@@ -45,11 +45,12 @@
     "verified C31 complete reproducible runtime/source archives, CycloneDX inventory, exact distributed notices, checksums, unsigned provenance and atomic local artifact publication/recovery",
     "verified C32 local loopback listener and host/origin/cache boundaries, native browser origin isolation and listener/offline recovery, optional private TLS ingress recipes without server engine admission",
     "verified C33 full keyboard/table reference workflow at 360/1440 CSS pixels, native failure recovery and actual previous C32 source-generated data/report/archive compatibility",
-    "verified C34 public local install/usage, contribution, licenses, privacy, recovery, support and owner-confirmed private reporting"
+    "verified C34 public local install/usage, contribution, licenses, privacy, recovery, support and owner-confirmed private reporting",
+    "verified C35 actual signed package verification against independently supplied Ed25519 trust policy, C34-to-current native upgrade, compatible reader rollback preserving newer revision/review state and mandatory CR-07 internal cumulative review"
   ],
-  "engine": "C34 local OSS documentation and support verified; C35 next",
-  "next_task": "C35",
+  "engine": "C35 signed distribution and data-safe upgrades verified; C36 next",
+  "next_task": "C36",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C34_OSS_GUIDES_VERIFIED"
+  "local_engine_status": "C35_SIGNED_DISTRIBUTION_VERIFIED"
 }

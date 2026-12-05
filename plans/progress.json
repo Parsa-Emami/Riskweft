@@ -313,10 +313,12 @@
     },
     {
       "id": "C35",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C35.json"
+      ],
+      "source_identity": "sha256:ba1733796e49872081a6fe0aacb114124426451e72db527907806fde9fa98491",
+      "notes": "Verified C35 implementation merge f5aae32 exact CI-tested fb23b2e tree; 5 workflows, 469 cumulative tests plus actual signed release and data-safe upgrade/rollback; CR-07 internal review, no unresolved high/critical findings in reviewed scope. Synthetic signer only; C36 next."
     },
     {
       "id": "C36",
