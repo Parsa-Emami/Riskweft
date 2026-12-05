@@ -1,6 +1,9 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,chromium,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {bundle,local,review,rules,draft,enable,save,snapshot,download,inspect,accepted} from '../../apps/web/tests/portable.spec';
 import {history,selectRestore} from '../../apps/web/tests/history.spec';
 
@@ -113,6 +116,8 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     await inspectArchive(Buffer.from(JSON.stringify(changed)),'');
     await expect(target.getByTestId('project-archive-status')).toContainText('INTEGRITY_MISMATCH');
     expect(await snapshot(target)).toEqual(empty);
+    const forgedDiff=JSON.parse(archiveBytes.toString()),diffPayload=JSON.parse(forgedDiff.payload);diffPayload.diffText='[]';forgedDiff.payload=JSON.stringify(diffPayload);forgedDiff.integrity.digest=createHash('sha256').update(forgedDiff.integrity.algorithm+'\n'+forgedDiff.payload).digest('hex');
+    await inspectArchive(Buffer.from(JSON.stringify(forgedDiff)),'');await expect(target.getByTestId('project-archive-status')).toContainText('INTEGRITY_MISMATCH');expect(await snapshot(target)).toEqual(empty);
     await accepted(target,bytes);
     await expect(target.getByTestId('bundle-semantic-digest')).toHaveText(hash);
     await expect(target.getByTestId('bundle-counts')).toContainText('1 retained review decisions');
@@ -128,9 +133,11 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     // Detached review declarations are not imported local authority.
     await expect(reopened.getByTestId('review-sequence')).toHaveText('0');
   }finally{await fresh.close();}
-  const restoredContext=await browser.newContext({acceptDownloads:true});
+  const profile=await mkdtemp(join(tmpdir(),'riskweft-c30-'));
+  const options={headless:true,acceptDownloads:true,...(process.env.WEB_TEST_CHROMIUM?{executablePath:process.env.WEB_TEST_CHROMIUM,args:['--no-sandbox']}:{})};
+  let restoredContext=await chromium.launchPersistentContext(profile,options);
   try{
-    const target=await restoredContext.newPage();await target.goto('/');
+    const target=await restoredContext.newPage();await target.goto('http://127.0.0.1:4173/');
     const archivePanel=target.getByRole('region',{name:'Portable project archive',exact:true});
     async function inspectArchive(){
       await archivePanel.getByLabel('Project archive file').setInputFiles({name:'archive.json',mimeType:'application/json',buffer:archiveBytes});
@@ -141,6 +148,14 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     const restoreButton=archivePanel.getByRole('button',{name:'Restore archive into empty local history'});
     await expect(restoreButton).toBeDisabled();
     await archivePanel.getByLabel('Restore confirmation').fill('RESTORE project-c03');
+    const empty=await snapshot(target);
+    await target.evaluate(()=>Object.defineProperty(navigator.storage,'estimate',{configurable:true,value:async()=>({usage:100,quota:100})}));
+    await restoreButton.click();await expect(target.getByTestId('project-archive-status')).toContainText('QUOTA_EXCEEDED');
+    expect(await snapshot(target)).toEqual(empty);
+    await target.evaluate(()=>Reflect.deleteProperty(navigator.storage,'estimate'));
+    await target.evaluate(()=>{const native=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(value,key){const req=native.call(this,value,key);if(Array.isArray(key)&&key[2]==='restored-archive-v1'){IDBObjectStore.prototype.put=native;req.addEventListener('success',()=>this.transaction.abort(),{once:true});}return req;};});
+    await restoreButton.click();await expect(target.getByTestId('project-archive-status')).toContainText('INTERRUPTED');
+    expect(await snapshot(target)).toEqual(empty);
     await restoreButton.click();
     await expect(target.getByTestId('project-archive-status')).toContainText('Restored 3 revisions');
     await enable(target);
@@ -159,17 +174,20 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     await restoreButton.click();
     await expect(target.getByTestId('project-archive-status')).toContainText('STALE_GENERATION');
     expect(await snapshot(target)).toEqual(restored);
-    await target.close();
-    const restarted=await restoredContext.newPage();await restarted.goto('/');await enable(restarted);
+    await restoredContext.close();
+    restoredContext=await chromium.launchPersistentContext(profile,options);
+    const restarted=await restoredContext.newPage();await restarted.goto('http://127.0.0.1:4173/');await enable(restarted);
     expect(await snapshot(restarted)).toEqual(restored);
     expect(await compare(restarted)).toBe(diff);
     await expect(restarted.getByTestId('review-sequence')).toHaveText('0');
     const detached=restarted.getByRole('region',{name:'Portable project archive',exact:true});
-    await detached.getByLabel('Project archive file').setInputFiles({name:'archive.json',mimeType:'application/json',buffer:archiveBytes});
-    await detached.getByRole('button',{name:'Inspect project archive'}).click();
+    await detached.getByRole('button',{name:'Load saved project archive'}).click();
     await expect(restarted.getByTestId('project-archive-counts')).toHaveText('3 retained revisions · 2 semantic comparisons · 1 retained review decisions');
+    await expect(restarted.getByTestId('project-archive-digest')).toHaveText(archiveDigest);
+    await detached.getByText('Retained review declarations',{exact:true}).click();
+    await expect(detached).toContainText(f.rationale);
     expect(await snapshot(restarted)).toEqual(restored);
-  }finally{await restoredContext.close();}
+  }finally{await restoredContext.close();await rm(profile,{recursive:true,force:true});}
   expect(await snapshot(page)).toEqual(before);
   await page.close();
   const next=await context.newPage();await next.goto('/');await enable(next);
