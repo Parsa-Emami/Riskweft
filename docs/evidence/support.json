@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "commit_id": "C34",
+  "passed": false,
+  "scope": "Public local install/usage, recovery, contribution, licenses, support and private reporting",
+  "public_repository": true,
+  "public_issue_tracker": true,
+  "private_reporting": {
+    "confirmed": true,
+    "confirmation_method": "repository owner attestation in conversation",
+    "confirmed_date": "2026-12-05",
+    "settings_url": "https://github.com/Parsa-Emami/Riskweft/settings/security_analysis",
+    "intended_url": "https://github.com/Parsa-Emami/Riskweft/security/advisories/new",
+    "record_url": "https://github.com/Parsa-Emami/Riskweft/pull/35#issuecomment-7434846794",
+    "independent_api_verification": false,
+    "test_report_submitted": false,
+    "observed": "Owner explicitly confirmed enabled setting. Connector cannot independently read this endpoint; no test report was sent."
+  },
+  "pending": [
+    "Fresh exact-source CI on the reconciled branch incorporating PR #37 and owner confirmation; implementation merge and final source-bound acceptance metadata."
+  ],
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git rev-parse HEAD^{tree}",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "prerequisites.json"
+    },
+    {
+      "command": "node scripts/roadmap.mjs validate",
+      "exit_code": 0,
+      "artifact": "plan.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs",
+      "exit_code": 0,
+      "artifact": "resources.json"
+    },
+    {
+      "command": "git ls-files -z",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/benchmark.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_benchmark.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/bootstrap.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_bootstrap.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/diagnostics.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_diagnostics.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/security.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_security.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/domain-contracts.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_domain-contracts.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-discovery.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-discovery.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/user-guide.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_user-guide.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/conflicts.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_conflicts.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/controls.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_controls.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diagram.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diagram.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diff.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diff.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/editor.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_editor.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/hash.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_hash.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/history.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_history.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/import.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_import.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/model.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_model.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/portable.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_portable.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/provenance.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_provenance.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/replay.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_replay.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/report.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_report.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/revisions.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_revisions.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/roundtrip.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_roundtrip.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/rules.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_rules.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/storage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_storage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/stride.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_stride.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/table.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_table.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/triage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/bundle.spec.ts tests/browser/canvas.spec.ts tests/browser/clone-to-value.spec.ts tests/browser/conflicts.spec.ts tests/browser/controls.spec.ts tests/browser/diagnostics.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/full-workflow-accessibility.spec.ts tests/browser/hash.spec.ts tests/browser/history.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/network-boundaries.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts tests/browser/provenance.spec.ts tests/browser/report.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/security.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/user-guide.spec.ts tests/browser/workspace.spec.ts",
+      "exit_code": 0,
+      "artifact": "browser.json"
+    },
+    {
+      "command": "npm run test:clone -- --engine --c30",
+      "exit_code": 0,
+      "artifact": "clone.log"
+    },
+    {
+      "command": "bash scripts/benchmark-target.sh",
+      "exit_code": 0,
+      "artifact": "performance.json"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run_id": 47497818548
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "run_id": 47497818548
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "run_id": 47497818544
+    }
+  ],
+  "technical_tests_passed": true,
+  "tested_pr_merge_commit": "91e95f06fccb8fcdd36c4e18f3fb60ad5ea407d3",
+  "tested_git_tree": "0380e943a73cb67c59ae40831c069ebbcf53ecd1",
+  "candidate_head": "da23f4867924d8b0155def0aad338f444458ef35",
+  "source_identity": "sha256:25b9f7c42382c5409290198ce05e43100e812e0a63dc62b40387f706448c7ee2",
+  "observations": [
+    {
+      "scope": "C34 automated public guide walkthrough",
+      "passed": true,
+      "guide_sha256": "8686b45541d614ceb36dc1caa8ea8808ca66fd0098b1027bbf659eedeaa9d028",
+      "fixture_sha256": {
+        "tests/fixtures/riskweft/C34/positive.json": "fdb6d4ea4a3f0d4d3a4fdca556644f6f0dce0b54a757179a56bbd7b21f519fe1",
+        "tests/fixtures/riskweft/C34/negative.json": "69337f4097d1d06fa75001053fb41ca1595508f8ed1a3436fc39b064bda5d455",
+        "tests/fixtures/riskweft/C34/model.json": "5166f40099ac9a6b3ad6aab8fe662b5e54f4795e5d50dc2053d37376e67ed8d1",
+        "tests/fixtures/riskweft/C34/rule-pack.json": "801926a4e48c13875a159edc70cb1e9b12df303d0c9696553ac38c505c1e719e",
+        "tests/fixtures/riskweft/C34/README.md": "8bd51d5c4be1e2367be33e441681607aa271fa8fb007b7f790ade5c60b8b7863"
+      },
+      "viewport": 360,
+      "generations": 4,
+      "portable_restore": true,
+      "keyboard": true
+    },
+    {
+      "scope": "C34 guide negative states",
+      "passed": true,
+      "fixture_sha256": {
+        "tests/fixtures/riskweft/C34/positive.json": "fdb6d4ea4a3f0d4d3a4fdca556644f6f0dce0b54a757179a56bbd7b21f519fe1",
+        "tests/fixtures/riskweft/C34/negative.json": "69337f4097d1d06fa75001053fb41ca1595508f8ed1a3436fc39b064bda5d455",
+        "tests/fixtures/riskweft/C34/model.json": "5166f40099ac9a6b3ad6aab8fe662b5e54f4795e5d50dc2053d37376e67ed8d1",
+        "tests/fixtures/riskweft/C34/rule-pack.json": "801926a4e48c13875a159edc70cb1e9b12df303d0c9696553ac38c505c1e719e",
+        "tests/fixtures/riskweft/C34/README.md": "8bd51d5c4be1e2367be33e441681607aa271fa8fb007b7f790ade5c60b8b7863"
+      },
+      "inert": true,
+      "empty": true,
+      "invalid": true,
+      "cancelled": true,
+      "provider_unavailable": true,
+      "engine_stopped": true,
+      "accepted_preserved": true
+    }
+  ],
+  "evidence": "docs/evidence/C34.json",
+  "limitations": [
+    "Private reporting setting confirmed by owner, not independently observed through API; no test report submitted.",
+    "Technical evidence below is from da23f48 before PR #37 reconciliation and reporting-policy changes; fresh checks required.",
+    "Automated clean-profile guide walkthrough on locked Chromium/Linux, not independent human UAT or physical phone certification."
+  ],
+  "dependency_acceptance": {
+    "commit": "360a2d3ca3b33c4400cf1e5e68d3a29d074ca223",
+    "phase": "C33",
+    "status": "verified",
+    "evidence": "docs/evidence/C33.json"
+  }
+}

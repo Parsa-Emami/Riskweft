@@ -1,17 +1,12 @@
 # RiskWeft
 
-[![Runtime engine](https://github.com/Parsa-Emami/Riskweft/actions/workflows/runtime.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/runtime.yml?query=branch%3Amain) · [Engine test guide](docs/engineering/ENGINE_TESTS.md)
+[![Runtime engine](https://github.com/Parsa-Emami/Riskweft/actions/workflows/runtime.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/runtime.yml?query=branch%3Amain) [![Contracts](https://github.com/Parsa-Emami/Riskweft/actions/workflows/contracts.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/contracts.yml?query=branch%3Amain) [![Plan](https://github.com/Parsa-Emami/Riskweft/actions/workflows/plan.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/plan.yml?query=branch%3Amain) [![Web](https://github.com/Parsa-Emami/Riskweft/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/web.yml?query=branch%3Amain)
 
-[![Source](https://github.com/Parsa-Emami/Riskweft/actions/workflows/contracts.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/contracts.yml?query=branch%3Amain) [![Plan](https://github.com/Parsa-Emami/Riskweft/actions/workflows/plan.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/plan.yml?query=branch%3Amain) [![Web](https://github.com/Parsa-Emami/Riskweft/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/web.yml?query=branch%3Amain) [![API](https://github.com/Parsa-Emami/Riskweft/actions/workflows/backend.yml/badge.svg?branch=main)](https://github.com/Parsa-Emami/Riskweft/actions/workflows/backend.yml?query=branch%3Amain)
+RiskWeft is an Apache-2.0 browser-local architecture and threat-modeling workspace. Model components, flows and trust boundaries, evaluate a declarative rule pack, inspect evidence and record local review decisions, compare immutable revisions, and export or restore portable reports and project archives. The default profile is **local-demo**, for synthetic data and evaluation, not a private multi-user vault or a vulnerability scanner.
 
-[CI source integrity and dependency updates](docs/engineering/CI_SOURCE_INTEGRITY.md)
+## Quick start
 
-
-Open-source local-first web application under [Apache-2.0](LICENSE). **Current evidence: C30 records a clean-clone local threat-modeling workflow with explained findings, review, semantic diff, portable archive, clean-profile import, native restore and restart. C32 records local network-boundary checks.** These are repository-owned test records, not a published v1 or independent security audit.
-
-## Clone and run the current workspace
-
-Prerequisites: Git and Node 24.19+ within Node 24 (npm included).
+Use Linux x86_64 (glibc), Git and Node 24.19.0 with npm 11.17.0 for the pinned reference profile. Setup may download open-source dependencies; no paid account, cloud, database, public domain or provider daemon is required.
 
 ```sh
 git clone https://github.com/Parsa-Emami/Riskweft.git
@@ -20,15 +15,22 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Model a synthetic architecture, evaluate the selected rule pack, inspect explained findings, review them, save revisions, compare semantic changes and export a portable archive. Start with the documented [C30 scenario](tests/scenarios/clone-to-value.json) and [C30 evidence](docs/evidence/C30.json). The local browser uses Web Workers, IndexedDB and Web Crypto; do not use confidential production data merely because a test passed. [Architecture editor](docs/architecture/EDITOR.md) · [Clone guide](docs/engineering/CLONE_TO_RUN.md) · [Threat model](docs/security/THREAT_MODEL.md).
+Open http://127.0.0.1:4173. Follow the [step-by-step user guide](docs/release/USER_GUIDE.md) with repository-owned synthetic inputs. Stop with Ctrl+C. Keep the same origin for stored data. See [clone and run](docs/engineering/CLONE_TO_RUN.md), [deployment boundaries](infra/deployment.md) and [reproducible artifacts](docs/release/ARTIFACTS.md).
 
-## Full product endpoint
+## What the local core provides
 
-Open synthetic model -> add boundary -> evaluate -> inspect explained threat -> edit flow -> semantic diff -> export -> import on clean browser.
+- Typed browser-local engine and independent evaluation Workers, bounded validation and rule compilation, explained findings and review history.
+- Native keyboard/table editor and SVG projection; layout changes do not change semantic identity. Draft edits/imports are not accepted writes.
+- Explicit IndexedDB commit and retained immutable revision history, semantic comparison, read-only detached reports, archive restoration into empty storage, and offline shell.
+- Local build and reproducible source/runtime archives with SBOM and notices; unsigned hashes are integrity checks, not authenticated publisher signatures.
 
-[C30 evidence](docs/evidence/C30.json) records a tested local workflow, including restart/restore. [C32 evidence](docs/evidence/C32.json) records network-boundary tests. [C40](plans/commits/C40.md) remains the public v1 acceptance gate. See [runtime resources](ops/runtime-requirements.json).
+C30 established the first locally usable reference workflow. C31 established reproducible local packaging and C32 local network boundaries. C33 records keyboard/table accessibility and prior-milestone compatibility on the locked Chromium profile. See [C30 evidence](docs/evidence/C30.json), [C32 evidence](docs/evidence/C32.json), [C33 evidence](docs/evidence/C33.json), [reference scenario](tests/scenarios/clone-to-value.json), [threat model](docs/security/THREAT_MODEL.md) and [runtime resources](ops/runtime-requirements.json). Check [current verified progress](plans/progress.json), not the existence of a plan or badge, for later acceptance. C40 is the published OSS v1 gate; there is no claim of an official supported release, production security, WCAG certification or market validation.
 
-## Implement the next commit
+## Help and development
+
+Independent evaluations are welcome using the [synthetic evaluation issue template](https://github.com/Parsa-Emami/Riskweft/issues/new?template=independent-evaluation.yml). Repository-owned CI is not an independent security audit. Do not include sensitive data or undisclosed vulnerabilities.
+
+[User guide](docs/release/USER_GUIDE.md) · [Open-source contract](OPEN_SOURCE.md) · [Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Engine tests](docs/engineering/ENGINE_TESTS.md) · [CI integrity](docs/engineering/CI_SOURCE_INTEGRITY.md).
 
 ```sh
 npm run plan -- status
@@ -37,20 +39,4 @@ npm run plan -- show C30
 npm run check
 ```
 
-Each [work card](plans/COMMIT_ROADMAP.md) specifies paths, actions, resources, fixtures, acceptance, negative tests, command availability and rollback. [AGENTS.md](AGENTS.md) and [execution contract](docs/agents/EXECUTION_CONTRACT.md) let an agent resume from this repository alone. [فارسی](docs/ROADMAP_FA.md).
-
-[Open-source contract](OPEN_SOURCE.md) · [Contributing](CONTRIBUTING.md) · [Third-party inventory](THIRD_PARTY_NOTICES.md) · [Definition of done](docs/release/DEFINITION_OF_DONE.md) · [Security](SECURITY.md). No DB schema, migration, .env or Dockerfile changes are authorized.
-
-C12 adds a canonical SVG architecture diagram with draft-only layout editing, pan/zoom and shared selection. See [canvas architecture](docs/architecture/CANVAS.md). Layout is not part of accepted semantic history.
-
-C13 adds native accessible entity tables, keyboard-only editing and trust boundary commands. See [accessible editor](docs/architecture/ACCESSIBLE_EDITOR.md). No automatic accepted history changes.
-
-C14 adds the bounded declarative rule compiler, local Worker and explicit draft digest attachment. See [rule compiler](docs/architecture/RULE_COMPILER.md). Compilation is not threat evaluation.
-
-C15 adds eight contextual STRIDE rules and a single-flow preview, with explicit pack binding and explanations. See [STRIDE architecture](docs/architecture/STRIDE.md). Full architecture evaluation remains C16.
-
-C16 evaluates every data flow against the selected compiled pack in separate primary and verifier Workers. Stable finding IDs and report digest, complete-only results, bounded pagination, cancellation and stale draft fencing are documented in [evaluation architecture](docs/architecture/EVALUATION.md).
-
-C17 adds structured threat evidence, stable mitigation identity and source-recomputed provenance in both evaluation Workers. See [Threat provenance](docs/architecture/THREAT_PROVENANCE.md).
-
-C18 adds evidence-bound local threat triage, explicit reopen, stale/inactive distinction and atomic review history. See [Threat triage](docs/architecture/THREAT_TRIAGE.md).
+Use the [commit roadmap](plans/COMMIT_ROADMAP.md), [agent entry point](AGENTS.md) and [execution contract](docs/agents/EXECUTION_CONTRACT.md) for development. No protected DB schema, migration, .env or Dockerfile changes. License: [Apache-2.0](LICENSE). Contributions require [DCO sign-off](DCO.md).
