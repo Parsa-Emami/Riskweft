@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "commit_id": "C32",
+  "scope": "Local loopback/origin/cache and optional private TLS ingress",
+  "passed": false,
+  "core_ready": true,
+  "public_domain_required": false,
+  "public_deployment_claimed": false,
+  "verified_hosting": false,
+  "commands": [],
+  "pending": [
+    "Exact-source real HTTP, native browser origin/cache/restart, C31 release regression and full CI evidence; C31 acceptance merge prerequisite."
+  ]
+}

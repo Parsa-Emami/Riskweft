@@ -33,6 +33,8 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium firefox
       - name: Execute real engine, contracts and provider integration
         run: npm run test:runtime
+      - name: Verify C32 real HTTP network and launch boundaries
+        run: node --test tests/web/network-boundaries.test.mjs
       - name: Verify reproducible complete release and native recovery
         run: npm run test:release
       - name: Upload source-bound runtime reports
