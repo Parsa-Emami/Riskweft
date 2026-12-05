@@ -1,0 +1,17 @@
+{
+  "planning_template": false,
+  "commit_id": "C36",
+  "requirement": "N36",
+  "passed": false,
+  "scope": "Separate fresh CI runner and actual clean transport clone, documented setup/start, full public-guide browser repeat and native restart/recovery, bounded error observations",
+  "fixture_license": "Apache-2.0",
+  "human_participant": false,
+  "market_validation": "UNVALIDATED",
+  "commands": [],
+  "results": [],
+  "pending": [
+    "C35 acceptance must be merged to main",
+    "Actual dedicated clean-environment job and cumulative CI must pass on exact source",
+    "Bind observed timings and failure outcomes, then verify and merge acceptance"
+  ]
+}
