@@ -7,7 +7,7 @@
 [CI source integrity and dependency updates](docs/engineering/CI_SOURCE_INTEGRITY.md)
 
 
-Open-source local-first web application under [Apache-2.0](LICENSE). **Current implementation: typed browser-local topology inspection, canonical semantic hashing, bounded immutable local revision history validated portable JSON import into a draft and an architecture component/data-flow editor; complete domain workflow pending.**
+Open-source local-first web application under [Apache-2.0](LICENSE). **Current evidence: C30 records a clean-clone local threat-modeling workflow with explained findings, review, semantic diff, portable archive, clean-profile import, native restore and restart. C32 records local network-boundary checks.** These are repository-owned test records, not a published v1 or independent security audit.
 
 ## Clone and run the current workspace
 
@@ -20,20 +20,20 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Current features are a roadmap browser, bounded JSON structure preview, local topology inspection, validated C10 portable model import and explicit C09 local-demo immutable IndexedDB revision writes. No Python, database, paid/cloud account, public domain or sibling clone is needed for this shell. The browser starts the actual C03 topology-inspection Worker; it does not yet evaluate threats; the explicit local-demo panel can persist the accepted head and retained revisions. Import and editor actions never commit a revision. [Architecture editor](docs/architecture/EDITOR.md). [Portable model import](docs/architecture/PORTABLE_MODEL_IMPORT.md) · [Revision persistence](docs/architecture/REVISION_PERSISTENCE.md). [Clone guide](docs/engineering/CLONE_TO_RUN.md).
+Open http://127.0.0.1:4173. Model a synthetic architecture, evaluate the selected rule pack, inspect explained findings, review them, save revisions, compare semantic changes and export a portable archive. Start with the documented [C30 scenario](tests/scenarios/clone-to-value.json) and [C30 evidence](docs/evidence/C30.json). The local browser uses Web Workers, IndexedDB and Web Crypto; do not use confidential production data merely because a test passed. [Architecture editor](docs/architecture/EDITOR.md) · [Clone guide](docs/engineering/CLONE_TO_RUN.md) · [Threat model](docs/security/THREAT_MODEL.md).
 
 ## Full product endpoint
 
 Open synthetic model -> add boundary -> evaluate -> inspect explained threat -> edit flow -> semantic diff -> export -> import on clean browser.
 
-[C30](plans/commits/C30.md) proves the first locally usable supported product from a clean clone, including restart/restore. [C40](plans/commits/C40.md) proves complete published OSS v1. These are future evidence gates, not current shell capability claims. [Runtime resources](ops/runtime-requirements.json).
+[C30 evidence](docs/evidence/C30.json) records a tested local workflow, including restart/restore. [C32 evidence](docs/evidence/C32.json) records network-boundary tests. [C40](plans/commits/C40.md) remains the public v1 acceptance gate. See [runtime resources](ops/runtime-requirements.json).
 
 ## Implement the next commit
 
 ```sh
 npm run plan -- status
 npm run plan -- next
-npm run plan -- show C07
+npm run plan -- show C30
 npm run check
 ```
 

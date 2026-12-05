@@ -11,7 +11,7 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Setup installs the committed web lockfile with lifecycle scripts disabled, stops on errors and builds the workspace. No Python, Go, Rust, PHP, database, cloud account or domain is needed for the current web shell. It previews JSON structure locally, browses the roadmap and launches the typed browser-local topology Worker, supports C08 canonical hashes, C09 immutable demo revision storage and C10 portable JSON model import into a draft. It does not implement the full domain product. See [engine launch](ENGINE_LAUNCH.md).
+Open http://127.0.0.1:4173. Setup installs the committed web lockfile with lifecycle scripts disabled, stops on errors and builds the workspace. The C30 record documents the full local model-to-threat workflow, reviewed findings, semantic diff, portable archive, clean-profile import, native atomic restore and restart on locked Chromium. See [C30 evidence](../evidence/C30.json) and [reference scenario](../../tests/scenarios/clone-to-value.json). This is not independent security or public v1 acceptance.
 
 `npm run setup -- --check` shows preparation without changes. `--skip-install` builds using already installed dependencies. `npm run doctor` reports actual web/core state. `npm run release:check` deliberately exits 2 until full evidence is ready. Ctrl+C stops the current web process. Ports can be selected with `npm start -- --port 4301` when running multiple projects.
 
@@ -43,7 +43,7 @@ npm run test:clone -- --engine
 npm run doctor
 ```
 
-The current test:clone performs a real local Git clone of the staged/committed source, runs setup and verifies web readiness and disabled server engine admission. With --engine it also exercises the real browser Worker and C05 commit/recovery. C30 must extend it to the full tests/scenarios/clone-to-value.json workflow and real engine readiness. Current shell checks cannot certify domain functionality. See each C task for future engine commands and prerequisites. Optional hosting/package operations remain in WEB_RUNBOOK.md.
+The C30 record documents the real clean-clone acceptance and engine/provider readiness checks. Use [C30 evidence](../evidence/C30.json) for exact commands, tool versions and limitations. The local workflow does not certify untested host profiles, production workloads or independent security. Optional hosting/package operations remain in WEB_RUNBOOK.md.
 
 C11 adds the architecture component/data-flow editor for the shared draft. See [editor guide](../architecture/EDITOR.md). The separate explicit local-demo storage commit remains the authoritative write.
 
