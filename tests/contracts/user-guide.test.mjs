@@ -18,5 +18,9 @@ test('C34 public instructions and synthetic fixtures agree with supported comman
  assert.deepEqual(JSON.parse(read(dir+'model.json')),fixture.model);assert.deepEqual(JSON.parse(read(dir+'rule-pack.json')),fixture.pack);
  for(const name of ['setup','start','package:release','test:guide','test:runtime'])assert.ok(pkg.scripts[name],name);
  for(const item of ['model.json','rule-pack.json',fixture.boundary_revision,fixture.fixed_revision,fixture.restore_revision,fixture.authentication,'RESTORE project-c03','unsigned-untrusted'])assert.ok(block.includes(item),item);
- assert.ok(read('SECURITY.md').includes('Availability has not yet been confirmed.'));
+ const policy=read('SECURITY.md'),support=JSON.parse(read('docs/evidence/support.json')),reporting=support.private_reporting;
+ assert.ok(policy.includes('Private vulnerability reporting was confirmed enabled by the repository owner'));
+ assert.ok(policy.includes(reporting.record_url));assert.ok(policy.includes(reporting.intended_url));
+ assert.equal(reporting.confirmed,true);assert.equal(reporting.confirmation_method,'repository owner attestation in conversation');assert.equal(reporting.independent_api_verification,false);assert.equal(reporting.test_report_submitted,false);
+ assert.ok(policy.includes('Do not open a public issue containing vulnerability details'));
 });

@@ -8,13 +8,13 @@ The default local profile uses the exact loopback origin, browser-local Workers 
 
 ## Reporting a vulnerability
 
-Do not open a public issue containing vulnerability details, exploit payloads, credentials, real architecture or incident data. The intended private channel is GitHub's repository Security tab, **Report a vulnerability**, if the feature is enabled:
+Do not open a public issue containing vulnerability details, exploit payloads, credentials, real architecture or incident data. The private reporting channel is GitHub's repository Security tab, **Report a vulnerability**:
 
 - [Security tab](https://github.com/Parsa-Emami/Riskweft/security)
 - [Private report form](https://github.com/Parsa-Emami/Riskweft/security/advisories/new)
 
-**Availability has not yet been confirmed.** The maintainer must enable and verify private vulnerability reporting or publish another explicitly authorized private route before C34 can be accepted and before a public release. Do not send details to an unverified address. If the form is unavailable, a public issue may ask only for a private reporting channel, without any vulnerability details or sensitive attachments.
+**Private vulnerability reporting was confirmed enabled by the repository owner on 2026-12-05.** See [maintainer attestation record](https://github.com/Parsa-Emami/Riskweft/pull/35#issuecomment-7434846794). This is owner confirmation, not independent API verification or a submitted test report. Do not send details to an unverified address. If the form is unavailable, a public issue may ask only for a private reporting channel, without any vulnerability details or sensitive attachments.
 
-Once a private channel is confirmed, include affected commit/release, environment, impact, reproducible synthetic example, redacted logs, suggested remediation if known, and whether disclosure is coordinated. Minimize data; do not test against other people's systems without authorization. The maintainer should acknowledge, triage, reproduce, coordinate remediation and disclosure, and publish affected versions/fixes. No guaranteed response SLA is asserted before the reporting process is confirmed.
+In a private report, include affected commit/release, environment, impact, reproducible synthetic example, redacted logs, suggested remediation if known, and whether disclosure is coordinated. Minimize data; do not test against other people's systems without authorization. The maintainer should acknowledge, triage, reproduce, coordinate remediation and disclosure, and publish affected versions/fixes. No guaranteed response SLA is asserted.
 
 For ordinary non-sensitive issues see [contributing](CONTRIBUTING.md). Preserve a verified archive and compatible reader before updates. Never clear accepted local history to troubleshoot.

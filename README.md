@@ -24,15 +24,18 @@ Open http://127.0.0.1:4173. Follow the [step-by-step user guide](docs/release/US
 - Explicit IndexedDB commit and retained immutable revision history, semantic comparison, read-only detached reports, archive restoration into empty storage, and offline shell.
 - Local build and reproducible source/runtime archives with SBOM and notices; unsigned hashes are integrity checks, not authenticated publisher signatures.
 
-C30 established the first locally usable reference workflow. C31 established reproducible local packaging and C32 local network boundaries. Check [current verified progress](plans/progress.json), not the existence of a plan or badge, for later acceptance. C40 is the published OSS v1 gate; there is no claim of an official supported release, production security, WCAG certification or market validation.
+C30 established the first locally usable reference workflow. C31 established reproducible local packaging and C32 local network boundaries. C33 records keyboard/table accessibility and prior-milestone compatibility on the locked Chromium profile. See [C30 evidence](docs/evidence/C30.json), [C32 evidence](docs/evidence/C32.json), [C33 evidence](docs/evidence/C33.json), [reference scenario](tests/scenarios/clone-to-value.json), [threat model](docs/security/THREAT_MODEL.md) and [runtime resources](ops/runtime-requirements.json). Check [current verified progress](plans/progress.json), not the existence of a plan or badge, for later acceptance. C40 is the published OSS v1 gate; there is no claim of an official supported release, production security, WCAG certification or market validation.
 
 ## Help and development
+
+Independent evaluations are welcome using the [synthetic evaluation issue template](https://github.com/Parsa-Emami/Riskweft/issues/new?template=independent-evaluation.yml). Repository-owned CI is not an independent security audit. Do not include sensitive data or undisclosed vulnerabilities.
 
 [User guide](docs/release/USER_GUIDE.md) · [Open-source contract](OPEN_SOURCE.md) · [Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Engine tests](docs/engineering/ENGINE_TESTS.md) · [CI integrity](docs/engineering/CI_SOURCE_INTEGRITY.md).
 
 ```sh
 npm run plan -- status
 npm run plan -- next
+npm run plan -- show C30
 npm run check
 ```
 

@@ -1,0 +1,32 @@
+name: Independent evaluation
+description: Share a reproducible experience with a synthetic RiskWeft model.
+title: "[Evaluation]: "
+body:
+  - type: markdown
+    attributes:
+      value: Use only synthetic or explicitly shareable data. Do not include credentials, real threat models, customer information or undisclosed vulnerabilities. See SECURITY.md for security reports.
+  - type: input
+    id: revision
+    attributes:
+      label: Source commit or release
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and exact setup commands
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Task attempted, observed outcome and expected result
+      description: Include a minimal synthetic reproduction and relevant redacted logs if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Friction, limitations or missing capabilities
+    validations:
+      required: false

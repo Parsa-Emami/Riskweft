@@ -6,14 +6,18 @@
   "public_repository": true,
   "public_issue_tracker": true,
   "private_reporting": {
+    "confirmed": true,
+    "confirmation_method": "repository owner attestation in conversation",
+    "confirmed_date": "2026-12-05",
+    "settings_url": "https://github.com/Parsa-Emami/Riskweft/settings/security_analysis",
     "intended_url": "https://github.com/Parsa-Emami/Riskweft/security/advisories/new",
-    "confirmed": false,
-    "observed": "Repository API confirms public repo and ordinary issues enabled; allowed connector rejects private-vulnerability-reporting status endpoint; public page check inaccessible. No private route confirmed.",
-    "required": "Maintainer enable and verify private report form or explicitly authorize alternative private channel."
+    "record_url": "https://github.com/Parsa-Emami/Riskweft/pull/35#issuecomment-7434846794",
+    "independent_api_verification": false,
+    "test_report_submitted": false,
+    "observed": "Owner explicitly confirmed enabled setting. Connector cannot independently read this endpoint; no test report was sent."
   },
   "pending": [
-    "Confirmed private vulnerability reporting route (owner enable/confirm in repository settings; connector cannot manage this endpoint).",
-    "Re-run CI on C34 with accepted C33 main and bind final evidence to exact source."
+    "Fresh exact-source CI on the reconciled branch incorporating PR #37 and owner confirmation; implementation merge and final source-bound acceptance metadata."
   ],
   "commands": [
     {
@@ -234,19 +238,24 @@
     {
       "command": "npm run test:domain",
       "exit_code": 0,
-      "run_id": 47491604947
+      "run_id": 47497818548
     },
     {
       "command": "npm run test:browser",
       "exit_code": 0,
-      "run_id": 47491604947
+      "run_id": 47497818548
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "run_id": 47497818544
     }
   ],
   "technical_tests_passed": true,
-  "tested_pr_merge_commit": "636ee380cdac7a43529a1fcf35104f209b9772dc",
-  "tested_git_tree": "f8dda3c32b69518425f36020fcf65ce9f3846e2e",
-  "candidate_head": "7be8f5af06bf35e3172d2583a3ab2b0457f7ab9d",
-  "source_identity": "sha256:389879949a7789e0c7b376df6ec42d4926c8cab789142dc5e2cfd9e393d52682",
+  "tested_pr_merge_commit": "91e95f06fccb8fcdd36c4e18f3fb60ad5ea407d3",
+  "tested_git_tree": "0380e943a73cb67c59ae40831c069ebbcf53ecd1",
+  "candidate_head": "da23f4867924d8b0155def0aad338f444458ef35",
+  "source_identity": "sha256:25b9f7c42382c5409290198ce05e43100e812e0a63dc62b40387f706448c7ee2",
   "observations": [
     {
       "scope": "C34 automated public guide walkthrough",
@@ -285,9 +294,9 @@
   ],
   "evidence": "docs/evidence/C34.json",
   "limitations": [
-    "Private vulnerability reporting route remains unconfirmed; connector rejects the settings endpoint. No private contact or delivery was fabricated. Maintainer must confirm enabled form or explicitly authorize an alternative verified private route.",
-    "C34 tested against C33 implementation candidate before C33 final acceptance; 32 verified prerequisites in runtime manifest. Re-run against accepted main after C33 acceptance and C34 rebase.",
-    "Automated clean-profile guide walkthrough on locked Chromium/Linux, not independent human fresh-reader usability testing or physical phone certification."
+    "Private reporting setting confirmed by owner, not independently observed through API; no test report submitted.",
+    "Technical evidence below is from da23f48 before PR #37 reconciliation and reporting-policy changes; fresh checks required.",
+    "Automated clean-profile guide walkthrough on locked Chromium/Linux, not independent human UAT or physical phone certification."
   ],
   "dependency_acceptance": {
     "commit": "360a2d3ca3b33c4400cf1e5e68d3a29d074ca223",
