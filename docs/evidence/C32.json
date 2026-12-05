@@ -1,0 +1,935 @@
+{
+  "planning_template": false,
+  "commit_id": "C32",
+  "requirement": "N32",
+  "scope": "Real local loopback listener and peer, literal Host/port, explicit Origin and Fetch Metadata, canonical static routing, no-store credential/query boundaries, disabled server API, actual browser origin-separated native storage/cache and listener restart; optional default-deny private TLS ingress recipes.",
+  "passed": true,
+  "base_commit": "3d0112a7c494a6ffb138612fb6408a10b2362f3a",
+  "verified_git_commit": "2dee3209580b85c2ef96e98c019a21d221d82dbd",
+  "verified_git_tree": "13710d3b01f30a5f9ae7fbfa5a10ca137f8bf638",
+  "merged_git_commit": "2dee3209580b85c2ef96e98c019a21d221d82dbd",
+  "tested_pr_merge_commit": "29d1b4cd0a1db3831e791abbe27ea142ca61d688",
+  "candidate_head": "8b776aa401ea8771a58698ca456f38d6784f2aa8",
+  "source_identity": "sha256:02bc2d91ab19f540d7fdee4bbe5312a584da4405ac814bad78badbcd75509c44",
+  "environment": {
+    "versions": {
+      "node": "v24.19.0",
+      "npm": "11.17.0",
+      "typescript": "Version 7.0.2",
+      "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+      "playwright": "Version 1.64.1",
+      "chromium": "156.0.8078.4",
+      "chromium_revision": "1248",
+      "python": "Python 3.12.3",
+      "git": "git version 2.56.1"
+    },
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1018-aws",
+      "available_parallelism": 4,
+      "ram_bytes": 16464265216
+    },
+    "provider": "Locked Linux Chromium, real TCP HTTP listener and native IndexedDB/CacheStorage/Service Worker; no external required provider."
+  },
+  "fixture_license": "Apache-2.0",
+  "fixture_sha256": {
+    "tests/fixtures/riskweft/C32/positive.json": "dea3d08f1cd647eafb677d84c458b5c1639334012a43f485527e929b96f61b24",
+    "tests/fixtures/riskweft/C32/negative.json": "c456f250cc6fe0d43f7c0194fafd7215ff39baf3a4d93c492cba296bf44aa956",
+    "tests/fixtures/riskweft/C32/README.md": "e95d74dabbfe80baa3a00cf979226aa31582bdd79b9639c99255c472169e0cb5"
+  },
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git rev-parse HEAD^{tree}",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "prerequisites.json"
+    },
+    {
+      "command": "node scripts/roadmap.mjs validate",
+      "exit_code": 0,
+      "artifact": "plan.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs",
+      "exit_code": 0,
+      "artifact": "resources.json"
+    },
+    {
+      "command": "git ls-files -z",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/benchmark.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_benchmark.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/bootstrap.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_bootstrap.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/diagnostics.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_diagnostics.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/security.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_security.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/domain-contracts.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_domain-contracts.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-discovery.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-discovery.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/conflicts.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_conflicts.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/controls.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_controls.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diagram.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diagram.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diff.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diff.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/editor.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_editor.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/hash.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_hash.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/history.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_history.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/import.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_import.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/model.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_model.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/portable.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_portable.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/provenance.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_provenance.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/replay.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_replay.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/report.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_report.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/revisions.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_revisions.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/roundtrip.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_roundtrip.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/rules.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_rules.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/storage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_storage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/stride.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_stride.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/table.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_table.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/triage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/bundle.spec.ts tests/browser/canvas.spec.ts tests/browser/clone-to-value.spec.ts tests/browser/conflicts.spec.ts tests/browser/controls.spec.ts tests/browser/diagnostics.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/hash.spec.ts tests/browser/history.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/network-boundaries.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts tests/browser/provenance.spec.ts tests/browser/report.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/security.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/workspace.spec.ts",
+      "exit_code": 0,
+      "artifact": "browser.json"
+    },
+    {
+      "command": "npm run test:clone -- --engine --c30",
+      "exit_code": 0,
+      "artifact": "clone.log"
+    },
+    {
+      "command": "bash scripts/benchmark-target.sh",
+      "exit_code": 0,
+      "artifact": "performance.json"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "run_id": 47489162269,
+      "job_id": 145577707263
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "run_id": 47489162350
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run_id": 47489162350
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "run_id": 47489162350
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "run_id": 47489162269
+    }
+  ],
+  "results": [
+    {
+      "scope": "C32 real network boundaries",
+      "passed": true,
+      "fixture_sha256": {
+        "tests/fixtures/riskweft/C32/positive.json": "dea3d08f1cd647eafb677d84c458b5c1639334012a43f485527e929b96f61b24",
+        "tests/fixtures/riskweft/C32/negative.json": "c456f250cc6fe0d43f7c0194fafd7215ff39baf3a4d93c492cba296bf44aa956",
+        "tests/fixtures/riskweft/C32/README.md": "e95d74dabbfe80baa3a00cf979226aa31582bdd79b9639c99255c472169e0cb5"
+      },
+      "restart": true,
+      "cache_policy": true,
+      "provider_absent_explicit": true
+    },
+    {
+      "scope": "Native browser origin/cache/restart",
+      "passed": true,
+      "observations": [
+        {
+          "scope": "C32 native origin/cache/storage restart",
+          "passed": true,
+          "distinct_origins": true,
+          "accepted_history_preserved": true,
+          "offline_query_rejected": true,
+          "server_engine_disabled": true
+        },
+        {
+          "scope": "C32 native origin/cache/storage restart",
+          "passed": true,
+          "distinct_origins": true,
+          "accepted_history_preserved": true,
+          "offline_query_rejected": true,
+          "server_engine_disabled": true
+        }
+      ],
+      "tests": 1
+    },
+    {
+      "scope": "Cumulative engine/provider regression",
+      "passed": true,
+      "counts": {
+        "domain": {
+          "tests/domain/benchmark.test.mjs": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/domain/bootstrap.test.mjs": {
+            "tests": 12,
+            "passed": 12,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/domain/diagnostics.test.mjs": {
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/domain/security.test.mjs": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "contracts": {
+          "tests/contracts/domain-contracts.test.mjs": {
+            "tests": 20,
+            "passed": 20,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/contracts/runtime-discovery.test.mjs": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/contracts/runtime-evidence.test.mjs": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "storage": {
+          "packages/domain/tests/conflicts.test.ts": {
+            "tests": 13,
+            "passed": 13,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/controls.test.ts": {
+            "tests": 11,
+            "passed": 11,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/diagram.test.ts": {
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/diff.test.ts": {
+            "tests": 9,
+            "passed": 9,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/editor.test.ts": {
+            "tests": 19,
+            "passed": 19,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/hash.test.ts": {
+            "tests": 15,
+            "passed": 15,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/history.test.ts": {
+            "tests": 4,
+            "passed": 4,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/import.test.ts": {
+            "tests": 20,
+            "passed": 20,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/model.test.ts": {
+            "tests": 18,
+            "passed": 18,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/portable.test.ts": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/provenance.test.ts": {
+            "tests": 15,
+            "passed": 15,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/replay.test.ts": {
+            "tests": 16,
+            "passed": 16,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/report.test.ts": {
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/revisions.test.ts": {
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/roundtrip.test.ts": {
+            "tests": 13,
+            "passed": 13,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/rules.test.ts": {
+            "tests": 19,
+            "passed": 19,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/storage.test.ts": {
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/stride.test.ts": {
+            "tests": 24,
+            "passed": 24,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/table.test.ts": {
+            "tests": 10,
+            "passed": 10,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/triage.test.ts": {
+            "tests": 11,
+            "passed": 11,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "browser": {
+          "tests": 160,
+          "passed": 160,
+          "files": {
+            "tests/browser/bundle.spec.ts": 5,
+            "tests/browser/canvas.spec.ts": 10,
+            "tests/browser/clone-to-value.spec.ts": 2,
+            "tests/browser/conflicts.spec.ts": 9,
+            "tests/browser/controls.spec.ts": 7,
+            "tests/browser/diagnostics.spec.ts": 3,
+            "tests/browser/diff.spec.ts": 7,
+            "tests/browser/editor.spec.ts": 9,
+            "tests/browser/engine.spec.ts": 6,
+            "tests/browser/evaluation.spec.ts": 8,
+            "tests/browser/hash.spec.ts": 6,
+            "tests/browser/history.spec.ts": 6,
+            "tests/browser/import.spec.ts": 7,
+            "tests/browser/keyboard.spec.ts": 8,
+            "tests/browser/model.spec.ts": 2,
+            "tests/browser/network-boundaries.spec.ts": 1,
+            "tests/browser/offline.spec.ts": 5,
+            "tests/browser/portable.spec.ts": 2,
+            "tests/browser/provenance.spec.ts": 5,
+            "tests/browser/report.spec.ts": 6,
+            "tests/browser/review03.spec.ts": 2,
+            "tests/browser/revisions.spec.ts": 7,
+            "tests/browser/rules.spec.ts": 7,
+            "tests/browser/runtime-integration.spec.ts": 3,
+            "tests/browser/security.spec.ts": 3,
+            "tests/browser/storage.spec.ts": 7,
+            "tests/browser/stride.spec.ts": 5,
+            "tests/browser/triage.spec.ts": 10,
+            "tests/browser/workspace.spec.ts": 2
+          }
+        }
+      },
+      "clone": {
+        "passed": true,
+        "stagedTree": "13710d3b01f30a5f9ae7fbfa5a10ca137f8bf638",
+        "browserEngine": true,
+        "browserStorage": true,
+        "referenceCandidate": true,
+        "proof": "real git clone -> npm run setup -> web startup",
+        "coreReady": false
+      },
+      "prerequisites": [
+        {
+          "id": "C01",
+          "commit": "14226ab9b6eea0432b4f92e4bb93bd178bb50c24",
+          "tree": "2a104ebb0fb4844fa0bde3dcaee758c389f56ad8",
+          "source_identity": "sha256:55257f2b7d3d9815bbb437fbae8df127341e39be871bc93b3ac376564d857bac",
+          "fixtures": 5
+        },
+        {
+          "id": "C02",
+          "commit": "5fb67f6dc4d415b091e99386c1ae7ef56f2dabeb",
+          "tree": "8d4b5ae6967257f9015643907c927c2ff383ddf1",
+          "source_identity": "sha256:242d46b8aa2b7909d604ca988f6ee850df403a05246400d46d2e980652b26e21",
+          "fixtures": 1
+        },
+        {
+          "id": "C03",
+          "commit": "9b7d5b110a7992a609b869cb9003337c8e65d29a",
+          "tree": "649278c0b0a312db4b8b2274953e1210444f6ae2",
+          "source_identity": "sha256:04d5524697fb2c5fb6bcb645776623966c8daa5a6b297e325727fcb1cd1e0145",
+          "fixtures": 4
+        },
+        {
+          "id": "C04",
+          "commit": "99228691399059716bca8f019f01b4efc1b667bd",
+          "tree": "6d64e2f4c4c44494b9032574f78f81b760fb4527",
+          "source_identity": "sha256:13b3a6381d691aadba7bb84a3ae02fad3c54f2509882f4ceb552da9871d6e50d",
+          "fixtures": 4
+        },
+        {
+          "id": "C05",
+          "commit": "10b5cade6df095bfc6157e054e60767dc225d601",
+          "tree": "8a6a170c321ab1bb4ebd9190e827ef3f1234e0ec",
+          "source_identity": "sha256:6ab657e8c599f0396eb56d882ae596b771210ecf51855531350f7ed01d087b01",
+          "fixtures": 3
+        },
+        {
+          "id": "C06",
+          "commit": "ac966f1821b02c96f7203d2e85f0d817b04b8631",
+          "tree": "8d559a5ad4ded1043be7fc4d0bcb64a81619d04a",
+          "source_identity": "sha256:6445fc567d8598eff42055d82c8c48ae8103ff166a456fba5cfbfc1e71e5c15b",
+          "fixtures": 3
+        },
+        {
+          "id": "C07",
+          "commit": "006a7111e29da3a94ac251be14820ad34f829eec",
+          "tree": "f25baf254c2a6f4ddaa51e10bafd3c5774ba4b78",
+          "source_identity": "sha256:be88981bcff4c13bf410da7073f64c8a857484b1f7b9b6b417bcce41c9719819",
+          "fixtures": 4
+        },
+        {
+          "id": "C08",
+          "commit": "40d29b3943c3789cc1c419c09118d6b8be8c54c0",
+          "tree": "291f46183e120381314d3899371157b68e5167ba",
+          "source_identity": "sha256:5adef7592049d357998fd77b32a3967422deea07c353d2ea319df1db36528f5b",
+          "fixtures": 4
+        },
+        {
+          "id": "C09",
+          "commit": "c6981d8a63324f63758929ce619de75d1df53861",
+          "tree": "0d2b2e160bb823c655996f06cc53858bb77ba08a",
+          "source_identity": "sha256:7311711a5f71d0f05dc54dc1f8e0adfb8f37e2bd27bc69295cd65534091b8c12",
+          "fixtures": 3
+        },
+        {
+          "id": "C10",
+          "commit": "7a1d97695251a1ad5f4ffa38e48ac056a1f8a840",
+          "tree": "55eaae0f14c996e4e48e4a95fe08628a417caa37",
+          "source_identity": "sha256:bfcce897dc174d07cee95b0d01d4a8606b545d1f4cf8eb99cad3c64107414cf5",
+          "fixtures": 3
+        },
+        {
+          "id": "C11",
+          "commit": "7f07d75256600c0f72aebcc59dc4eb6c62e259aa",
+          "tree": "7872ce3119a759e919f236bb47321dcff70a4176",
+          "source_identity": "sha256:0ce7c6615e8bd0cd60f79c1003ed1e9bf280ed2dfaa006dd1f3324dcfe83f452",
+          "fixtures": 3
+        },
+        {
+          "id": "C12",
+          "commit": "ed08d05f38a9d3e2a387a1eaa009d06e214b48d2",
+          "tree": "54ea4e25520f8c7d0df569a2d2818511d2df3752",
+          "source_identity": "sha256:53557768fefaf804886fe388877d7c078af12f0d810d7e490ed995552778e021",
+          "fixtures": 3
+        },
+        {
+          "id": "C13",
+          "commit": "62e53421f1bf36a67c1edc5134dfa7f1df222aa3",
+          "tree": "09f1d1d4613a756a5952bbfda2237d9b4ca9d3a4",
+          "source_identity": "sha256:d81615045c9b87d697d75667d892edb7e3a86d9f6efcddbefb9809174b8ba094",
+          "fixtures": 3
+        },
+        {
+          "id": "C14",
+          "commit": "5a54ce17c07c62761a4ca8247bc1f211c3d868f4",
+          "tree": "fdf24133c5d304116b089bdda180d798b69b4c00",
+          "source_identity": "sha256:5e1ace4e3eb70fb60dd12fef2685c313a17b04c39e627b87497c770281ac7808",
+          "fixtures": 3
+        },
+        {
+          "id": "C15",
+          "commit": "8133066ad4043e17481b9c2a6c515ba873672fd4",
+          "tree": "e2849502535a663ef7298737daac8e77fa5e7bcf",
+          "source_identity": "sha256:54762f927f5d721c2beb16f5d5d99bd5e0bd81e8428461c36c27024ab3c6ee0a",
+          "fixtures": 3
+        },
+        {
+          "id": "C16",
+          "commit": "5481c650d51c9bb934d13738fb86446c2c3faf17",
+          "tree": "c504f40dc63d65c666a084dee8d3f0347d8e0407",
+          "source_identity": "sha256:f4671bc2b8f28d5207e19cb9be50a52cb15a7c3a35c150d4dc5cc1b07fa4ed5e",
+          "fixtures": 3
+        },
+        {
+          "id": "C17",
+          "commit": "47be7d40370346476a088f209cff2668a0aef3ad",
+          "tree": "a8d003d31b1e8101f2a981fc3b36b9a09202e0ec",
+          "source_identity": "sha256:a6b02821d1ea5265f5aee4b6d4b7862093d5f70b89155a92757a056adc1a25ed",
+          "fixtures": 3
+        },
+        {
+          "id": "C18",
+          "commit": "85cefe534bd9176e137120297f946f909d80308b",
+          "tree": "0c69bd4f4cf05530d7c3e4d7e5821c29706cda13",
+          "source_identity": "sha256:a3c9e9a3a7485f710e5403a602d473b463cf688c2542164796a1d42b7b76c0e8",
+          "fixtures": 3
+        },
+        {
+          "id": "C19",
+          "commit": "918a3a4b44622a72521add52c1bcc3e4b58dccdc",
+          "tree": "1ccbb3269c8c822f30809aba75fe9b0ef108424e",
+          "source_identity": "sha256:7421f131e22e9d6a4720d202b2e0bb69e4cd1ff27fb88c9599f8630cc2ee3324",
+          "fixtures": 3
+        },
+        {
+          "id": "C20",
+          "commit": "725add53ca8162f81cda739b7ad113f88e7e2043",
+          "tree": "6ad93a62332088d8c36946558f7e8ff95ad22519",
+          "source_identity": "sha256:d49cfdcec27f944a3c766e788525515a075b408470062a0c72a97f61ea47612a",
+          "fixtures": 3
+        },
+        {
+          "id": "C21",
+          "commit": "983d3acabeb6171ab2d390ad6e4a8ca185bd9454",
+          "tree": "0bd2d7dea2aacfa5d14efd05962bd1d821e415b8",
+          "source_identity": "sha256:75a2abda4e3519a51cec0e18289952b4d03674fc96655f039980decd37d55f7e",
+          "fixtures": 3
+        },
+        {
+          "id": "C22",
+          "commit": "ffc3a16e605a8623c12839e01b2902c1a31e2634",
+          "tree": "d9f146040d604ee1972fec4f09a29afa3f123ba8",
+          "source_identity": "sha256:bddc6f4e6e0bebe720d9e8e059386ff5ff0db81dba7b2b7f9b51bada1a0b5903",
+          "fixtures": 3
+        },
+        {
+          "id": "C23",
+          "commit": "f2db33ac6729bb33b598b4079b40b20687bb5d11",
+          "tree": "961cc0d1c99ad6b851c845e8fb548496241b5f8b",
+          "source_identity": "sha256:ae5894fc81f0afa3be5c0f4df4a1afd4989fb58b68e6914a3496d79eabb5cbd3",
+          "fixtures": 3
+        },
+        {
+          "id": "C24",
+          "commit": "7e57718aa91db671ea0b8c43380367352efc0e9d",
+          "tree": "6d67e5b5ee34446d72391295a337f9eeb68cfd54",
+          "source_identity": "sha256:57aa26d3de9fdca9436233ad1fc9c36417b540be7c097d1b2f6804924aa93841",
+          "fixtures": 3
+        },
+        {
+          "id": "C25",
+          "commit": "9dda4b8556134ac8623aa52d90161386c7606905",
+          "tree": "bafdb8437f9ecb6f8223022fde1febe1cb196ed0",
+          "source_identity": "sha256:9ddebc5c12bf2844627a1b44a4d7a3efe8f1b6997f1215c69fd7b59355721a33",
+          "fixtures": 3
+        },
+        {
+          "id": "C26",
+          "commit": "015779349b7bdd130e7ace14379f616400ba5c47",
+          "tree": "3b6805b3815f446050f4aef4b37474076d75af5c",
+          "source_identity": "sha256:b7346cabd4274fe171194c3ec412de51d3983441150d1716292d477c2d93cb81",
+          "fixtures": 3
+        },
+        {
+          "id": "C27",
+          "commit": "b33ded43a0b146b9581bea36b2f333bd624325a6",
+          "tree": "b44c039a00da0b4bf73e279d59bf31fbc8535572",
+          "source_identity": "sha256:e352ca4c9eed7530a5a934ebba97571f25ce26c71924d696e9dbe0ea6c982f3a",
+          "fixtures": 5
+        },
+        {
+          "id": "C28",
+          "commit": "1754728053c60f091e636fa3fd0bd9fa405fad74",
+          "tree": "d39dcd3ab61e5729e27e79149926cf036724ab14",
+          "source_identity": "sha256:d068a5dee2a4e9398699cf01512a7ea2f13c1b42ccc73d51584d28923c8b45a9",
+          "fixtures": 4
+        },
+        {
+          "id": "C29",
+          "commit": "9df6fa09d5fc19d23df5a5bc46f2484151073031",
+          "tree": "bd6e6931bd3fa91fb6a2985b81f9cd6c544791e7",
+          "source_identity": "sha256:f1228e249cb793ea617f3d03701399d640c8936abb3c4d62ba0f43c3f0c20fae",
+          "fixtures": 3
+        },
+        {
+          "id": "C30",
+          "commit": "8ea21e08ca1efcd9a4050a56fde8df0e3572ef26",
+          "tree": "fef3523553eff74f5de2ceb65638682ba4c7e3b7",
+          "source_identity": "sha256:60d6e34c62552eb42c6e431c2d0b29f5da6d326a5cd147a7dcaf218fbbaac281",
+          "fixtures": 2
+        },
+        {
+          "id": "C31",
+          "commit": "b9eb59021197f6442a4535750181acccfd8ef210",
+          "tree": "dd4c50e60d289e1a20417c0d3cbf60fa1edffa46",
+          "source_identity": "sha256:080dcdcbda0dfff38277a71e49f75927e500ac8c2f1aa9a09e74123031bb4d19",
+          "fixtures": 3
+        }
+      ]
+    },
+    {
+      "scope": "C31 reproducible local packaging",
+      "passed": true,
+      "source_commit": "29d1b4cd0a1db3831e791abbe27ea142ca61d688",
+      "source_tree": "13710d3b01f30a5f9ae7fbfa5a10ca137f8bf638",
+      "manifest_sha256": "e665033a9fb9abcfd289a99f6b39abe3997fc01e6b728f8b7edeeceb1e04579c",
+      "checksums_sha256": "4d9cead8793d8cc75ac91c419e8347a3fea5e55bd36fb5bc6301d39b4c374d3e",
+      "artifacts": [
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "bytes": 12054,
+          "sha256": "a3fd83fe935e48b20c6c271a6b7dba91c3211206c9653a705e3ddc030b5bde1a"
+        },
+        {
+          "path": "build-sbom.cdx.json",
+          "bytes": 65779,
+          "sha256": "085b51e3e36afaf066b3403dfdfb00de8c4f4ec71888b16001e175f51d1b3a39"
+        },
+        {
+          "path": "provenance.json",
+          "bytes": 1743,
+          "sha256": "1860cc6391960c382300c2ad30c3879168a9ddc47ebb67b1a93e120ef4087538"
+        },
+        {
+          "path": "resource-inventory.json",
+          "bytes": 88594,
+          "sha256": "f90e4d65b4cc37e5e79d36aa4de6be6f428672cffc737d1d5ba3c19743dbee53"
+        },
+        {
+          "path": "riskweft-runtime.tar.gz",
+          "bytes": 204454,
+          "sha256": "f9777d956a8fc78bcd42aa0ed8ced474889bf5673c3b5ad964bd6aa8e45a62d7"
+        },
+        {
+          "path": "riskweft-source.tar.gz",
+          "bytes": 773261,
+          "sha256": "454a662b3ba471438185fee9c22eb1f5c3cca812f73a60e5da33dffba1266934"
+        },
+        {
+          "path": "runtime-sbom.cdx.json",
+          "bytes": 2986,
+          "sha256": "897c16248a292af370ca6f6e868812f7cdfe2ec0b40a31a23ed89720629b61e0"
+        }
+      ],
+      "fixture_sha256": {
+        "tests/fixtures/riskweft/C31/positive.json": "a24f7dc0ab0b4b9f59c6da16e1bdc88707eb337a068a5f8198054053197b6e35",
+        "tests/fixtures/riskweft/C31/negative.json": "69433e8930b8174b669548dbcfacce0baff50e689207da99f238e14e7aa4cbdf",
+        "tests/fixtures/riskweft/C31/README.md": "3a0b5021a5a4aa975d0edc71947d5db417c09d71fa7ba729d857caaae2e91f96"
+      },
+      "runtime_components": 3,
+      "source_rebuild_equal": true,
+      "extracted_runtime_c30": true,
+      "negative_cases": [
+        "staged_writer_killed",
+        "published_ack_lost",
+        "native_file_size_limit",
+        "tampered_payload",
+        "extra_file",
+        "immutable_version_conflict"
+      ],
+      "prior_pointer_preserved": true,
+      "replay_idempotent": true
+    },
+    {
+      "scope": "Five source-bound CI workflows",
+      "passed": true,
+      "workflows": [
+        {
+          "name": "plan-consistency",
+          "run_id": 47489162326,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47489162326"
+        },
+        {
+          "name": "contracts",
+          "run_id": 47489162266,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47489162266"
+        },
+        {
+          "name": "control-plane",
+          "run_id": 47489162342,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47489162342"
+        },
+        {
+          "name": "runtime-engine",
+          "run_id": 47489162269,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47489162269"
+        },
+        {
+          "name": "web-foundation",
+          "run_id": 47489162350,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47489162350"
+        }
+      ]
+    }
+  ],
+  "runtime_artifacts": [
+    {
+      "id": 15919972157,
+      "name": "runtime-29d1b4cd0a1db3831e791abbe27ea142ca61d688-47489162269-1",
+      "digest": "sha256:504991fe5ab2063c601831cd5db92f6a522d70b8b597dfd8eeca51bb0cbca5c6",
+      "expires_at": "2026-12-19T06:32:57Z",
+      "run_id": 47489162269
+    }
+  ],
+  "review": {
+    "type": "Internal focused review, not external audit; next mandatory cumulative CR-07 at C35",
+    "findings": [
+      {
+        "id": "C32-01",
+        "status": "resolved",
+        "description": "Previous HTTP restart probe reused a global-agent pooled connection after listener shutdown and observed ECONNRESET.",
+        "resolution": "8b776aa uses fresh TCP connections without retry or weaker checks; latest real HTTP, browser and full packaging CI passed."
+      }
+    ]
+  },
+  "observed_limitations": [
+    "Local supported Linux loopback HTTP and Chromium native origin/storage/cache checks, not an external penetration test or universal browser/network certification.",
+    "Optional private TLS reverse proxy and systemd recipes are documented and hardened, not deployed or live TLS-certified; no public domain or certificate provisioned.",
+    "Server API and private identity remain disabled; Host/Origin/Fetch Metadata checks are defense in depth, not authentication or authorization. Local hostile processes and browser compromise are outside the demonstrated trust boundary.",
+    "Cache isolation and retained accepted bytes are demonstrated after listener restart and offline reload; browser eviction and physical disk failure are not guaranteed against."
+  ],
+  "rollback_or_recovery_observation": "Actual same-port listener restart and browser offline reload retained accepted IndexedDB snapshot, alternate port remained empty, API/query not cached, invalid listener/host/origin/path/missing root/config/occupied port rejected. C31 native publication regression remains green.",
+  "core_ready": true,
+  "market_validation": "UNVALIDATED"
+}
