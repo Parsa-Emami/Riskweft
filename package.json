@@ -25,7 +25,7 @@
     "plan": "node scripts/roadmap.mjs",
     "release:check": "node scripts/roadmap.mjs release-check",
     "test:clone": "node scripts/clone-smoke.mjs",
-    "test:domain": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/*.test.ts && playwright test tests/browser/engine.spec.ts tests/browser/storage.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/model.spec.ts tests/browser/hash.spec.ts tests/browser/revisions.spec.ts tests/browser/import.spec.ts tests/browser/editor.spec.ts tests/browser/canvas.spec.ts tests/browser/keyboard.spec.ts tests/browser/rules.spec.ts tests/browser/stride.spec.ts tests/browser/review03.spec.ts tests/browser/evaluation.spec.ts tests/browser/provenance.spec.ts tests/browser/triage.spec.ts tests/browser/controls.spec.ts tests/browser/diff.spec.ts tests/browser/conflicts.spec.ts tests/browser/bundle.spec.ts tests/browser/report.spec.ts tests/browser/history.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts tests/browser/security.spec.ts tests/browser/diagnostics.spec.ts tests/browser/clone-to-value.spec.ts tests/browser/network-boundaries.spec.ts",
+    "test:domain": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/*.test.ts && playwright test tests/browser/engine.spec.ts tests/browser/storage.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/model.spec.ts tests/browser/hash.spec.ts tests/browser/revisions.spec.ts tests/browser/import.spec.ts tests/browser/editor.spec.ts tests/browser/canvas.spec.ts tests/browser/keyboard.spec.ts tests/browser/rules.spec.ts tests/browser/stride.spec.ts tests/browser/review03.spec.ts tests/browser/evaluation.spec.ts tests/browser/provenance.spec.ts tests/browser/triage.spec.ts tests/browser/controls.spec.ts tests/browser/diff.spec.ts tests/browser/conflicts.spec.ts tests/browser/bundle.spec.ts tests/browser/report.spec.ts tests/browser/history.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts tests/browser/security.spec.ts tests/browser/diagnostics.spec.ts tests/browser/clone-to-value.spec.ts tests/browser/network-boundaries.spec.ts tests/browser/full-workflow-accessibility.spec.ts",
     "validate:reviews": "node scripts/verify-review-gates.mjs",
     "test:contracts": "node --test tests/contracts/*.test.mjs",
     "test:storage": "node --test packages/domain/tests/storage.test.ts && playwright test tests/browser/storage.spec.ts",
@@ -58,7 +58,8 @@
     "test:c30:candidate": "npm run test:clone -- --engine --c30",
     "package:release": "node scripts/package-release.mjs",
     "test:release": "node --test tests/release/c31-package.test.mjs",
-    "test:network": "node --test tests/web/network-boundaries.test.mjs && playwright test tests/browser/network-boundaries.spec.ts"
+    "test:network": "node --test tests/web/network-boundaries.test.mjs && playwright test tests/browser/network-boundaries.spec.ts",
+    "test:ux": "playwright test tests/browser/full-workflow-accessibility.spec.ts --workers=1 --retries=0"
   },
   "dependencies": {
     "react": "19.3.1",
