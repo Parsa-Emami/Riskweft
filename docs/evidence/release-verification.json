@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "commit_id": "C35",
+  "passed": false,
+  "scope": "Detached Ed25519 release verification, real C34-to-current artifact install/upgrade/compatible reader rollback; signed synthetic CI only",
+  "production_key_confirmed": false,
+  "publication_claim": false,
+  "pending": [
+    "C34 acceptance on main",
+    "Actual C35 CI and source-bound acceptance",
+    "Mandatory cumulative CR-07 review and resolution/retest of critical/high findings"
+  ],
+  "commands": []
+}

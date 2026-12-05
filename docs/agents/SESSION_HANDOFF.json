@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "8bc6715f9e849eca667337e79515585a965515de",
-  "scope": "C34 final source-bound acceptance",
+  "base_commit": "c793db82be037aa4ee498a3742da37182e947192",
+  "scope": "C35 signed distribution and data-safe upgrade candidate stacked on C34 final acceptance",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -272,16 +272,23 @@
     }
   ],
   "changed_paths": [
-    "plans/progress.json",
-    "plans/project-state.json",
-    "docs/evidence/C34.json",
-    "docs/evidence/support.json",
+    "scripts/verify-release.mjs",
+    "tests/fixtures/riskweft/C35/positive.json",
+    "tests/fixtures/riskweft/C35/negative.json",
+    "tests/fixtures/riskweft/C35/README.md",
+    "tests/release/upgrade-recovery.mjs",
+    "package.json",
+    ".github/workflows/runtime.yml",
+    "docs/release/ARTIFACTS.md",
+    "docs/evidence/release-verification.json",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "C35 signed distribution and data-safe upgrade/rollback plus mandatory cumulative CR-07 remain open."
+    "C34 acceptance PR #38 must merge first.",
+    "Actual C35 test:distribution and cumulative CI pending; no production signing or public release.",
+    "CR-07 full changed-path and cumulative review pending; do not verify C35 before all critical/high findings resolved."
   ],
-  "next_task": "C35",
+  "next_task": "C34",
   "core_ready": true,
   "candidate_source": "2c72a5e2fb34b3e1ee534b703d87f18f44ecb252",
   "verified_git_commit": "8bc6715f9e849eca667337e79515585a965515de",

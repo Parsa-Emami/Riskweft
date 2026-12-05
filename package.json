@@ -60,7 +60,9 @@
     "test:release": "node --test tests/release/c31-package.test.mjs",
     "test:network": "node --test tests/web/network-boundaries.test.mjs && playwright test tests/browser/network-boundaries.spec.ts",
     "test:ux": "playwright test tests/browser/full-workflow-accessibility.spec.ts --workers=1 --retries=0",
-    "test:guide": "node --test tests/contracts/user-guide.test.mjs && playwright test tests/browser/user-guide.spec.ts --workers=1 --retries=0"
+    "test:guide": "node --test tests/contracts/user-guide.test.mjs && playwright test tests/browser/user-guide.spec.ts --workers=1 --retries=0",
+    "verify:release": "node scripts/verify-release.mjs",
+    "test:distribution": "node --test tests/release/upgrade-recovery.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
