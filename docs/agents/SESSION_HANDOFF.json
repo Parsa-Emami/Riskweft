@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "6ffc4ec77032d08a13df31590b32258228ba9bb0",
-  "scope": "C35 fix archive export after actual upgrade; initial CR-07 findings and signed verifier hardening",
+  "base_commit": "f5aae32c938e8a761d729ac5394cdf2d3e18ec72",
+  "scope": "C35 final source-bound acceptance and CR-07",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -37,7 +37,8 @@
     "C31",
     "C32",
     "C33",
-    "C34"
+    "C34",
+    "C35"
   ],
   "commands": [
     {
@@ -256,44 +257,62 @@
       "artifact": null
     },
     {
+      "command": "npm run validate:plan && npm run validate:reviews",
+      "exit_code": 0,
+      "run_id": 47504468498
+    },
+    {
       "command": "npm run test:domain",
       "exit_code": 0,
-      "run_id": 47498841104
+      "run_id": 47504468487
     },
     {
       "command": "npm run test:browser",
       "exit_code": 0,
-      "run_id": 47498841104
+      "run_id": 47504468487
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "run_id": 47504468498
     },
     {
       "command": "npm run test:release",
       "exit_code": 0,
-      "run_id": 47498841079
+      "run_id": 47504468498
+    },
+    {
+      "command": "npm run test:distribution",
+      "exit_code": 0,
+      "run_id": 47504468498
     }
   ],
   "changed_paths": [
-    "tests/release/upgrade-recovery.mjs",
-    "scripts/verify-release.mjs",
-    "tests/fixtures/riskweft/C35/positive.json",
-    "docs/release/ARTIFACTS.md",
+    "docs/evidence/C35.json",
     "docs/reviews/C35.json",
     "docs/evidence/release-verification.json",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "docs/release/ARTIFACTS.md",
+    "docs/engineering/WEB_RUNBOOK.md",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "Fresh distribution CI on accepted C34 baseline",
-    "Final cumulative CR-07 and source-bound acceptance"
+    "C36-C40 remain unimplemented/unverified; no production signing or publication authorization."
   ],
-  "next_task": "C35",
+  "next_task": "C36",
   "core_ready": true,
-  "candidate_source": "2c72a5e2fb34b3e1ee534b703d87f18f44ecb252",
-  "verified_git_commit": "8bc6715f9e849eca667337e79515585a965515de",
-  "verified_git_tree": "31b346317767a59f58f6ce2a1a9df162ae9d6e5d",
-  "source_identity": "sha256:95437ef2a56ece317a3befaf040562c81805199e281df8921ebe65f93aebfc6c",
-  "tested_pr_merge_commit": "6e4ec28ee2f5ce7760740aa1e67e725322383ec4",
+  "candidate_source": "5430171172debd3e326b4d2a532027da713eceab",
+  "verified_git_commit": "f5aae32c938e8a761d729ac5394cdf2d3e18ec72",
+  "verified_git_tree": "92a8b8cb6fee969af38d9f960d55751d48b34cf2",
+  "source_identity": "sha256:ba1733796e49872081a6fe0aacb114124426451e72db527907806fde9fa98491",
+  "tested_pr_merge_commit": "fb23b2e0d7f488429761313be621adc522ae2073",
   "limitations": [
-    "Private reporting confirmed by repository owner; not independently read from API and no test report submitted.",
-    "Automated clean-profile guide walkthrough using locked Linux Chromium and keyboard activation, not independent human usability or physical-device certification.",
-    "Local-demo is not a production private vault or independently audited security certification."
+    "Repository-owned ephemeral Ed25519 signer and independently supplied test policy only; no production signing key, key custody/rotation, public release or external attestation.",
+    "Verifier requires operator-authenticated trust policy and expected source/tree/sequence, protected external minimum sequence and trustworthy clock. No automatic persistent anti-rollback database or filesystem isolation against concurrent untrusted writers.",
+    "Actual C34 accepted build and C35 tested build, Linux x64/glibc and locked Chromium persistent profile at identical loopback origin. Offline shell not enabled in C35 two-package scenario; installed service-worker lifecycle separately exercised by C25 cumulative regression. No arbitrary legacy reader, other operating system, physical phone, Safari, or private deployment certification.",
+    "Revision expiry uses controlled page clock advancement with real session enforcement and native IndexedDB. Portable report/archive remains unsigned and detached, not authenticated reviewer authority.",
+    "Local resource benchmark limited to measured synthetic 200-component/500-flow/200-boundary workload; not worst-case performance or all-host guarantee.",
+    "C34 private reporting was owner-attested, not independently API verified. Internal review is not independent audit; market validation remains UNVALIDATED."
   ]
 }
