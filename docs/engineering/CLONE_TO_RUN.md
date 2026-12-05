@@ -15,7 +15,11 @@ Open http://127.0.0.1:4173. Setup installs the committed web lockfile with lifec
 
 `npm run setup -- --check` shows preparation without changes. `--skip-install` builds using already installed dependencies. `npm run doctor` reports actual web/core state. `npm run release:check` deliberately exits 2 until full evidence is ready. Ctrl+C stops the current web process. Ports can be selected with `npm start -- --port 4301` when running multiple projects.
 
-## Full-product contract to implement
+## Local network boundaries (C32)
+
+Use the exact loopback origin consistently. No domain or provider is required. `npm start -- --host 127.0.0.1 --port 4173` is the default supported launch; `::1` is optional where available. Non-loopback binds, forged hosts/origins and unsupported launch prerequisites fail closed. Port or hostname changes isolate browser storage; export a verified portable archive before migration and never clear accepted data. For optional private TLS ingress, network/cache boundaries and recovery see [deployment](../../infra/deployment.md). Test with `npm run test:network`.
+
+## Full-product contract
 
 The same clone/setup/start sequence must prepare and supervise the actual TypeScript engine and required self-hosted open-source resources by C30. No second undocumented terminal, paid account, sibling clone or owned public domain. C03 implements local lifecycle/health and C31 supplies verified convenience artifacts plus a documented source-build alternative. Downloads may be needed to prepare resources; user payloads are not sent to a compulsory proprietary service. No global runtime install, system trust change or user data deletion occurs implicitly.
 

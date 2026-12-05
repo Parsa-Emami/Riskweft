@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "commit_id": "C32",
+  "scope": "Local loopback/origin/cache and optional private TLS ingress",
+  "passed": false,
+  "core_ready": true,
+  "public_domain_required": false,
+  "public_deployment_claimed": false,
+  "verified_hosting": false,
+  "commands": [],
+  "pending": [
+    "Confirm fresh TCP restart probe on latest CI, bind actual browser and HTTP evidence to reachable source, certify C32."
+  ],
+  "previous_failure": {
+    "head": "129c98f522751ec716391efa3e283e61ec0e7e77",
+    "run_ids": [
+      47488844904,
+      47488844908
+    ],
+    "observed": "Both real HTTP restart tests failed with ECONNRESET/socket hang up. Runtime engine/provider integration step passed. Probe reused default global HTTP agent across shutdown/rebind; correction explicitly creates a new connection, without retry or relaxed assertions."
+  }
+}

@@ -40,7 +40,7 @@ sw.addEventListener('message',event=>{
 });
 sw.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
- if(request.method!=='GET'||url.origin!==sw.location.origin||url.search||request.headers.has('range')||request.headers.has('authorization'))return;
+ if(request.method!=='GET'||url.origin!==sw.location.origin||url.search||request.headers.has('range')||request.headers.has('authorization')||request.headers.has('proxy-authorization')||request.headers.has('cookie'))return;
  const path=url.pathname==='/'?'/index.html':url.pathname;
  if(!allowed.has(path)||request.mode==='navigate'&&path!=='/index.html')return;
  event.respondWith((async()=>{
