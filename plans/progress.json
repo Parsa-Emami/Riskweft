@@ -277,10 +277,12 @@
     },
     {
       "id": "C31",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C31.json"
+      ],
+      "source_identity": "sha256:080dcdcbda0dfff38277a71e49f75927e500ac8c2f1aa9a09e74123031bb4d19",
+      "notes": "Verified actual merge b9eb590 identical tree to CI-tested PR merge 0da246e; five workflows, 460 cumulative tests and actual C31 reproducibility/rebuild/recovery. C32 next."
     },
     {
       "id": "C32",
