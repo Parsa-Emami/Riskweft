@@ -55,7 +55,9 @@
     "benchmark:target": "bash scripts/benchmark-target.sh",
     "test:benchmark": "node --test tests/domain/benchmark.test.mjs",
     "test:diagnostics": "node --test tests/web/engine-readiness.test.mjs tests/domain/diagnostics.test.mjs && playwright test tests/browser/diagnostics.spec.ts",
-    "test:c30:candidate": "npm run test:clone -- --engine --c30"
+    "test:c30:candidate": "npm run test:clone -- --engine --c30",
+    "package:release": "node scripts/package-release.mjs",
+    "test:release": "node --test tests/release/c31-package.test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

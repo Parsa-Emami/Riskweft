@@ -29,7 +29,11 @@ The responsive React workspace, forty-step product roadmap, local bounded JSON s
 
 `GET /healthz` covers the web process; `GET /readyz` covers web assets and valid startup configuration. Neither proves engine/provider/database health. `/api` and all `/api/` routes return 503 because no server engine is admitted. No upload endpoint or authentication service is created. Engine admission cannot be enabled by a public config flag.
 
-## Build an artifact
+## Build a complete C31 candidate
+
+Run `npm run package:release` from a clean committed C30-accepted checkout; see [artifact runbook](../release/ARTIFACTS.md) for full runtime/source artifacts, notices, SBOM, provenance, checksums, verification and atomic local publication. The packaged runtime keeps the server engine flag disabled; actual browser workers provide the local engine. C31 is not public publication.
+
+## Build a compatibility web artifact
 
 ```sh
 npm run package:web

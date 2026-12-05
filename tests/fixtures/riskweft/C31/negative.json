@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "license": "Apache-2.0",
+    "contains_real_data": false
+  },
+  "cases": [
+    "staged_writer_killed",
+    "published_ack_lost",
+    "native_file_size_limit",
+    "tampered_payload",
+    "extra_file",
+    "immutable_version_conflict"
+  ],
+  "expected": "Only complete checked release visible; replay never duplicates or overwrites; failures retain prior current pointer"
+}

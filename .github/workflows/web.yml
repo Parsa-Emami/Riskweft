@@ -31,6 +31,14 @@ jobs:
       - run: npm run test:browser
       - run: npm run test:clone -- --engine
       - run: npm run package:web
+      - run: npm run package:release
+      - run: npm run package:release -- --verify
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-candidate-${{ github.sha }}
+          path: dist/releases/
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: web-${{ github.sha }}

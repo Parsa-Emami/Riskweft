@@ -1,6 +1,6 @@
 # Third-party inventory
 
-Updated 2026-12-02. The complete npm and optional Composer inventories are machine-readable in docs/engineering/toolchain-lock.json. Existing declarations come from committed lockfiles. Complete distributed notices/license texts and SBOM are C31 work; this index is not compliance certification.
+Updated 2026-12-02. The complete npm and optional Composer inventories are machine-readable in docs/engineering/toolchain-lock.json. Existing declarations come from committed lockfiles. C31 generates a CycloneDX runtime SBOM, full locked build inventory and exact upstream license/notice bytes for bundled runtime dependencies. Build tools and optional Composer packages are inventoried but not vendored or distributed as binaries. The source archive includes locks and build recipes. See docs/release/ARTIFACTS.md; this is not legal compliance certification.
 
 | Resource | Version | Declared license |
 |---|---|---|

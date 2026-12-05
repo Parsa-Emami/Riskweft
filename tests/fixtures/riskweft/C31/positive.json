@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "license": "Apache-2.0",
+    "contains_real_data": false,
+    "origin": "repository-authored C31 packaging acceptance"
+  },
+  "artifacts": [
+    "riskweft-runtime.tar.gz",
+    "riskweft-source.tar.gz",
+    "provenance.json",
+    "runtime-sbom.cdx.json",
+    "build-sbom.cdx.json",
+    "resource-inventory.json",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "workflow": "C30 native clone-to-value on extracted runtime",
+  "reproducible": [
+    "manifest.json",
+    "SHA256SUMS.txt",
+    "riskweft-runtime.tar.gz",
+    "riskweft-source.tar.gz"
+  ],
+  "invariant": "Canvas is a projection"
+}

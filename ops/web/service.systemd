@@ -1,5 +1,5 @@
 [Unit]
-Description=RiskWeft web application shell
+Description=RiskWeft verified browser-local runtime (static shell and workers)
 After=network.target
 
 [Service]

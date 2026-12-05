@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "8ea21e08ca1efcd9a4050a56fde8df0e3572ef26",
-  "scope": "C30 final source-bound acceptance, CR-06 and local readiness metadata",
+  "base_commit": "60f8cd2c2df0e851f540b5eae71adeee2255b2e7",
+  "scope": "C31 reproducible local release packaging candidate",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -35,45 +35,32 @@
     "C29",
     "C30"
   ],
-  "commands": [
-    {
-      "command": "node scripts/roadmap.mjs validate",
-      "exit_code": 0,
-      "run_id": 47481671591
-    },
-    {
-      "command": "npm run test:domain",
-      "exit_code": 0,
-      "run_id": 47481671559
-    },
-    {
-      "command": "npm run test:browser",
-      "exit_code": 0,
-      "run_id": 47481671559
-    },
-    {
-      "command": "npm run test:clone -- --engine --c30",
-      "exit_code": 0,
-      "run_id": 47481671591
-    },
-    {
-      "command": "bash scripts/benchmark-target.sh",
-      "exit_code": 0,
-      "run_id": 47481671591
-    }
-  ],
+  "commands": [],
   "changed_paths": [
-    "plans/progress.json",
-    "plans/project-state.json",
-    "plans/release-gates.json",
-    "product/project.json",
-    "docs/evidence/private-install.json",
-    "docs/architecture/C30-PROJECT-ARCHIVE.md",
-    "docs/evidence/C30.json",
-    "docs/reviews/C30.json",
+    "scripts/release-integrity.mjs",
+    "scripts/package-source.mjs",
+    "scripts/package-web.mjs",
+    "scripts/package-release.mjs",
+    "scripts/package.sh",
+    "playwright.release.config.ts",
+    "tests/fixtures/riskweft/C31/positive.json",
+    "tests/fixtures/riskweft/C31/negative.json",
+    "tests/fixtures/riskweft/C31/README.md",
+    "tests/release/c31-writer.mjs",
+    "tests/release/c31-package.test.mjs",
+    "docs/release/ARTIFACTS.md",
+    "package.json",
+    ".github/workflows/runtime.yml",
+    ".github/workflows/web.yml",
+    "docs/engineering/WEB_RUNBOOK.md",
+    "THIRD_PARTY_NOTICES.md",
+    "ops/web/nginx.conf.template",
+    "ops/web/service.systemd",
     "docs/agents/SESSION_HANDOFF.json"
   ],
-  "blockers": [],
+  "blockers": [
+    "C31 candidate requires actual CI, byte-identical build, extracted full runtime and source rebuild, negative publication evidence, then source-bound C31 certification."
+  ],
   "next_task": "C31",
   "core_ready": true,
   "candidate_source": "58ecd2d679a277edd3eb1952d8810732719dccb5",
