@@ -13,3 +13,7 @@ Use verified C31 runtime files under an immutable release directory, an unprivil
 ## Recovery
 
 Missing root/config, unsupported listener, occupied port and missing shell give explicit errors. Stop the old process, keep the same origin and restart from a verified artifact; check health/readiness then browser engine, accepted revision and offline cache. Roll back the runtime artifact without deleting IndexedDB. `npm run test:network` exercises real HTTP, launch failures, native browser origin separation, offline cache and restart. See `docs/evidence/C32.json` only after actual acceptance.
+
+## Accepted evidence
+
+C32 passed all five PR #32 workflows on the exact tested tree, including 461 cumulative runtime tests, real HTTP launch/restart and isolated native browser origin/cache/storage recovery. See `docs/evidence/C32.json`. Optional private TLS hosting remains documented, not deployed or independently certified.

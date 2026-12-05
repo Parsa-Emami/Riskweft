@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "b9eb59021197f6442a4535750181acccfd8ef210",
+  "reviewed_commit": "2dee3209580b85c2ef96e98c019a21d221d82dbd",
   "readiness": "LOCAL_USABLE",
   "core_ready": true,
   "implemented": [
@@ -42,11 +42,12 @@
     "verified C28 constrained measured workload, overload and interruption recovery; measured P95 360.834 ms for synthetic mixed 200/500/200 workload",
     "verified C29 separate shell and native browser readiness, bounded redacted diagnostics, explicit provider failures and restart integrity",
     "verified C30 complete local clone-to-value workflow, portable revision archive and semantic diff, durable detached review declarations, native atomic restore, process restart and CR-06",
-    "verified C31 complete reproducible runtime/source archives, CycloneDX inventory, exact distributed notices, checksums, unsigned provenance and atomic local artifact publication/recovery"
+    "verified C31 complete reproducible runtime/source archives, CycloneDX inventory, exact distributed notices, checksums, unsigned provenance and atomic local artifact publication/recovery",
+    "verified C32 local loopback listener and host/origin/cache boundaries, native browser origin isolation and listener/offline recovery, optional private TLS ingress recipes without server engine admission"
   ],
-  "engine": "C31 reproducible local release packaging verified; C32 network boundary hardening next",
-  "next_task": "C32",
+  "engine": "C32 supported local network boundaries verified; C33 next",
+  "next_task": "C33",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C31_REPRODUCIBLE_PACKAGING_VERIFIED"
+  "local_engine_status": "C32_LOCAL_NETWORK_VERIFIED"
 }
