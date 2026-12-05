@@ -77,21 +77,21 @@
     ]
   },
   "version": "0.0.0",
-  "status": "WEB_FOUNDATION",
+  "status": "LOCAL_USABLE",
   "source_implemented": true,
   "market_validation": "UNVALIDATED",
-  "assumption": "Browser application first; optional CLI/worker remains an engine adapter. Web foundation does not satisfy domain release gates.",
-  "engine_implemented": false,
+  "assumption": "Supported browser-local source install verified through C30; public release remains gated by C31-C40.",
+  "engine_implemented": true,
   "previous_engine_mode": "browser-local",
   "web_application": {
-    "status": "foundation_implemented",
+    "status": "local_usable",
     "deployment_profile": "browser-local-web",
     "frontend": "React + TypeScript + Vite",
     "web_runtime": "Node.js static shell with actual browser-local Worker; no engine proxy",
     "default_engine_enabled": false,
-    "preview_storage": "tab memory only",
-    "offline_supported": false,
-    "engine_status": "C18_THREAT_TRIAGE_VERIFIED",
+    "preview_storage": "Draft in tab memory; accepted revisions and local journals in scoped IndexedDB",
+    "offline_supported": true,
+    "engine_status": "C30_LOCAL_USABLE_VERIFIED",
     "source": "apps/web/src/main.tsx",
     "existing_backend": "apps/control-plane",
     "local_engine": {
@@ -99,7 +99,7 @@
       "protocol": 1,
       "capability": "topology-inspection",
       "worker": true,
-      "core_ready": false,
+      "core_ready": true,
       "storage": "bounded immutable revision chain and atomic head/receipt in IndexedDB",
       "server_api_enabled": false,
       "contract_version": 1,
@@ -135,7 +135,8 @@
       "triage_persisted": true,
       "triage_max_decisions": 256,
       "triage_max_bytes": 2097152,
-      "triage_private_auth": false
+      "triage_private_auth": false,
+      "project_archive": "Unsigned verified complete revision chain, adjacent semantic diff and detached review report; atomic empty-project restore, persisted archive and fresh receipts"
     }
   },
   "web_version": "0.0.1",
@@ -148,7 +149,7 @@
     "start": "npm start",
     "usable_at": "C30",
     "complete_v1_at": "C40",
-    "core_ready": false,
+    "core_ready": true,
     "architecture": "docs/architecture/ADR-0003-open-source-local-first.md"
   },
   "runtime_limits": {

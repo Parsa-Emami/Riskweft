@@ -1,16 +1,18 @@
 {
   "schema_version": 1,
   "commit_id": "C30",
-  "scope": "Pre-correction candidate runtime evidence; not final C30 acceptance",
-  "passed": false,
-  "base_commit": "46d4ee966108d0c0e9a1a5f38f1df6fd21cef9aa",
-  "candidate_head": "7899e0e29a394f877060ca9e5728922c2111a27a",
-  "tested_git_commit": "1361a3d783db0d21a22c902d254d7be69b75ca82",
-  "tested_git_tree": "513ae69d5d6e95aeb0adc3cbfd06a84833ad74b8",
-  "source_identity": "sha256:088e1e6062a39a6e0052af1015bf6630ba156114e32cd02c434e39af368e597d",
-  "run_id": 47479699127,
-  "artifact_id": 15914669288,
-  "artifact_sha256": "sha256:ffe3835063aaeda507f45530c9ee10098288861bc09f09b08d7c030a1ade81cd",
+  "scope": "Verified supported local source installation and complete reference workflow (not private identity or remote deployment)",
+  "passed": true,
+  "verified_git_commit": "8ea21e08ca1efcd9a4050a56fde8df0e3572ef26",
+  "verified_git_tree": "fef3523553eff74f5de2ceb65638682ba4c7e3b7",
+  "tested_pr_merge_commit": "cc4e6c7f9d4fd706d0733585a255d1459bcadd6c",
+  "source_identity": "sha256:60d6e34c62552eb42c6e431c2d0b29f5da6d326a5cd147a7dcaf218fbbaac281",
+  "run_id": 47481671591,
+  "artifact_id": 15916751950,
+  "fixture_sha256": {
+    "tests/fixtures/riskweft/C30/positive.json": "d2da99f5f50131eff2126128aef600775eb7ecf94136a27df63db108f40edb1c",
+    "tests/fixtures/riskweft/C30/negative.json": "3cfbace18c7f3c1c4ffd21aafacf93cf8b742326a0a21943ccbe043963ad5b10"
+  },
   "toolchain": {
     "node": "v24.19.0",
     "npm": "11.17.0",
@@ -29,23 +31,6 @@
     "available_parallelism": 4,
     "ram_bytes": 16760320000
   },
-  "counts": {
-    "domain": 18,
-    "contracts": 28,
-    "storage": 255,
-    "browser": 159,
-    "c30_browser": 2
-  },
-  "clone": {
-    "passed": true,
-    "stagedTree": "513ae69d5d6e95aeb0adc3cbfd06a84833ad74b8",
-    "browserEngine": true,
-    "browserStorage": true,
-    "referenceCandidate": true,
-    "proof": "real git clone -> npm run setup -> web startup",
-    "coreReady": false
-  },
-  "performance_p95_ms": 293.249,
   "commands": [
     {
       "command": "git rev-parse HEAD",
@@ -258,17 +243,55 @@
       "artifact": null
     }
   ],
-  "core_ready": false,
-  "pending": [
-    "Corrected C30 end-to-end test and clean clone CI",
-    "CR-06 and final source-bound C30 evidence"
+  "clone": {
+    "passed": true,
+    "stagedTree": "fef3523553eff74f5de2ceb65638682ba4c7e3b7",
+    "browserEngine": true,
+    "browserStorage": true,
+    "referenceCandidate": true,
+    "proof": "real git clone -> npm run setup -> web startup",
+    "coreReady": false
+  },
+  "observed_reference": [
+    {
+      "scope": "C30 candidate; detached full revision archive and local recovery",
+      "archiveDigest": "913747ef375b18f046f4a6b741fc8010c70125e26b2ae7629edd9a3901b4c856",
+      "fingerprint": "9235da41384f12f08d804e1c00cdde89f4d9a3babb678c6a849d488106ced2a9",
+      "diff": "00f3d31b92ba08643a4ec22c1fdc87e16cb366023f9a67f172385b127e79a7aa",
+      "semantic_hash": "ba8aa8ef3b87861aeb8b9b65b9793e23a9b7e661297cb3b117ee85d94b327ee2",
+      "fixture_sha256": {
+        "positive.json": "d2da99f5f50131eff2126128aef600775eb7ecf94136a27df63db108f40edb1c",
+        "negative.json": "3cfbace18c7f3c1c4ffd21aafacf93cf8b742326a0a21943ccbe043963ad5b10"
+      }
+    },
+    {
+      "scope": "C30 candidate; detached full revision archive and local recovery",
+      "archiveDigest": "16d630d691810bde97760396a78239a2020cc358f82a1145a909fe742f273ec9",
+      "fingerprint": "233d770fc6dbfcc378d01942504978a6c89b16421206ca5ad2301942a59e4c23",
+      "diff": "00f3d31b92ba08643a4ec22c1fdc87e16cb366023f9a67f172385b127e79a7aa",
+      "semantic_hash": "ba8aa8ef3b87861aeb8b9b65b9793e23a9b7e661297cb3b117ee85d94b327ee2",
+      "fixture_sha256": {
+        "positive.json": "d2da99f5f50131eff2126128aef600775eb7ecf94136a27df63db108f40edb1c",
+        "negative.json": "3cfbace18c7f3c1c4ffd21aafacf93cf8b742326a0a21943ccbe043963ad5b10"
+      }
+    }
   ],
-  "last_failed_candidate": {
+  "core_ready": true,
+  "review": "CR-06",
+  "evidence": "docs/evidence/C30.json",
+  "previous_failed_candidate": {
     "head": "72a3bcdfc1a8d9ee74981abaa7c0de95dae30aba",
     "run_ids": [
       47480505719,
       47480505623
     ],
     "observed": "C30 continuous browser scenario exceeded 150000ms; Web Foundation 156 passed, 1 failed; domain 301 passed. Fresh persistent profile was read by a helper before the native adapter initialized the object store, creating an unhandled exception and unresolved promise. Correction requires CI confirmation."
-  }
+  },
+  "limitations": [
+    "Supported local browser-demo profile on Linux; Chromium full archive process restart, C26 detached portable draft also tested in Firefox. No private/multi-tenant identity, remote server engine or external security certification.",
+    "Unsigned archive integrity and reproducibility do not authenticate the author. Restored review declarations remain separately persisted and detached, never authoritative local decisions. Local receipt IDs are newly generated.",
+    "Complete retained history only, bounded archive 32 MiB, existing revision/receipt and provider quotas; no legacy-gap export or overwrite of nonempty project. Browser eviction, OS failure and physical secure erasure are outside demonstrated guarantee.",
+    "C28 constrained workload measured separately from end-to-end clone CI; actual benchmark cgroup 2 CPU / 4 GiB, not an exclusive hardware guarantee for every archive size.",
+    "No external accessibility audit, market validation, published artifact install or release certification; C31-C40 remain planned."
+  ]
 }

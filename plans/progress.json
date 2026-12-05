@@ -1,7 +1,7 @@
 {
   "version": "0.0.0",
   "project": "RiskWeft",
-  "readiness": "WEB_FOUNDATION",
+  "readiness": "LOCAL_USABLE",
   "market_validation": "UNVALIDATED",
   "commits": [
     {
@@ -268,10 +268,12 @@
     },
     {
       "id": "C30",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C30.json"
+      ],
+      "source_identity": "sha256:60d6e34c62552eb42c6e431c2d0b29f5da6d326a5cd147a7dcaf218fbbaac281",
+      "notes": "Verified merge 8ea21e0, identical tree to successful tested PR merge cc4e6c7; 460 runtime tests, full clean clone, CR-06. C31 next."
     },
     {
       "id": "C31",
@@ -351,5 +353,5 @@
     "backend_tests": "not_run_in_this_environment"
   },
   "roadmap_contract": "clone-to-run-oss-v1",
-  "current_core_ready": false
+  "current_core_ready": true
 }

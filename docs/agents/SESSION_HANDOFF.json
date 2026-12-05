@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "72a3bcdfc1a8d9ee74981abaa7c0de95dae30aba",
-  "scope": "C30 fix fresh-profile initialization and bounded snapshot diagnostics",
+  "base_commit": "8ea21e08ca1efcd9a4050a56fde8df0e3572ef26",
+  "scope": "C30 final source-bound acceptance, CR-06 and local readiness metadata",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -32,49 +32,60 @@
     "C26",
     "C27",
     "C28",
-    "C29"
+    "C29",
+    "C30"
   ],
   "commands": [
     {
-      "command": "PR #28 prior candidate CI",
+      "command": "node scripts/roadmap.mjs validate",
       "exit_code": 0,
-      "run_id": 47479699081
+      "run_id": 47481671591
     },
     {
-      "command": "PR #28 prior candidate CI",
+      "command": "npm run test:domain",
       "exit_code": 0,
-      "run_id": 47479699045
+      "run_id": 47481671559
     },
     {
-      "command": "PR #28 prior candidate CI",
+      "command": "npm run test:browser",
       "exit_code": 0,
-      "run_id": 47479699076
+      "run_id": 47481671559
     },
     {
-      "command": "PR #28 prior candidate CI",
+      "command": "npm run test:clone -- --engine --c30",
       "exit_code": 0,
-      "run_id": 47479699127
+      "run_id": 47481671591
     },
     {
-      "command": "PR #28 prior candidate CI",
+      "command": "bash scripts/benchmark-target.sh",
       "exit_code": 0,
-      "run_id": 47479699158
+      "run_id": 47481671591
     }
   ],
   "changed_paths": [
-    "tests/browser/clone-to-value.spec.ts",
-    "apps/web/tests/portable.spec.ts",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "plans/release-gates.json",
+    "product/project.json",
     "docs/evidence/private-install.json",
     "docs/architecture/C30-PROJECT-ARCHIVE.md",
+    "docs/evidence/C30.json",
+    "docs/reviews/C30.json",
     "docs/agents/SESSION_HANDOFF.json"
   ],
-  "blockers": [
-    "Latest source has not yet passed CI. CR-06 and C30 final evidence pending."
-  ],
-  "next_task": "C30",
-  "core_ready": false,
-  "candidate_source": "7899e0e29a394f877060ca9e5728922c2111a27a",
-  "verified_git_commit": "9df6fa09d5fc19d23df5a5bc46f2484151073031",
-  "verified_git_tree": "bd6e6931bd3fa91fb6a2985b81f9cd6c544791e7",
-  "source_identity": "sha256:f1228e249cb793ea617f3d03701399d640c8936abb3c4d62ba0f43c3f0c20fae"
+  "blockers": [],
+  "next_task": "C31",
+  "core_ready": true,
+  "candidate_source": "58ecd2d679a277edd3eb1952d8810732719dccb5",
+  "verified_git_commit": "8ea21e08ca1efcd9a4050a56fde8df0e3572ef26",
+  "verified_git_tree": "fef3523553eff74f5de2ceb65638682ba4c7e3b7",
+  "source_identity": "sha256:60d6e34c62552eb42c6e431c2d0b29f5da6d326a5cd147a7dcaf218fbbaac281",
+  "tested_pr_merge_commit": "cc4e6c7f9d4fd706d0733585a255d1459bcadd6c",
+  "limitations": [
+    "Supported local browser-demo profile on Linux; Chromium full archive process restart, C26 detached portable draft also tested in Firefox. No private/multi-tenant identity, remote server engine or external security certification.",
+    "Unsigned archive integrity and reproducibility do not authenticate the author. Restored review declarations remain separately persisted and detached, never authoritative local decisions. Local receipt IDs are newly generated.",
+    "Complete retained history only, bounded archive 32 MiB, existing revision/receipt and provider quotas; no legacy-gap export or overwrite of nonempty project. Browser eviction, OS failure and physical secure erasure are outside demonstrated guarantee.",
+    "C28 constrained workload measured separately from end-to-end clone CI; actual benchmark cgroup 2 CPU / 4 GiB, not an exclusive hardware guarantee for every archive size.",
+    "No external accessibility audit, market validation, published artifact install or release certification; C31-C40 remain planned."
+  ]
 }
