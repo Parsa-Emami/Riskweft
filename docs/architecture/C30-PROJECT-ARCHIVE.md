@@ -1,0 +1,3 @@
+# C30 project archive candidate
+
+Version 1 bounded unsigned envelope contains a complete verified revision snapshot (no legacy gaps), a verified portable report bound to the accepted head, and deterministic adjacent semantic diffs. Import verifies canonical envelope, SHA-256, snapshot/receipt/parent invariants, head identity, embedded report and reproduced diff bytes. Export refuses concurrent changes detected across snapshot/review reads. Inspection is detached and never imports authority or replaces local storage. Historical reviews remain declarations. Existing explicit local restore and recovered-model import remain unchanged. Full persistent archive recovery and CR-06 require separate acceptance; do not promote readiness before evidence.

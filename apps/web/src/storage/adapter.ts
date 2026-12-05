@@ -80,17 +80,17 @@ export class IndexedDbStorage implements RevisionStoragePort {
     demand(stableId(scope.owner)&&stableId(scope.project),'SCOPE_DENIED','Invalid storage scope.');
     this.scope=Object.freeze({...scope});this.authority=authority;this.deletion=new ScopedDeletion(this.scope,this.authority,this.fence);
   }
-  async archive(session:Session):Promise<RevisionArchive>{
+  async verifiedSnapshot(session:Session):Promise<RevisionSnapshot>{
     this.authority.check(session,this.scope);
     let db:IDBDatabase|undefined;
     try{
       db=await openDatabase();
       const snapshot=await snapshotTransaction(db,this.scope,'readonly',value=>this.fence.check(session,value)) as RevisionSnapshot;
       await verifyRevisionSnapshot(snapshot,this.scope);
-      const archive=await revisionArchive(snapshot);
-      this.authority.check(session,this.scope);return archive;
+      this.authority.check(session,this.scope);return snapshot;
     }catch(error){throw normalize(error);}finally{db?.close();}
   }
+  async archive(session:Session):Promise<RevisionArchive>{return revisionArchive(await this.verifiedSnapshot(session));}
   async read(session:Session):Promise<Head|null>{return (await this.archive(session)).head;}
   async commit(session:Session,request:CommitRequest):Promise<CommitResult>{
     this.authority.check(session,this.scope);

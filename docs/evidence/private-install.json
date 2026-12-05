@@ -2,14 +2,13 @@
   "schema_version": 1,
   "scope": "C30 candidate, not acceptance evidence",
   "passed": false,
-  "base_commit": "46d4ee966108d0c0e9a1a5f38f1df6fd21cef9aa",
+  "base_commit": "538d6c671257318b7832544ff25bba071efc188c",
   "core_ready": false,
   "commands": [],
   "pending": [
-    "clean-host runtime CI candidate execution",
-    "full revision-ledger and semantic-diff archive transport",
-    "complete negative matrix",
-    "CR-06 source-bound review"
+    "new source CI",
+    "persistent full-history recovery acceptance",
+    "CR-06"
   ],
   "candidate_command": "npm run test:c30:candidate"
 }

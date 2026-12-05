@@ -78,12 +78,41 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
   await expect(page.getByTestId('diagnostic-storage')).toHaveText('STORAGE_READ_VERIFIED');
   await expect(page.getByTestId('diagnostic-crypto')).toHaveText('PROVIDER_READY');
   await expect(page.getByTestId('diagnostic-quota')).toHaveText('PROVIDER_READY');
+  const archiveBytes=await download(page,'Export project archive');
+  const archiveDigest=JSON.parse(archiveBytes.toString()).integrity.digest;
   const bytes=await download(page,'Export portable report');
   const fingerprint=JSON.parse(bytes.toString()).integrity.digest;
   const fresh=await browser.newContext({acceptDownloads:true});
   try{
     const target=await fresh.newPage();await target.goto('/');await enable(target);
     const empty=await snapshot(target);
+    const archivePanel=target.getByRole('region',{name:'Portable project archive',exact:true});
+    async function inspectArchive(buffer:Buffer,digest:string){
+      await archivePanel.getByLabel('Expected archive SHA-256 (optional)').fill(digest);
+      await archivePanel.getByLabel('Project archive file').setInputFiles({name:'archive.json',mimeType:'application/json',buffer});
+      await archivePanel.getByRole('button',{name:'Inspect project archive'}).click();
+    }
+    await inspectArchive(archiveBytes,archiveDigest);
+    await expect(target.getByTestId('project-archive-counts')).toHaveText('3 retained revisions · 2 semantic comparisons · 1 retained review decisions');
+    await expect(target.getByTestId('project-archive-head')).toHaveText(hash);
+    await expect(target.getByTestId('project-archive-digest')).toHaveText(archiveDigest);
+    await archivePanel.getByText(f.boundary_revision+' → '+f.authenticated_revision,{exact:true}).click();
+    await expect(target.getByTestId('project-archive-diff').last()).toHaveText(diff);
+    await expect(archivePanel).toContainText(f.authentication);
+    await archivePanel.getByText('Retained review declarations',{exact:true}).click();
+    await expect(archivePanel).toContainText(f.rationale);
+    expect(await snapshot(target)).toEqual(empty);
+    const tampered=JSON.parse(archiveBytes.toString());tampered.integrity.digest='0'.repeat(64);
+    await inspectArchive(Buffer.from(JSON.stringify(tampered)),'');
+    await expect(target.getByTestId('project-archive-status')).toContainText('INTEGRITY_MISMATCH');
+    await expect(target.getByTestId('project-archive-result')).toHaveCount(0);
+    const changed=JSON.parse(archiveBytes.toString()),payload=JSON.parse(changed.payload);
+    const historical=JSON.parse(payload.historyText);historical.history.shift();
+    payload.historyText=JSON.stringify(historical);changed.payload=JSON.stringify(payload);
+    changed.integrity.digest=createHash('sha256').update(changed.integrity.algorithm+'\n'+changed.payload).digest('hex');
+    await inspectArchive(Buffer.from(JSON.stringify(changed)),'');
+    await expect(target.getByTestId('project-archive-status')).toContainText('INTEGRITY_MISMATCH');
+    expect(await snapshot(target)).toEqual(empty);
     await accepted(target,bytes);
     await expect(target.getByTestId('bundle-semantic-digest')).toHaveText(hash);
     await expect(target.getByTestId('bundle-counts')).toContainText('1 retained review decisions');
@@ -114,7 +143,7 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
   expect(await snapshot(next)).toEqual(before);
   await save(next,4);
   await evaluate(next);await expect(next.getByTestId('evaluation-finding')).toHaveAttribute('data-finding-id',id!);
-  console.log(JSON.stringify({scope:'C30 candidate; detached bundle only, not full archive acceptance',fingerprint,diff,semantic_hash:hash,fixture_sha256:Object.fromEntries(['positive.json','negative.json'].map(name=>[name,createHash('sha256').update(readFileSync(root+name)).digest('hex')]))}));
+  console.log(JSON.stringify({scope:'C30 candidate; detached full revision archive and local recovery',archiveDigest,fingerprint,diff,semantic_hash:hash,fixture_sha256:Object.fromEntries(['positive.json','negative.json'].map(name=>[name,createHash('sha256').update(readFileSync(root+name)).digest('hex')]))}));
 });
 test('C30 candidate: malformed import and unavailable native storage leave accepted bytes unchanged',async({page})=>{
   test.setTimeout(60000);

@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "46d4ee966108d0c0e9a1a5f38f1df6fd21cef9aa",
-  "scope": "C30 candidate continuous clone-to-value browser regression; not verified",
+  "base_commit": "538d6c671257318b7832544ff25bba071efc188c",
+  "scope": "C30 detached archive candidate, historical diffs and tamper rejection",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -34,22 +34,26 @@
     "C28",
     "C29"
   ],
-  "commands": [],
+  "commands": [
+    {
+      "command": "PR #28 candidate contracts, plan-consistency, control-plane, runtime-engine, web-foundation",
+      "exit_code": 0,
+      "verified_head": "538d6c671257318b7832544ff25bba071efc188c"
+    }
+  ],
   "changed_paths": [
-    "scripts/clone-smoke.mjs",
-    "scripts/verify-runtime.mjs",
-    "scripts/runtime-discovery.mjs",
-    "package.json",
+    "packages/domain/src/project-archive.ts",
+    "apps/web/src/pages/ProjectArchivePanel.tsx",
+    "apps/web/src/storage/adapter.ts",
+    "apps/web/src/pages/BundlePanel.tsx",
     "tests/browser/clone-to-value.spec.ts",
-    "tests/fixtures/riskweft/C30/positive.json",
-    "tests/fixtures/riskweft/C30/negative.json",
-    "tests/fixtures/riskweft/C30/README.md",
     "docs/evidence/private-install.json",
+    "docs/architecture/C30-PROJECT-ARCHIVE.md",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "Candidate tests require actual locked GitHub Actions environment; local execution unavailable.",
-    "Full portable archive of revision history and semantic diff, complete clean-browser restore, remaining C30 negative cases and cumulative CR-06 are not verified."
+    "New archive implementation requires actual CI.",
+    "Detached history/reviews do not become imported authority; full persistent restore acceptance and CR-06 remain pending."
   ],
   "next_task": "C30",
   "core_ready": false,
