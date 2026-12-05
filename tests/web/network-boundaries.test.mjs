@@ -19,8 +19,10 @@ async function fixture(t){
  t.after(async()=>{await stop();await rm(dir,{recursive:true,force:true});});
  return {dir,start,stop};
 }
+// The restart probe deliberately creates a new TCP connection, not a pooled
+// keep-alive socket belonging to the stopped listener. No retry masks a failure.
 function raw(port,path,headers={},method='GET'){
- return new Promise((resolve,reject)=>{const req=request({hostname:'127.0.0.1',port,path,headers,method,timeout:4000},res=>{let body='';res.setEncoding('utf8');res.on('data',v=>body+=v);res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,body}));});req.on('error',reject);req.on('timeout',()=>req.destroy(Error('HTTP deadline')));req.end();});
+ return new Promise((resolve,reject)=>{const req=request({hostname:'127.0.0.1',port,path,headers,method,timeout:4000,agent:false},res=>{let body='';res.setEncoding('utf8');res.on('data',v=>body+=v);res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,body}));});req.on('error',reject);req.on('timeout',()=>req.destroy(Error('HTTP deadline')));req.end();});
 }
 test('C32 exact loopback authority, no spoofed proxy admission and canonical static routes',async t=>{
  const f=await fixture(t),port=await f.start();
@@ -46,6 +48,7 @@ test('C32 cache/credential/query boundaries and restart with explicit missing as
   assert.equal((await raw(port,asset,{},'HEAD')).body,'');
  };
  await check();await f.stop();await f.start(port);await check();
+ assert.equal((await raw(port,'/healthz')).status,200);
  await rm(join(f.dir,'index.html'));assert.equal((await raw(port,'/readyz')).status,503);assert.equal((await raw(port,'/healthz')).status,200);
  console.log(JSON.stringify({scope:'C32 real network boundaries',passed:true,fixture_sha256:Object.fromEntries(await Promise.all(['positive.json','negative.json','README.md'].map(async n=>[root+n,createHash('sha256').update(await readFile(root+n)).digest('hex')]))),restart:true,cache_policy:true,provider_absent_explicit:true}));
 });

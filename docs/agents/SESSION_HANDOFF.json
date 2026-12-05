@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "60ddc243370d85232c2233c0af15d363e6390969",
-  "scope": "C32 local network and optional private TLS boundary candidate",
+  "base_commit": "129c98f522751ec716391efa3e283e61ec0e7e77",
+  "scope": "C32 correct restart probe TCP connection ownership and retarget accepted C31 main",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -38,26 +38,12 @@
   ],
   "commands": [],
   "changed_paths": [
-    "scripts/serve-web.mjs",
-    "apps/web/src/sw.ts",
-    "tests/fixtures/riskweft/C32/positive.json",
-    "tests/fixtures/riskweft/C32/negative.json",
-    "tests/fixtures/riskweft/C32/README.md",
     "tests/web/network-boundaries.test.mjs",
-    "tests/browser/network-boundaries.spec.ts",
-    "package.json",
-    "scripts/runtime-discovery.mjs",
-    ".github/workflows/runtime.yml",
-    "infra/deployment.md",
-    "docs/engineering/CLONE_TO_RUN.md",
     "docs/evidence/domain.json",
-    "ops/web/nginx.conf.template",
-    "ops/web/service.systemd",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "C32 real network and full CI evidence pending",
-    "C31 acceptance PR #31 must merge before C32 can be certified or merged."
+    "Latest corrected C32 CI and exact-source acceptance pending"
   ],
   "next_task": "C32",
   "core_ready": true,

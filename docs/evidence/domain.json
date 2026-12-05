@@ -9,6 +9,14 @@
   "verified_hosting": false,
   "commands": [],
   "pending": [
-    "Exact-source real HTTP, native browser origin/cache/restart, C31 release regression and full CI evidence; C31 acceptance merge prerequisite."
-  ]
+    "Confirm fresh TCP restart probe on latest CI, bind actual browser and HTTP evidence to reachable source, certify C32."
+  ],
+  "previous_failure": {
+    "head": "129c98f522751ec716391efa3e283e61ec0e7e77",
+    "run_ids": [
+      47488844904,
+      47488844908
+    ],
+    "observed": "Both real HTTP restart tests failed with ECONNRESET/socket hang up. Runtime engine/provider integration step passed. Probe reused default global HTTP agent across shutdown/rebind; correction explicitly creates a new connection, without retry or relaxed assertions."
+  }
 }
