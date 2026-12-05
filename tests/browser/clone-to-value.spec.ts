@@ -33,7 +33,7 @@ async function compare(p:Page){
   return await p.getByTestId('revision-diff-digest').innerText();
 }
 test('C30 candidate: continuous native workflow, detached transfer and local restore',async({page,context,browser})=>{
-  test.setTimeout(120000);
+  test.setTimeout(150000);
   expect(scenario.steps.map((s:{id:string})=>s.id)).toEqual(['open_model','add_boundary','evaluate','inspect_threat','edit_flow','semantic_diff','export_bundle','import_clean_browser','restart_restore']);
   await page.goto('/');
   await expect(page.getByTestId('diagnostic-engine')).toHaveText('ENGINE_READY');
@@ -128,6 +128,48 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     // Detached review declarations are not imported local authority.
     await expect(reopened.getByTestId('review-sequence')).toHaveText('0');
   }finally{await fresh.close();}
+  const restoredContext=await browser.newContext({acceptDownloads:true});
+  try{
+    const target=await restoredContext.newPage();await target.goto('/');
+    const archivePanel=target.getByRole('region',{name:'Portable project archive',exact:true});
+    async function inspectArchive(){
+      await archivePanel.getByLabel('Project archive file').setInputFiles({name:'archive.json',mimeType:'application/json',buffer:archiveBytes});
+      await archivePanel.getByRole('button',{name:'Inspect project archive'}).click();
+      await expect(target.getByTestId('project-archive-counts')).toHaveText('3 retained revisions · 2 semantic comparisons · 1 retained review decisions');
+    }
+    await inspectArchive();
+    const restoreButton=archivePanel.getByRole('button',{name:'Restore archive into empty local history'});
+    await expect(restoreButton).toBeDisabled();
+    await archivePanel.getByLabel('Restore confirmation').fill('RESTORE project-c03');
+    await restoreButton.click();
+    await expect(target.getByTestId('project-archive-status')).toContainText('Restored 3 revisions');
+    await enable(target);
+    await expect(target.getByTestId('storage-generation')).toHaveText('3');
+    await expect(target.getByTestId('accepted-semantic-hash')).toHaveText(hash);
+    expect(await compare(target)).toBe(diff);
+    const restored=await snapshot(target);
+    const sourceRows=before.values.filter((_,i)=>before.keys[i][2]==='revision');
+    const restoredRows=restored.values.filter((_,i)=>restored.keys[i][2]==='revision');
+    expect(restoredRows).toEqual(sourceRows);
+    const sourceLedger=before.values[before.keys.findIndex(k=>k[2]==='ledger')];
+    const restoredLedger=restored.values[restored.keys.findIndex(k=>k[2]==='ledger')];
+    expect(restoredLedger.map((r:any)=>r.operationId)).not.toEqual(sourceLedger.map((r:any)=>r.operationId));
+    await inspectArchive();
+    await archivePanel.getByLabel('Restore confirmation').fill('RESTORE project-c03');
+    await restoreButton.click();
+    await expect(target.getByTestId('project-archive-status')).toContainText('STALE_GENERATION');
+    expect(await snapshot(target)).toEqual(restored);
+    await target.close();
+    const restarted=await restoredContext.newPage();await restarted.goto('/');await enable(restarted);
+    expect(await snapshot(restarted)).toEqual(restored);
+    expect(await compare(restarted)).toBe(diff);
+    await expect(restarted.getByTestId('review-sequence')).toHaveText('0');
+    const detached=restarted.getByRole('region',{name:'Portable project archive',exact:true});
+    await detached.getByLabel('Project archive file').setInputFiles({name:'archive.json',mimeType:'application/json',buffer:archiveBytes});
+    await detached.getByRole('button',{name:'Inspect project archive'}).click();
+    await expect(restarted.getByTestId('project-archive-counts')).toHaveText('3 retained revisions · 2 semantic comparisons · 1 retained review decisions');
+    expect(await snapshot(restarted)).toEqual(restored);
+  }finally{await restoredContext.close();}
   expect(await snapshot(page)).toEqual(before);
   await page.close();
   const next=await context.newPage();await next.goto('/');await enable(next);

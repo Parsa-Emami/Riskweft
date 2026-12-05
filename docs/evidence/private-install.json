@@ -2,13 +2,12 @@
   "schema_version": 1,
   "scope": "C30 candidate, not acceptance evidence",
   "passed": false,
-  "base_commit": "538d6c671257318b7832544ff25bba071efc188c",
+  "base_commit": "5e99e0e6e4ce5fbc833b6aa906294e3a22ced2e4",
   "core_ready": false,
   "commands": [],
   "pending": [
     "new source CI",
-    "persistent full-history recovery acceptance",
-    "CR-06"
+    "CR-06 and verified C30 source evidence"
   ],
   "candidate_command": "npm run test:c30:candidate"
 }

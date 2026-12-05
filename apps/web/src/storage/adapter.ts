@@ -92,6 +92,33 @@ export class IndexedDbStorage implements RevisionStoragePort {
   }
   async archive(session:Session):Promise<RevisionArchive>{return revisionArchive(await this.verifiedSnapshot(session));}
   async read(session:Session):Promise<Head|null>{return (await this.archive(session)).head;}
+  // Explicit restore is limited to an empty history and never imports replay authority.
+  async restoreEmptyHistory(session:Session,source:RevisionSnapshot):Promise<CommitResult>{
+    this.authority.check(session,this.scope);
+    demand(!this.busy,'BUSY','One write per adapter allowed.');
+    this.busy=true;let db:IDBDatabase|undefined;
+    try{
+      const imported=structuredClone(source);
+      await verifyRevisionSnapshot(imported,this.scope);
+      demand(imported.head?.version===3&&imported.head.historyStart===1,'INTEGRITY_MISMATCH','Complete source history required.');
+      const restored:RevisionSnapshot={head:imported.head,history:imported.history,receipts:imported.history.map(r=>({operationId:crypto.randomUUID(),generation:r.generation,revisionId:r.revisionId,digest:r.digest,semanticHash:r.semanticHash}))};
+      await verifyRevisionSnapshot(restored,this.scope);
+      this.authority.check(session,this.scope);
+      db=await openDatabase();
+      const before=await snapshotTransaction(db,this.scope,'readonly',value=>this.fence.check(session,value)) as RevisionSnapshot;
+      await verifyRevisionSnapshot(before,this.scope);
+      demand(before.head===null&&before.receipts.length===0&&before.history.length===0,'STALE_GENERATION','Restore requires an empty local revision history. Existing data is never replaced.');
+      await checkQuota(restored);
+      return await snapshotTransaction(db,this.scope,'readwrite',value=>this.fence.check(session,value),(current,store)=>{
+        this.authority.check(session,this.scope);
+        demand(JSON.stringify(current)===JSON.stringify(before),'STALE_GENERATION','Local history changed; restore refused.');
+        appendRevisions(store,this.scope,restored.history);
+        store.put(restored.head,[this.scope.owner,this.scope.project,'head']);
+        store.put(restored.receipts,[this.scope.owner,this.scope.project,'ledger']);
+        return {receipt:restored.receipts.at(-1)!,replayed:false};
+      }) as CommitResult;
+    }catch(error){throw normalize(error);}finally{db?.close();this.busy=false;}
+  }
   async commit(session:Session,request:CommitRequest):Promise<CommitResult>{
     this.authority.check(session,this.scope);
     demand(!this.busy,'BUSY','One write per adapter allowed.');

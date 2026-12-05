@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "538d6c671257318b7832544ff25bba071efc188c",
-  "scope": "C30 detached archive candidate, historical diffs and tamper rejection",
+  "base_commit": "5e99e0e6e4ce5fbc833b6aa906294e3a22ced2e4",
+  "scope": "C30 project archive and explicit empty-history atomic restoration candidate",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -42,18 +42,16 @@
     }
   ],
   "changed_paths": [
-    "packages/domain/src/project-archive.ts",
-    "apps/web/src/pages/ProjectArchivePanel.tsx",
     "apps/web/src/storage/adapter.ts",
-    "apps/web/src/pages/BundlePanel.tsx",
+    "apps/web/src/pages/ProjectArchivePanel.tsx",
     "tests/browser/clone-to-value.spec.ts",
-    "docs/evidence/private-install.json",
     "docs/architecture/C30-PROJECT-ARCHIVE.md",
+    "docs/evidence/private-install.json",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "New archive implementation requires actual CI.",
-    "Detached history/reviews do not become imported authority; full persistent restore acceptance and CR-06 remain pending."
+    "New archive and restore implementation requires actual CI.",
+    "Review declarations remain detached; cumulative CR-06 and final C30 evidence pending."
   ],
   "next_task": "C30",
   "core_ready": false,
