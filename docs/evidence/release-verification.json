@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "commit_id": "C35",
+  "passed": false,
+  "scope": "Detached Ed25519 release verification, real C34-to-current artifact install/upgrade/compatible reader rollback; signed synthetic CI only",
+  "production_key_confirmed": false,
+  "publication_claim": false,
+  "pending": [
+    "Fresh distribution CI on accepted C34 baseline",
+    "Final cumulative CR-07 and source-bound acceptance"
+  ],
+  "commands": [],
+  "previous_failure": {
+    "run": 47500843220,
+    "job": 145614276927,
+    "stage": "upgraded archive download",
+    "message": "page.waitForEvent: Timeout 12000ms exceeded",
+    "signature_cli_success_observed": true
+  },
+  "dependency_acceptance": {
+    "phase": "C34",
+    "commit": "6ffc4ec77032d08a13df31590b32258228ba9bb0",
+    "status": "verified"
+  }
+}

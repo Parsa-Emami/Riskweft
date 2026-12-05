@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "license": "Apache-2.0",
+    "contains_real_data": false,
+    "origin": "Repository-owned C30 topology adapted for C35 native upgrade"
+  },
+  "previous_commit": "6ffc4ec77032d08a13df31590b32258228ba9bb0",
+  "channel": "synthetic-ci",
+  "old_sequence": 1,
+  "new_sequence": 2,
+  "model": {
+    "schema_version": 1,
+    "project_id": "project-c03",
+    "revision_id": "c35-before",
+    "components": [
+      {
+        "id": "client",
+        "kind": "external-actor",
+        "boundary_id": null
+      },
+      {
+        "id": "api",
+        "kind": "process",
+        "boundary_id": null
+      },
+      {
+        "id": "store",
+        "kind": "data-store",
+        "boundary_id": null
+      }
+    ],
+    "flows": [
+      {
+        "id": "request",
+        "source_id": "client",
+        "target_id": "api"
+      },
+      {
+        "id": "persist",
+        "source_id": "api",
+        "target_id": "store"
+      }
+    ],
+    "trust_boundaries": []
+  },
+  "pack": {
+    "schema_version": 1,
+    "id": "reference-pack",
+    "version": 1,
+    "rules": [
+      {
+        "id": "RW-REF-SPOOF-001",
+        "version": 1,
+        "title": "Unauthenticated crossing into process",
+        "category": "spoofing",
+        "severity": "high",
+        "mitigation": "Require authenticated requests at the trust boundary.",
+        "target": "flow",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "crossing",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target.kind",
+            "op": "eq",
+            "value": "process"
+          },
+          {
+            "field": "flow.authentication",
+            "op": "missing"
+          }
+        ]
+      }
+    ]
+  },
+  "boundary": {
+    "id": "service"
+  },
+  "upgrade_revision": "c35-after",
+  "stale_revision": "c35-stale",
+  "authentication": "verified-client",
+  "review_rationale": "Synthetic upgrade retains accepted review evidence."
+}
