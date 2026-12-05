@@ -1,6 +1,6 @@
 # RiskWeft C31 release packaging
 
-C31 packages the locally usable C30 browser engine. It does not publish a release, enable private identity or admit a server API. C31 acceptance requires actual reproducibility and extracted runtime tests; this implementation is a candidate until recorded evidence passes.
+C31 packages the locally usable C30 browser engine. It does not publish a release, enable private identity or admit a server API. C31 passed actual reproducibility, source rebuild, extracted runtime and native failure/replay tests on PR #30. See docs/evidence/C31.json for exact tested source and artifact hashes.
 
 ## Build and inspect
 
