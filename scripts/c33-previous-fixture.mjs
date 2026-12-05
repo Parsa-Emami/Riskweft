@@ -12,7 +12,9 @@ export async function previousFixture(){
  const tree=run('git',['rev-parse',spec.commit+'^{tree}'],{encoding:'utf8'}).trim();
  const dir=await mkdtemp(join(tmpdir(),'riskweft-c33-previous-'));
  try{
-  const archive=run('git',['archive','--format=tar',spec.commit,'package.json','packages/domain/src',spec.fixture]);
+  // Extract the entire tracked previous tree, including transitive JSON schemas in contracts/.
+  // Do not borrow current source, current schemas, or node_modules to make a previous export pass.
+  const archive=run('git',['archive','--format=tar',spec.commit]);
   run('tar',['-xf','-','-C',dir],{input:archive});
   const source=String.raw`
 import {readFileSync} from 'node:fs';
