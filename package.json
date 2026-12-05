@@ -62,7 +62,8 @@
     "test:ux": "playwright test tests/browser/full-workflow-accessibility.spec.ts --workers=1 --retries=0",
     "test:guide": "node --test tests/contracts/user-guide.test.mjs && playwright test tests/browser/user-guide.spec.ts --workers=1 --retries=0",
     "verify:release": "node scripts/verify-release.mjs",
-    "test:distribution": "node --test tests/release/upgrade-recovery.mjs"
+    "test:distribution": "node --test tests/release/upgrade-recovery.mjs",
+    "test:onboarding": "node scripts/clone-smoke.mjs --c36"
   },
   "dependencies": {
     "react": "19.3.1",
