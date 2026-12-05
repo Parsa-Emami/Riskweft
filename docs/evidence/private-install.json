@@ -260,7 +260,15 @@
   ],
   "core_ready": false,
   "pending": [
-    "New durable saved archive and true browser-process restart CI",
-    "CR-06 cumulative review and C30 evidence"
-  ]
+    "Corrected C30 end-to-end test and clean clone CI",
+    "CR-06 and final source-bound C30 evidence"
+  ],
+  "last_failed_candidate": {
+    "head": "72a3bcdfc1a8d9ee74981abaa7c0de95dae30aba",
+    "run_ids": [
+      47480505719,
+      47480505623
+    ],
+    "observed": "C30 continuous browser scenario exceeded 150000ms; Web Foundation 156 passed, 1 failed; domain 301 passed. Fresh persistent profile was read by a helper before the native adapter initialized the object store, creating an unhandled exception and unresolved promise. Correction requires CI confirmation."
+  }
 }

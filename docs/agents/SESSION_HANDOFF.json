@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "7899e0e29a394f877060ca9e5728922c2111a27a",
-  "scope": "C30 durable detached restored archive, fenced atomic recovery, restart and negative regressions",
+  "base_commit": "72a3bcdfc1a8d9ee74981abaa7c0de95dae30aba",
+  "scope": "C30 fix fresh-profile initialization and bounded snapshot diagnostics",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -62,18 +62,14 @@
     }
   ],
   "changed_paths": [
-    "apps/web/src/storage/adapter.ts",
-    "apps/web/src/pages/ProjectArchivePanel.tsx",
-    "apps/web/src/storage/deletion.ts",
-    "apps/web/src/pages/History.tsx",
     "tests/browser/clone-to-value.spec.ts",
-    "docs/architecture/C30-PROJECT-ARCHIVE.md",
+    "apps/web/tests/portable.spec.ts",
     "docs/evidence/private-install.json",
+    "docs/architecture/C30-PROJECT-ARCHIVE.md",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "New durable saved archive and true browser-process restart CI",
-    "CR-06 cumulative review and C30 evidence"
+    "Latest source has not yet passed CI. CR-06 and C30 final evidence pending."
   ],
   "next_task": "C30",
   "core_ready": false,

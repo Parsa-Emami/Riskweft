@@ -8,7 +8,24 @@ export async function open(context:BrowserContext){const p=await context.newPage
 export async function evaluate(p:Page,model=fixture.revision){await draft(p).fill(JSON.stringify(model));await rules(p).getByRole('button',{name:'Load bundled STRIDE pack'}).click();await rules(p).getByRole('button',{name:'Compile rule pack'}).click();await expect(p.getByTestId('rule-status')).toContainText('Compiled 8 rules');await rules(p).getByRole('button',{name:'Attach compiled digest'}).click();await p.getByRole('button',{name:'Evaluate architecture'}).click();await expect(p.getByTestId('evaluation-status')).toContainText('Evaluation complete',{timeout:15000});await review(p).getByRole('button',{name:'Enable local demo reviews'}).click();await expect(p.getByTestId('triage-status')).toContainText('Review history loaded');}
 export async function enable(p:Page){await local(p).getByRole('button',{name:'Enable local demo storage'}).click();await expect(local(p).getByRole('button',{name:'Commit revision locally'})).toBeEnabled();}
 export async function save(p:Page,n:number){await local(p).getByRole('button',{name:'Commit revision locally'}).click();await expect(p.getByTestId('storage-generation')).toHaveText(String(n));}
-export async function snapshot(p:Page){return p.evaluate(()=>new Promise<{keys:any[];values:any[]}>((resolve,reject)=>{const o=indexedDB.open('riskweft-local-c05',1);o.onerror=()=>reject(o.error);o.onsuccess=()=>{const db=o.result,tx=db.transaction('workspace'),s=tx.objectStore('workspace'),keys=s.getAllKeys(),values=s.getAll();tx.oncomplete=()=>{db.close();resolve({keys:keys.result,values:values.result});};tx.onabort=()=>{db.close();reject(tx.error);};};}));}
+export async function snapshot(p:Page){return p.evaluate(()=>new Promise<{keys:any[];values:any[]}>((resolve,reject)=>{
+  let db:IDBDatabase|undefined,done=false;
+  const fail=(error:unknown)=>{if(done)return;done=true;clearTimeout(timer);db?.close();reject(error);};
+  const timer=setTimeout(()=>fail(new Error('Native snapshot deadline exceeded')),10000);
+  const o=indexedDB.open('riskweft-local-c05',1);
+  // A read-only test helper must never create an empty database without its real store.
+  o.onupgradeneeded=()=>{o.transaction?.abort();fail(new Error('Workspace database has not been initialized by the storage adapter'));};
+  o.onerror=()=>fail(o.error);o.onblocked=()=>fail(new Error('Native snapshot open blocked'));
+  o.onsuccess=()=>{
+    db=o.result;if(done){db.close();return;}
+    try{
+      const tx=db.transaction('workspace'),s=tx.objectStore('workspace'),keys=s.getAllKeys(),values=s.getAll();
+      tx.oncomplete=()=>{if(done)return;done=true;clearTimeout(timer);db?.close();resolve({keys:keys.result,values:values.result});};
+      tx.onabort=()=>fail(tx.error??new Error('Native snapshot aborted'));
+      tx.onerror=()=>fail(tx.error??new Error('Native snapshot failed'));
+    }catch(e){fail(e);}
+  };
+}));}
 export async function download(p:Page,name:string){const waiting=p.waitForEvent('download');await p.getByRole('button',{name,exact:true}).click();const d=await waiting;return readFile((await d.path())!);}
 export async function inspect(p:Page,bytes:Buffer,digest=''){await bundle(p).getByLabel('Expected report SHA-256 (optional)').fill(digest);await bundle(p).getByLabel('Report file').setInputFiles({name:'transfer.json',mimeType:'application/json',buffer:bytes});await bundle(p).getByRole('button',{name:'Inspect portable report'}).click();}
 export async function accepted(p:Page,bytes:Buffer){await inspect(p,bytes,JSON.parse(bytes.toString()).integrity.digest);await expect(p.getByTestId('bundle-result')).toContainText('unsigned-untrusted');}

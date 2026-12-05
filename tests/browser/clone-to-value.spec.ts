@@ -37,6 +37,7 @@ async function compare(p:Page){
 }
 test('C30 candidate: continuous native workflow, detached transfer and local restore',async({page,context,browser})=>{
   test.setTimeout(150000);
+  page.setDefaultTimeout(10000);page.setDefaultNavigationTimeout(15000);
   expect(scenario.steps.map((s:{id:string})=>s.id)).toEqual(['open_model','add_boundary','evaluate','inspect_threat','edit_flow','semantic_diff','export_bundle','import_clean_browser','restart_restore']);
   await page.goto('/');
   await expect(page.getByTestId('diagnostic-engine')).toHaveText('ENGINE_READY');
@@ -81,13 +82,14 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
   await expect(page.getByTestId('diagnostic-storage')).toHaveText('STORAGE_READ_VERIFIED');
   await expect(page.getByTestId('diagnostic-crypto')).toHaveText('PROVIDER_READY');
   await expect(page.getByTestId('diagnostic-quota')).toHaveText('PROVIDER_READY');
+  console.log('C30 checkpoint: source accepted and compared');
   const archiveBytes=await download(page,'Export project archive');
   const archiveDigest=JSON.parse(archiveBytes.toString()).integrity.digest;
   const bytes=await download(page,'Export portable report');
   const fingerprint=JSON.parse(bytes.toString()).integrity.digest;
   const fresh=await browser.newContext({acceptDownloads:true});
   try{
-    const target=await fresh.newPage();await target.goto('/');await enable(target);
+    const target=await fresh.newPage();target.setDefaultTimeout(10000);target.setDefaultNavigationTimeout(15000);await target.goto('/');await enable(target);
     const empty=await snapshot(target);
     const archivePanel=target.getByRole('region',{name:'Portable project archive',exact:true});
     async function inspectArchive(buffer:Buffer,digest:string){
@@ -133,11 +135,16 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     // Detached review declarations are not imported local authority.
     await expect(reopened.getByTestId('review-sequence')).toHaveText('0');
   }finally{await fresh.close();}
+  console.log('C30 checkpoint: detached transfer and negative integrity cases passed');
   const profile=await mkdtemp(join(tmpdir(),'riskweft-c30-'));
-  const options={headless:true,acceptDownloads:true,...(process.env.WEB_TEST_CHROMIUM?{executablePath:process.env.WEB_TEST_CHROMIUM,args:['--no-sandbox']}:{})};
+  const options={headless:true,acceptDownloads:true,timeout:15000,...(process.env.WEB_TEST_CHROMIUM?{executablePath:process.env.WEB_TEST_CHROMIUM,args:['--no-sandbox']}:{})};
   let restoredContext=await chromium.launchPersistentContext(profile,options);
   try{
     const target=await restoredContext.newPage();await target.goto('http://127.0.0.1:4173/');
+    target.setDefaultTimeout(10000);target.setDefaultNavigationTimeout(15000);
+    // A fresh profile has no workspace store until the real storage adapter initializes it.
+    await enable(target);
+    await expect(target.getByTestId('storage-generation')).toHaveText('0');
     const archivePanel=target.getByRole('region',{name:'Portable project archive',exact:true});
     async function inspectArchive(){
       await archivePanel.getByLabel('Project archive file').setInputFiles({name:'archive.json',mimeType:'application/json',buffer:archiveBytes});
@@ -149,17 +156,22 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     await expect(restoreButton).toBeDisabled();
     await archivePanel.getByLabel('Restore confirmation').fill('RESTORE project-c03');
     const empty=await snapshot(target);
+    expect(empty).toEqual({keys:[],values:[]});
+    console.log('C30 checkpoint: clean persistent profile initialized');
     await target.evaluate(()=>Object.defineProperty(navigator.storage,'estimate',{configurable:true,value:async()=>({usage:100,quota:100})}));
     await restoreButton.click();await expect(target.getByTestId('project-archive-status')).toContainText('QUOTA_EXCEEDED');
     expect(await snapshot(target)).toEqual(empty);
+    console.log('C30 checkpoint: quota rejection preserved empty history');
     await target.evaluate(()=>Reflect.deleteProperty(navigator.storage,'estimate'));
     await target.evaluate(()=>{const native=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(value,key){const req=native.call(this,value,key);if(Array.isArray(key)&&key[2]==='restored-archive-v1'){IDBObjectStore.prototype.put=native;req.addEventListener('success',()=>this.transaction.abort(),{once:true});}return req;};});
     await restoreButton.click();await expect(target.getByTestId('project-archive-status')).toContainText('INTERRUPTED');
     expect(await snapshot(target)).toEqual(empty);
+    console.log('C30 checkpoint: native transaction abort preserved empty history');
     await restoreButton.click();
     await expect(target.getByTestId('project-archive-status')).toContainText('Restored 3 revisions');
     await enable(target);
     await expect(target.getByTestId('storage-generation')).toHaveText('3');
+    console.log('C30 checkpoint: atomic restore accepted');
     await expect(target.getByTestId('accepted-semantic-hash')).toHaveText(hash);
     expect(await compare(target)).toBe(diff);
     const restored=await snapshot(target);
@@ -176,7 +188,7 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     expect(await snapshot(target)).toEqual(restored);
     await restoredContext.close();
     restoredContext=await chromium.launchPersistentContext(profile,options);
-    const restarted=await restoredContext.newPage();await restarted.goto('http://127.0.0.1:4173/');await enable(restarted);
+    const restarted=await restoredContext.newPage();restarted.setDefaultTimeout(10000);restarted.setDefaultNavigationTimeout(15000);await restarted.goto('http://127.0.0.1:4173/');await enable(restarted);
     expect(await snapshot(restarted)).toEqual(restored);
     expect(await compare(restarted)).toBe(diff);
     await expect(restarted.getByTestId('review-sequence')).toHaveText('0');
@@ -187,10 +199,11 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
     await detached.getByText('Retained review declarations',{exact:true}).click();
     await expect(detached).toContainText(f.rationale);
     expect(await snapshot(restarted)).toEqual(restored);
+    console.log('C30 checkpoint: new Chromium process recovered archive and review declarations');
   }finally{await restoredContext.close();await rm(profile,{recursive:true,force:true});}
   expect(await snapshot(page)).toEqual(before);
   await page.close();
-  const next=await context.newPage();await next.goto('/');await enable(next);
+  const next=await context.newPage();next.setDefaultTimeout(10000);next.setDefaultNavigationTimeout(15000);await next.goto('/');await enable(next);
   await expect(next.getByTestId('storage-generation')).toHaveText('3');
   await expect(next.getByTestId('accepted-semantic-hash')).toHaveText(hash);
   expect(await snapshot(next)).toEqual(before);
@@ -206,7 +219,7 @@ test('C30 candidate: continuous native workflow, detached transfer and local res
   console.log(JSON.stringify({scope:'C30 candidate; detached full revision archive and local recovery',archiveDigest,fingerprint,diff,semantic_hash:hash,fixture_sha256:Object.fromEntries(['positive.json','negative.json'].map(name=>[name,createHash('sha256').update(readFileSync(root+name)).digest('hex')]))}));
 });
 test('C30 candidate: malformed import and unavailable native storage leave accepted bytes unchanged',async({page})=>{
-  test.setTimeout(60000);
+  test.setTimeout(60000);page.setDefaultTimeout(10000);page.setDefaultNavigationTimeout(15000);
   await page.goto('/');await enable(page);
   await upload(page,f.initial);await expect(page.getByTestId('import-status')).toContainText('Imported as draft');
   await save(page,1);const before=await snapshot(page),text=await draft(page).inputValue();
