@@ -1,3 +1,4 @@
+# C31 runtime archive: verify complete SHA256SUMS.txt and use the extracted runtime root; keep upstream loopback and default deny.
 # Replace every __PLACEHOLDER__, run nginx -t, then enable the site.
 # All external traffic is denied until reviewed trusted CIDRs are explicitly added.
 server {

@@ -33,6 +33,8 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium firefox
       - name: Execute real engine, contracts and provider integration
         run: npm run test:runtime
+      - name: Verify reproducible complete release and native recovery
+        run: npm run test:release
       - name: Upload source-bound runtime reports
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
