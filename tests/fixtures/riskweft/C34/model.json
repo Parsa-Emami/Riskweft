@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_id": "project-c03",
+  "revision_id": "c34-initial",
+  "components": [
+    {
+      "id": "client",
+      "kind": "external-actor",
+      "boundary_id": null
+    },
+    {
+      "id": "api",
+      "kind": "process",
+      "boundary_id": null
+    },
+    {
+      "id": "store",
+      "kind": "data-store",
+      "boundary_id": null
+    }
+  ],
+  "flows": [
+    {
+      "id": "request",
+      "source_id": "client",
+      "target_id": "api"
+    },
+    {
+      "id": "persist",
+      "source_id": "api",
+      "target_id": "store"
+    }
+  ],
+  "trust_boundaries": []
+}

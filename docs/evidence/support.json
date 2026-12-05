@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "commit_id": "C34",
+  "passed": false,
+  "scope": "Public local install/usage, recovery, contribution, licenses, support and private reporting",
+  "public_repository": true,
+  "public_issue_tracker": true,
+  "private_reporting": {
+    "intended_url": "https://github.com/Parsa-Emami/Riskweft/security/advisories/new",
+    "confirmed": false,
+    "observed": "Repository API confirms public repo and ordinary issues enabled; allowed connector rejects private-vulnerability-reporting status endpoint; public page check inaccessible. No private route confirmed.",
+    "required": "Maintainer enable and verify private report form or explicitly authorize alternative private channel."
+  },
+  "pending": [
+    "C33 accepted on main",
+    "C34 actual guide regression and full CI",
+    "Independent fresh-reader UAT or clearly scoped automated walkthrough",
+    "Confirmed private vulnerability reporting route"
+  ],
+  "commands": []
+}

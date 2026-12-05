@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "d02cab954fcdf4d7f49bfa18e5a5c67d54e1de3d",
-  "scope": "C33 full keyboard/table workflow, failure recovery and previous accepted milestone compatibility candidate",
+  "base_commit": "e0e29d86809ae6e60cea1d7727c99a89d1d743c7",
+  "scope": "C34 documentation and actual guide regression candidate stacked on C33",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -39,20 +39,28 @@
   ],
   "commands": [],
   "changed_paths": [
-    "tests/fixtures/riskweft/C33/positive.json",
-    "tests/fixtures/riskweft/C33/negative.json",
-    "tests/fixtures/riskweft/C33/README.md",
-    "scripts/c33-previous-fixture.mjs",
-    "tests/browser/full-workflow-accessibility.spec.ts",
+    "tests/fixtures/riskweft/C34/positive.json",
+    "tests/fixtures/riskweft/C34/negative.json",
+    "tests/fixtures/riskweft/C34/model.json",
+    "tests/fixtures/riskweft/C34/rule-pack.json",
+    "tests/fixtures/riskweft/C34/README.md",
+    "README.md",
+    "docs/release/USER_GUIDE.md",
+    "SECURITY.md",
+    "OPEN_SOURCE.md",
+    "CONTRIBUTING.md",
+    "docs/engineering/CLONE_TO_RUN.md",
+    "tests/contracts/user-guide.test.mjs",
+    "tests/browser/user-guide.spec.ts",
     "package.json",
     "scripts/runtime-discovery.mjs",
-    ".github/workflows/web.yml",
-    "docs/evidence/ux.json",
-    "docs/engineering/UX_ACCEPTANCE.md",
+    "docs/evidence/support.json",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "Actual C33 browser and previous-source replay, cumulative CI and source-bound final acceptance pending"
+    "C33 exact-source acceptance must finish before C34 merge/certification.",
+    "C34 private vulnerability reporting route unconfirmed; maintainer verification required.",
+    "C34 actual guide and full CI pending; no independent fresh-reader UAT claimed."
   ],
   "next_task": "C33",
   "core_ready": true,
