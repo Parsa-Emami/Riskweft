@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "f5aae32c938e8a761d729ac5394cdf2d3e18ec72",
-  "scope": "C35 final source-bound acceptance and CR-07",
+  "base_commit": "4f83bba19eed392b066b6d8c8b581a96e0a4179c",
+  "scope": "C36 candidate stacked on C35 acceptance; separate clean runner and actual guide workflow/restart",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -288,19 +288,26 @@
     }
   ],
   "changed_paths": [
-    "docs/evidence/C35.json",
-    "docs/reviews/C35.json",
-    "docs/evidence/release-verification.json",
-    "plans/progress.json",
-    "plans/project-state.json",
-    "docs/release/ARTIFACTS.md",
-    "docs/engineering/WEB_RUNBOOK.md",
+    "tests/fixtures/riskweft/C36/positive.json",
+    "tests/fixtures/riskweft/C36/negative.json",
+    "tests/fixtures/riskweft/C36/README.md",
+    "tests/browser/onboarding.spec.ts",
+    "scripts/onboarding-smoke.mjs",
+    "scripts/clone-smoke.mjs",
+    "tests/scenarios/clone-to-value.json",
+    "package.json",
+    "scripts/runtime-discovery.mjs",
+    ".github/workflows/runtime.yml",
+    "scripts/verify-runtime.mjs",
+    "docs/product/ONBOARDING_RESULTS.md",
+    "docs/evidence/C36.json",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "C36-C40 remain unimplemented/unverified; no production signing or publication authorization."
+    "C35 acceptance PR #40 runtime retry and web retry pending.",
+    "C36 separate clean-environment job and cumulative CI pending; do not mark verified until C35 merged."
   ],
-  "next_task": "C36",
+  "next_task": "C35",
   "core_ready": true,
   "candidate_source": "5430171172debd3e326b4d2a532027da713eceab",
   "verified_git_commit": "f5aae32c938e8a761d729ac5394cdf2d3e18ec72",

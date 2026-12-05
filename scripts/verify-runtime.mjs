@@ -50,7 +50,7 @@ try{
     const files=discover(root,group);demand(files.every(file=>tracked.has(file)),'Untracked runtime test.');
     collected[group.name]=files;
     if(group.name==='browser'){
-      const report=run(process.execPath,['node_modules/@playwright/test/cli.js','test','--reporter=json','--retries=0',...files],'browser.json',240000);
+      const report=run(process.execPath,['node_modules/@playwright/test/cli.js','test','--reporter=json','--retries=0',...files],'browser.json',360000);
       counts.browser=browserCounts(JSON.parse(report),files,group.minimum);
     }else{
       counts[group.name]={};

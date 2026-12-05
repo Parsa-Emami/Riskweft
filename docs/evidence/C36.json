@@ -1,0 +1,18 @@
+{
+  "planning_template": false,
+  "commit_id": "C36",
+  "requirement": "N36",
+  "passed": false,
+  "scope": "Separate clean environment transport clone and public guide workflow; actual native persistent process restart, explicit negative cases and layout invariant; automated effort measurements only",
+  "fixture_license": "Apache-2.0",
+  "commands": [],
+  "results": [],
+  "pending": [
+    "C35 final acceptance on main",
+    "Separate clean-environment job and cumulative CI",
+    "Source-bound final evidence and acceptance merge"
+  ],
+  "observed_limitations": [
+    "No external human contributor or customer pilot; exact candidate transport clone, not live remote default branch."
+  ]
+}
