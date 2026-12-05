@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "commit_id": "C33",
+  "scope": "Keyboard/table reference workflow, responsive CSS viewports, native failure recovery and actual previous milestone compatibility",
+  "passed": false,
+  "core_ready": true,
+  "supported_claim": "Linux x64 locked Chromium only for this full workflow; historical C26 Firefox portability separate",
+  "pending": [
+    "Actual full C33 browser and cumulative CI; source-bound acceptance evidence"
+  ],
+  "commands": [],
+  "previous_commit": "d02cab954fcdf4d7f49bfa18e5a5c67d54e1de3d",
+  "viewports": [
+    {
+      "width": 360,
+      "height": 800
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

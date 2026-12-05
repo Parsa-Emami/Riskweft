@@ -1,0 +1,3 @@
+# C33 synthetic accessibility and compatibility fixtures
+
+Repository-authored Apache-2.0; no real data. The two viewports are CSS viewport sizes on the locked desktop Chromium/Linux environment, not physical-device certification. `scripts/c33-previous-fixture.mjs` extracts the actual pinned C32 domain source and the earlier synthetic fixture via Git, executes the old compiler/engine/revision/export code in an isolated directory, and returns its native-format model, report and archive with observed hashes. This is a previous milestone compatibility check, not a public N-1 release claim. Missing previous Git objects fail explicitly. Fixtures are inputs/expected results, not execution evidence.
