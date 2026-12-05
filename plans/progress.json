@@ -295,10 +295,12 @@
     },
     {
       "id": "C33",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C33.json"
+      ],
+      "source_identity": "sha256:504951fb50e4c41fe73c37388ab66f2d6a474dae717ef74ace8e225efd2cd924",
+      "notes": "Verified merge fbf191f identical tree to CI-tested a389b57; five passing workflows, 465 cumulative tests (164 browser), actual keyboard workflow 360/1440, native failure recovery and real previous C32 source compatibility. C34 next."
     },
     {
       "id": "C34",
