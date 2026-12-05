@@ -1,0 +1,130 @@
+import {test,expect,type Page} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {bundle,local,review,rules,draft,enable,save,snapshot,download,inspect,accepted} from '../../apps/web/tests/portable.spec';
+import {history,selectRestore} from '../../apps/web/tests/history.spec';
+
+const root='tests/fixtures/riskweft/C30/';
+const f=JSON.parse(readFileSync(root+'positive.json','utf8'));
+const n=JSON.parse(readFileSync(root+'negative.json','utf8'));
+const scenario=JSON.parse(readFileSync('tests/scenarios/clone-to-value.json','utf8'));
+const panel=(p:Page)=>p.getByRole('region',{name:'Revision comparison',exact:true});
+const status=(p:Page)=>p.getByTestId('storage-status');
+async function upload(p:Page,value:unknown){
+  await p.getByLabel('Choose portable model').setInputFiles({name:'c30-model.json',mimeType:'application/json',buffer:Buffer.from(typeof value==='string'?value:JSON.stringify(value))});
+}
+async function compile(p:Page,attach:boolean){
+  await rules(p).getByLabel('Rule pack JSON').fill(JSON.stringify(f.pack));
+  await rules(p).getByRole('button',{name:'Compile rule pack'}).click();
+  await expect(p.getByTestId('rule-status')).toContainText('Compiled 1 rules');
+  if(attach){await rules(p).getByRole('button',{name:'Attach compiled digest'}).click();await expect(p.getByTestId('rule-status')).toContainText('Digest attached');}
+}
+async function evaluate(p:Page){
+  await p.getByRole('button',{name:'Evaluate architecture'}).click();
+  await expect(p.getByTestId('evaluation-status')).toContainText('Evaluation complete',{timeout:15000});
+  await expect(p.getByTestId('evaluation-result')).toBeVisible();
+}
+async function compare(p:Page){
+  await panel(p).getByLabel('Base revision').selectOption(f.boundary_revision);
+  await panel(p).getByLabel('Target revision').selectOption(f.authenticated_revision);
+  await panel(p).getByRole('button',{name:'Compare revisions'}).click();
+  await expect(p.getByTestId('revision-change').filter({hasText:'authentication'})).toContainText(f.authentication);
+  await panel(p).getByText('Comparison identity',{exact:true}).click();
+  return await p.getByTestId('revision-diff-digest').innerText();
+}
+test('C30 candidate: continuous native workflow, detached transfer and local restore',async({page,context,browser})=>{
+  test.setTimeout(120000);
+  expect(scenario.steps.map((s:{id:string})=>s.id)).toEqual(['open_model','add_boundary','evaluate','inspect_threat','edit_flow','semantic_diff','export_bundle','import_clean_browser','restart_restore']);
+  await page.goto('/');
+  await expect(page.getByTestId('diagnostic-engine')).toHaveText('ENGINE_READY');
+  await enable(page);
+  await upload(page,f.initial);
+  await expect(page.getByTestId('import-status')).toContainText('Imported as draft');
+  await compile(page,true);
+  await save(page,1);
+  const first=JSON.parse(await draft(page).inputValue());
+  const bounded={...first,revision_id:f.boundary_revision,trust_boundaries:[f.boundary],components:first.components.map((c:any)=>({...c,boundary_id:c.id==='client'?null:f.boundary.id}))};
+  await draft(page).fill(JSON.stringify(bounded));
+  await save(page,2);
+  await evaluate(page);
+  const finding=page.getByTestId('evaluation-finding');
+  await expect(finding).toHaveCount(1);
+  await expect(finding).toHaveAttribute('data-rule-id',f.expected_rule);
+  const id=await finding.getAttribute('data-finding-id');
+  const digest=await page.getByTestId('evaluation-digest').innerText();
+  await evaluate(page);
+  await expect(finding).toHaveAttribute('data-finding-id',id!);
+  await expect(page.getByTestId('evaluation-digest')).toHaveText(digest);
+  await finding.locator('summary').click();
+  await expect(finding).toContainText('Suggested mitigation');
+  await expect(finding.getByTestId('threat-inspector')).toBeVisible();
+  await review(page).getByRole('button',{name:'Enable local demo reviews'}).click();
+  await expect(page.getByTestId('triage-status')).toContainText('Review history loaded');
+  await page.getByTestId('triage-row').first().getByRole('button').click();
+  await review(page).getByLabel('Reviewer rationale').fill(f.rationale);
+  await review(page).getByRole('button',{name:'Record review decision'}).click();
+  await expect(page.getByTestId('review-sequence')).toHaveText('1');
+  const authenticated={...bounded,revision_id:f.authenticated_revision,flows:bounded.flows.map((flow:any)=>flow.id==='request'?{...flow,authentication:f.authentication}:flow)};
+  await draft(page).fill(JSON.stringify(authenticated));
+  await evaluate(page);
+  await expect(page.getByTestId('evaluation-summary')).toContainText('0 findings');
+  await expect(page.getByTestId('review-timeline')).toContainText(f.rationale);
+  await save(page,3);
+  const hash=await page.getByTestId('accepted-semantic-hash').innerText();
+  const diff=await compare(page);
+  const before=await snapshot(page);
+  await page.getByRole('button',{name:'Check runtime readiness'}).click();
+  await expect(page.getByTestId('diagnostic-status')).toContainText('Readiness snapshot complete',{timeout:20000});
+  await expect(page.getByTestId('diagnostic-storage')).toHaveText('STORAGE_READ_VERIFIED');
+  await expect(page.getByTestId('diagnostic-crypto')).toHaveText('PROVIDER_READY');
+  await expect(page.getByTestId('diagnostic-quota')).toHaveText('PROVIDER_READY');
+  const bytes=await download(page,'Export portable report');
+  const fingerprint=JSON.parse(bytes.toString()).integrity.digest;
+  const fresh=await browser.newContext({acceptDownloads:true});
+  try{
+    const target=await fresh.newPage();await target.goto('/');await enable(target);
+    const empty=await snapshot(target);
+    await accepted(target,bytes);
+    await expect(target.getByTestId('bundle-semantic-digest')).toHaveText(hash);
+    await expect(target.getByTestId('bundle-counts')).toContainText('1 retained review decisions');
+    expect(await snapshot(target)).toEqual(empty);
+    await bundle(target).getByLabel('Recovered draft revision ID').fill(f.recovered_revision);
+    const recovered=await download(target,'Download recovered model draft');
+    await upload(target,recovered.toString());await expect(target.getByTestId('import-status')).toContainText('Imported as draft');
+    await save(target,1);
+    await expect(target.getByTestId('accepted-semantic-hash')).toHaveText(hash);
+    const persisted=await snapshot(target);
+    await target.close();const reopened=await fresh.newPage();await reopened.goto('/');await enable(reopened);
+    expect(await snapshot(reopened)).toEqual(persisted);
+    // Detached review declarations are not imported local authority.
+    await expect(reopened.getByTestId('review-sequence')).toHaveText('0');
+  }finally{await fresh.close();}
+  expect(await snapshot(page)).toEqual(before);
+  await page.close();
+  const next=await context.newPage();await next.goto('/');await enable(next);
+  await expect(next.getByTestId('storage-generation')).toHaveText('3');
+  await expect(next.getByTestId('accepted-semantic-hash')).toHaveText(hash);
+  expect(await snapshot(next)).toEqual(before);
+  expect(await compare(next)).toBe(diff);
+  await compile(next,false);await evaluate(next);
+  await review(next).getByRole('button',{name:'Enable local demo reviews'}).click();
+  await expect(next.getByTestId('review-sequence')).toHaveText('1');
+  await selectRestore(next,f.boundary_revision,f.restored_revision);
+  await expect(status(next)).toContainText('Restored revision staged');
+  expect(await snapshot(next)).toEqual(before);
+  await save(next,4);
+  await evaluate(next);await expect(next.getByTestId('evaluation-finding')).toHaveAttribute('data-finding-id',id!);
+  console.log(JSON.stringify({scope:'C30 candidate; detached bundle only, not full archive acceptance',fingerprint,diff,semantic_hash:hash,fixture_sha256:Object.fromEntries(['positive.json','negative.json'].map(name=>[name,createHash('sha256').update(readFileSync(root+name)).digest('hex')]))}));
+});
+test('C30 candidate: malformed import and unavailable native storage leave accepted bytes unchanged',async({page})=>{
+  test.setTimeout(60000);
+  await page.goto('/');await enable(page);
+  await upload(page,f.initial);await expect(page.getByTestId('import-status')).toContainText('Imported as draft');
+  await save(page,1);const before=await snapshot(page),text=await draft(page).inputValue();
+  await upload(page,n.malformed_json);await expect(page.getByTestId('import-status')).toContainText(n.invalid_model_code);
+  await expect(draft(page)).toHaveValue(text);expect(await snapshot(page)).toEqual(before);
+  await page.evaluate(()=>{const d=Object.getOwnPropertyDescriptor(globalThis,'indexedDB');Object.defineProperty(globalThis,'__c30Restore',{configurable:true,value:()=>{if(d)Object.defineProperty(globalThis,'indexedDB',d);else Reflect.deleteProperty(globalThis,'indexedDB');}});Object.defineProperty(globalThis,'indexedDB',{configurable:true,value:undefined});});
+  try{await local(page).getByRole('button',{name:'Recover accepted revision'}).click();await expect(status(page)).toContainText(n.provider_code);}
+  finally{await page.evaluate(()=>Reflect.get(globalThis,'__c30Restore')());}
+  expect(await snapshot(page)).toEqual(before);
+});

@@ -95,8 +95,14 @@ try {
     console.log(run(process.execPath,['--input-type=module','-e',script,base],checkout,{timeout:45000}));
     browserEngine=true;browserStorage=true;
   }
+  let referenceCandidate = false;
+  if (process.argv.includes('--c30')) {
+    // Playwright owns npm start on the cloned checkout, not the parent workspace.
+    console.log(run(process.execPath,[process.env.npm_execpath,'run','test:browser','--','tests/browser/clone-to-value.spec.ts','--workers=1','--retries=0'],checkout,{timeout:180000}));
+    referenceCandidate = true;
+  }
   console.log(JSON.stringify({
-    passed: true, stagedTree: tree, browserEngine, browserStorage,
+    passed: true, stagedTree: tree, browserEngine, browserStorage, referenceCandidate,
     proof: 'real git clone -> npm run setup -> web startup', coreReady: false,
   }));
 } finally {
