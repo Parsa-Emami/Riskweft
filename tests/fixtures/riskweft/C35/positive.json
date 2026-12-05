@@ -5,7 +5,7 @@
     "contains_real_data": false,
     "origin": "Repository-owned C30 topology adapted for C35 native upgrade"
   },
-  "previous_commit": "8bc6715f9e849eca667337e79515585a965515de",
+  "previous_commit": "6ffc4ec77032d08a13df31590b32258228ba9bb0",
   "channel": "synthetic-ci",
   "old_sequence": 1,
   "new_sequence": 2,

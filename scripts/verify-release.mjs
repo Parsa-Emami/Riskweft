@@ -7,7 +7,7 @@ import {sha,verifyRelease} from './release-integrity.mjs';
 const domain='riskweft-release-ed25519-v1\n';
 const hex=(v,n)=>typeof v==='string'&&new RegExp('^[a-f0-9]{'+n+'}$').test(v);
 const fail=(ok,code)=>{if(!ok)throw new Error(code);};
-const exact=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===keys.slice().sort().join(',');
+const exact=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const integer=v=>Number.isSafeInteger(v)&&v>0;
 const boundedRead=async(path,max)=>{const st=await lstat(path);fail(st.isFile()&&!st.isSymbolicLink()&&st.size<=max,'INVALID_EVIDENCE_FILE');return readFile(path,'utf8');};
 const parse=text=>{const value=JSON.parse(text);fail(JSON.stringify(value)===text.trim(),'NONCANONICAL_EVIDENCE');return value;};
