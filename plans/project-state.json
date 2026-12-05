@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "9df6fa09d5fc19d23df5a5bc46f2484151073031",
-  "readiness": "WEB_FOUNDATION",
-  "core_ready": false,
+  "reviewed_commit": "8ea21e08ca1efcd9a4050a56fde8df0e3572ef26",
+  "readiness": "LOCAL_USABLE",
+  "core_ready": true,
   "implemented": [
     "responsive web shell",
     "roadmap browser",
@@ -40,11 +40,12 @@
     "verified C26 detached portable draft recovery across locked Chromium and Firefox",
     "verified C27 supported-profile negative UAT, scoped cancellation and static routing hardening",
     "verified C28 constrained measured workload, overload and interruption recovery; measured P95 360.834 ms for synthetic mixed 200/500/200 workload",
-    "verified C29 separate shell and native browser readiness, bounded redacted diagnostics, explicit provider failures and restart integrity"
+    "verified C29 separate shell and native browser readiness, bounded redacted diagnostics, explicit provider failures and restart integrity",
+    "verified C30 complete local clone-to-value workflow, portable revision archive and semantic diff, durable detached review declarations, native atomic restore, process restart and CR-06"
   ],
-  "engine": "Verified C29 runtime readiness and redacted diagnostics; C30 next",
-  "next_task": "C30",
+  "engine": "C30 locally usable supported browser engine verified; C31 reproducible release packaging next",
+  "next_task": "C31",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C29_RUNTIME_READINESS_VERIFIED"
+  "local_engine_status": "C30_LOCAL_USABLE_VERIFIED"
 }

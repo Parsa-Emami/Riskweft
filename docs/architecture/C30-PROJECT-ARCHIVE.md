@@ -9,3 +9,7 @@ The restore transaction writes the verified original unsigned archive into a com
 ## Acceptance timeout correction
 
 The native snapshot helper had no upgrade/error deadline handling and could open a fresh profile before the application initialized the workspace store. Initialize via the real storage UI, assert the empty state, and reject rather than hang if the store does not exist. Keep the original 150-second test deadline; add explicit operation deadlines and checkpoints to locate failures. CI must confirm recovery.
+
+## Verified local acceptance
+
+C30 accepted on source merge `8ea21e08ca1efcd9a4050a56fde8df0e3572ef26`, identical tree to tested PR merge `cc4e6c7f9d4fd706d0733585a255d1459bcadd6c`. The five PR workflows and 460 runtime tests passed, including the complete clean-clone workflow, native transaction abort and new-process recovery. See `docs/evidence/C30.json`, `docs/evidence/private-install.json` and `docs/reviews/C30.json`. Original unsigned reviews remain detached; C31-C40 release gates remain outstanding.
