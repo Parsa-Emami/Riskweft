@@ -12,9 +12,8 @@
     "required": "Maintainer enable and verify private report form or explicitly authorize alternative private channel."
   },
   "pending": [
-    "C33 official acceptance on main",
-    "Confirmed private vulnerability reporting route",
-    "Re-run source-bound checks against current accepted main before C34 verification and merge"
+    "Confirmed private vulnerability reporting route (owner enable/confirm in repository settings; connector cannot manage this endpoint).",
+    "Re-run CI on C34 with accepted C33 main and bind final evidence to exact source."
   ],
   "commands": [
     {
@@ -289,5 +288,11 @@
     "Private vulnerability reporting route remains unconfirmed; connector rejects the settings endpoint. No private contact or delivery was fabricated. Maintainer must confirm enabled form or explicitly authorize an alternative verified private route.",
     "C34 tested against C33 implementation candidate before C33 final acceptance; 32 verified prerequisites in runtime manifest. Re-run against accepted main after C33 acceptance and C34 rebase.",
     "Automated clean-profile guide walkthrough on locked Chromium/Linux, not independent human fresh-reader usability testing or physical phone certification."
-  ]
+  ],
+  "dependency_acceptance": {
+    "commit": "360a2d3ca3b33c4400cf1e5e68d3a29d074ca223",
+    "phase": "C33",
+    "status": "verified",
+    "evidence": "docs/evidence/C33.json"
+  }
 }
