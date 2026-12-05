@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "0993aa2427e87ac9d30adcf73b9c8af7fa043576",
-  "scope": "C34 owner-confirmed private reporting and PR #37 reconciliation",
+  "base_commit": "8bc6715f9e849eca667337e79515585a965515de",
+  "scope": "C34 final source-bound acceptance",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -36,7 +36,8 @@
     "C30",
     "C31",
     "C32",
-    "C33"
+    "C33",
+    "C34"
   ],
   "commands": [
     {
@@ -113,6 +114,11 @@
       "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
       "exit_code": 0,
       "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/user-guide.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_user-guide.test.mjs.tap"
     },
     {
       "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/conflicts.test.ts",
@@ -215,7 +221,7 @@
       "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
     },
     {
-      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/bundle.spec.ts tests/browser/canvas.spec.ts tests/browser/clone-to-value.spec.ts tests/browser/conflicts.spec.ts tests/browser/controls.spec.ts tests/browser/diagnostics.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/full-workflow-accessibility.spec.ts tests/browser/hash.spec.ts tests/browser/history.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/network-boundaries.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts tests/browser/provenance.spec.ts tests/browser/report.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/security.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/workspace.spec.ts",
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/bundle.spec.ts tests/browser/canvas.spec.ts tests/browser/clone-to-value.spec.ts tests/browser/conflicts.spec.ts tests/browser/controls.spec.ts tests/browser/diagnostics.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/full-workflow-accessibility.spec.ts tests/browser/hash.spec.ts tests/browser/history.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/network-boundaries.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts tests/browser/provenance.spec.ts tests/browser/report.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/security.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/user-guide.spec.ts tests/browser/workspace.spec.ts",
       "exit_code": 0,
       "artifact": "browser.json"
     },
@@ -252,42 +258,39 @@
     {
       "command": "npm run test:domain",
       "exit_code": 0,
-      "run_id": 47491412416
+      "run_id": 47498841104
     },
     {
       "command": "npm run test:browser",
       "exit_code": 0,
-      "run_id": 47491412416
+      "run_id": 47498841104
     },
     {
       "command": "npm run test:release",
       "exit_code": 0,
-      "run_id": 47491412381
+      "run_id": 47498841079
     }
   ],
   "changed_paths": [
-    ".github/ISSUE_TEMPLATE/independent-evaluation.yml",
-    "README.md",
-    "docs/engineering/CLONE_TO_RUN.md",
-    "SECURITY.md",
-    "tests/contracts/user-guide.test.mjs",
+    "plans/progress.json",
+    "plans/project-state.json",
     "docs/evidence/C34.json",
     "docs/evidence/support.json",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "Fresh exact-source CI on the reconciled branch incorporating PR #37 and owner confirmation; implementation merge and final source-bound acceptance metadata."
+    "C35 signed distribution and data-safe upgrade/rollback plus mandatory cumulative CR-07 remain open."
   ],
-  "next_task": "C34",
+  "next_task": "C35",
   "core_ready": true,
-  "candidate_source": "da23f4867924d8b0155def0aad338f444458ef35",
-  "verified_git_commit": "fbf191f3e543f220f678876db874ed3102607ed6",
-  "verified_git_tree": "43e5a95f6e4d7f70be372449119de40aa98c522a",
-  "source_identity": "sha256:504951fb50e4c41fe73c37388ab66f2d6a474dae717ef74ace8e225efd2cd924",
-  "tested_pr_merge_commit": "a389b57c004b3b03d560d8bcd83aef31976c20b3",
+  "candidate_source": "2c72a5e2fb34b3e1ee534b703d87f18f44ecb252",
+  "verified_git_commit": "8bc6715f9e849eca667337e79515585a965515de",
+  "verified_git_tree": "31b346317767a59f58f6ce2a1a9df162ae9d6e5d",
+  "source_identity": "sha256:95437ef2a56ece317a3befaf040562c81805199e281df8921ebe65f93aebfc6c",
+  "tested_pr_merge_commit": "6e4ec28ee2f5ce7760740aa1e67e725322383ec4",
   "limitations": [
-    "Private reporting setting confirmed by owner, not independently observed through API; no test report submitted.",
-    "Technical evidence below is from da23f48 before PR #37 reconciliation and reporting-policy changes; fresh checks required.",
-    "Automated clean-profile guide walkthrough on locked Chromium/Linux, not independent human UAT or physical phone certification."
+    "Private reporting confirmed by repository owner; not independently read from API and no test report submitted.",
+    "Automated clean-profile guide walkthrough using locked Linux Chromium and keyboard activation, not independent human usability or physical-device certification.",
+    "Local-demo is not a production private vault or independently audited security certification."
   ]
 }

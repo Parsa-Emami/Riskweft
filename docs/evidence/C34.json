@@ -2,13 +2,13 @@
   "planning_template": false,
   "commit_id": "C34",
   "requirement": "N34",
-  "passed": false,
+  "passed": true,
   "technical_tests_passed": true,
-  "scope": "C34 technical acceptance on prior synchronized candidate; private reporting confirmed by owner; reconciliation and final exact-source checks pending.",
-  "candidate_head": "da23f4867924d8b0155def0aad338f444458ef35",
-  "tested_pr_merge_commit": "91e95f06fccb8fcdd36c4e18f3fb60ad5ea407d3",
-  "tested_git_tree": "0380e943a73cb67c59ae40831c069ebbcf53ecd1",
-  "source_identity": "sha256:25b9f7c42382c5409290198ce05e43100e812e0a63dc62b40387f706448c7ee2",
+  "scope": "Public installation, usage, source rebuild, licensed fixtures, contribution, local privacy/limits/recovery and owner-confirmed private reporting; actual guide/negative regression.",
+  "candidate_head": "2c72a5e2fb34b3e1ee534b703d87f18f44ecb252",
+  "tested_pr_merge_commit": "6e4ec28ee2f5ce7760740aa1e67e725322383ec4",
+  "tested_git_tree": "31b346317767a59f58f6ce2a1a9df162ae9d6e5d",
+  "source_identity": "sha256:95437ef2a56ece317a3befaf040562c81805199e281df8921ebe65f93aebfc6c",
   "environment": {
     "versions": {
       "node": "v24.19.0",
@@ -24,11 +24,11 @@
     "hardware": {
       "platform": "linux",
       "arch": "x64",
-      "kernel": "7.0.0-1018-aws",
+      "kernel": "7.0.0-1020-azure",
       "available_parallelism": 4,
-      "ram_bytes": 16464277504
+      "ram_bytes": 16760320000
     },
-    "provider": "Locked Chromium/Linux; actual Workers and IndexedDB."
+    "provider": "Locked Chromium/Linux; actual Workers, IndexedDB and native file inputs."
   },
   "fixture_license": "Apache-2.0",
   "fixture_sha256": {
@@ -257,17 +257,17 @@
     {
       "command": "npm run test:domain",
       "exit_code": 0,
-      "run_id": 47497818548
+      "run_id": 47498841104
     },
     {
       "command": "npm run test:browser",
       "exit_code": 0,
-      "run_id": 47497818548
+      "run_id": 47498841104
     },
     {
       "command": "npm run test:release",
       "exit_code": 0,
-      "run_id": 47497818544
+      "run_id": 47498841079
     }
   ],
   "results": [
@@ -812,44 +812,44 @@
       ],
       "workflows": [
         {
-          "name": "web-foundation",
-          "run_id": 47497818548,
-          "conclusion": "success",
-          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47497818548"
-        },
-        {
           "name": "plan-consistency",
-          "run_id": 47497818589,
+          "run_id": 47498841103,
           "conclusion": "success",
-          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47497818589"
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47498841103"
         },
         {
           "name": "contracts",
-          "run_id": 47497818604,
+          "run_id": 47498841203,
           "conclusion": "success",
-          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47497818604"
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47498841203"
         },
         {
           "name": "control-plane",
-          "run_id": 47497818587,
+          "run_id": 47498841102,
           "conclusion": "success",
-          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47497818587"
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47498841102"
         },
         {
           "name": "runtime-engine",
-          "run_id": 47497818544,
+          "run_id": 47498841079,
           "conclusion": "success",
-          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47497818544"
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47498841079"
+        },
+        {
+          "name": "web-foundation",
+          "run_id": 47498841104,
+          "conclusion": "success",
+          "url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47498841104"
         }
       ]
     },
     {
       "scope": "C31 reproducible local packaging",
       "passed": true,
-      "source_commit": "91e95f06fccb8fcdd36c4e18f3fb60ad5ea407d3",
-      "source_tree": "0380e943a73cb67c59ae40831c069ebbcf53ecd1",
-      "manifest_sha256": "c49163862221d21d6c143ed24c2ad60aa0f640b03926f5926b546b2bce36c17b",
-      "checksums_sha256": "d486021236fbb23136ef24e687710ef787d99fa8895b009447064e34653a47c8",
+      "source_commit": "6e4ec28ee2f5ce7760740aa1e67e725322383ec4",
+      "source_tree": "31b346317767a59f58f6ce2a1a9df162ae9d6e5d",
+      "manifest_sha256": "9668feac08f0b2a984d53a25032af76dbd470f16a62296008b02d7ac77da7c9a",
+      "checksums_sha256": "5513a19a3e6964d0c12626844a5c81403ac4fed26ec25d2364d7a3545b8acc5b",
       "artifacts": [
         {
           "path": "THIRD_PARTY_NOTICES.md",
@@ -864,7 +864,7 @@
         {
           "path": "provenance.json",
           "bytes": 1743,
-          "sha256": "f723b50c6948de4d1ad9dcbd4b30c24eee82176905c22f91a29a4cebc8eb191d"
+          "sha256": "c18a118b8927388d5901e4a052c45ba577bdbe056d47850b87cf071ed6381c5a"
         },
         {
           "path": "resource-inventory.json",
@@ -873,13 +873,13 @@
         },
         {
           "path": "riskweft-runtime.tar.gz",
-          "bytes": 204995,
-          "sha256": "9860b31e187bd564938adb1fb01289e170d2897360c2a1fa689a83466578e533"
+          "bytes": 205002,
+          "sha256": "3c8ae72d120119ac388fb308b79b386cbef62eed2844b208b1892f6091ab23fb"
         },
         {
           "path": "riskweft-source.tar.gz",
-          "bytes": 818145,
-          "sha256": "ec1139bfa7396b3655d565b1285afc73fca7c18d1689b0cf3d2bad59ac91b54d"
+          "bytes": 818846,
+          "sha256": "fc3e9fc2119e23faaf475096a90d194085f1fafa6edd6f2831d53c6f140a72db"
         },
         {
           "path": "runtime-sbom.cdx.json",
@@ -932,13 +932,11 @@
       "observed": "Owner explicitly confirmed enabled setting. Connector cannot independently read this endpoint; no test report was sent."
     }
   ],
-  "remaining_gates": [
-    "Fresh exact-source CI on the reconciled branch incorporating PR #37 and owner confirmation; implementation merge and final source-bound acceptance metadata."
-  ],
+  "remaining_gates": [],
   "observed_limitations": [
-    "Private reporting setting confirmed by owner, not independently observed through API; no test report submitted.",
-    "Technical evidence below is from da23f48 before PR #37 reconciliation and reporting-policy changes; fresh checks required.",
-    "Automated clean-profile guide walkthrough on locked Chromium/Linux, not independent human UAT or physical phone certification."
+    "Private reporting confirmed by repository owner; not independently read from API and no test report submitted.",
+    "Automated clean-profile guide walkthrough using locked Linux Chromium and keyboard activation, not independent human usability or physical-device certification.",
+    "Local-demo is not a production private vault or independently audited security certification."
   ],
   "core_ready": true,
   "market_validation": "UNVALIDATED",
@@ -958,5 +956,17 @@
     "independent_api_verification": false,
     "test_report_submitted": false,
     "observed": "Owner explicitly confirmed enabled setting. Connector cannot independently read this endpoint; no test report was sent."
-  }
+  },
+  "verified_git_commit": "8bc6715f9e849eca667337e79515585a965515de",
+  "verified_git_tree": "31b346317767a59f58f6ce2a1a9df162ae9d6e5d",
+  "merged_git_commit": "8bc6715f9e849eca667337e79515585a965515de",
+  "runtime_artifacts": [
+    {
+      "id": 15923349297,
+      "name": "runtime-6e4ec28ee2f5ce7760740aa1e67e725322383ec4-47498841079-1",
+      "digest": "sha256:f054a80896dbf8c27852490bf5c0572135e3cff3cd60601c302ea57d57d822bb",
+      "expires_at": "2026-12-19T08:27:12Z",
+      "run_id": 47498841079
+    }
+  ]
 }

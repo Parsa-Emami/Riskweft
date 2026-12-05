@@ -304,10 +304,12 @@
     },
     {
       "id": "C34",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C34.json"
+      ],
+      "source_identity": "sha256:95437ef2a56ece317a3befaf040562c81805199e281df8921ebe65f93aebfc6c",
+      "notes": "Verified actual merge 8bc6715 identical tree to CI-tested 6e4ec28; all five workflows, 469 cumulative tests (166 browser), C34 guide/negative cases, C33 prerequisites and owner-confirmed private reporting. C35 next."
     },
     {
       "id": "C35",
