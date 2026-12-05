@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "f5aae32c938e8a761d729ac5394cdf2d3e18ec72",
-  "scope": "C35 acceptance CI collection deadline repair; implementation evidence retained on f5aae32",
+  "base_commit": "7ba0bcf6fdd9b3c18593f56e8486956e9e8b9f6c",
+  "scope": "C36 restore frozen C01 fixture identity, preserve separate onboarding contract and failure diagnostics",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -288,14 +288,22 @@
     }
   ],
   "changed_paths": [
-    "scripts/verify-runtime.mjs",
+    "tests/scenarios/onboarding-c36.json",
+    "scripts/onboarding-smoke.mjs",
+    "tests/browser/user-guide.spec.ts",
+    "tests/browser/onboarding.spec.ts",
     ".github/workflows/runtime.yml",
     ".github/workflows/web.yml",
+    "scripts/verify-runtime.mjs",
+    "docs/product/ONBOARDING_RESULTS.md",
+    "docs/evidence/C36.json",
+    "tests/scenarios/clone-to-value.json",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "C35 acceptance runtime and web checks failed/cancelled twice; browser collection ETIMEDOUT at 240 seconds. Fresh acceptance CI required.",
-    "C36 candidate blocked until C35 accepted."
+    "C35 final acceptance on main",
+    "Fresh checksum/resource verification, separate clean-environment job and cumulative CI",
+    "Source-bound final evidence and acceptance merge"
   ],
   "next_task": "C35",
   "core_ready": true,

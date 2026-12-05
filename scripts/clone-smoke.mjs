@@ -4,6 +4,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+if (process.argv.includes('--onboarding')) {
+  await import('./onboarding-smoke.mjs');
+} else {
 const root = fileURLToPath(new URL('../', import.meta.url));
 const temp = await mkdtemp(join(tmpdir(), 'oss-clone-'));
 let server;
@@ -111,4 +114,6 @@ try {
     await new Promise(accept => server.once('exit', accept));
   }
   await rm(temp, { recursive: true, force: true });
+}
+
 }
