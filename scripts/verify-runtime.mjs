@@ -65,8 +65,8 @@ try{
   const browserRegistry=JSON.parse(readFileSync(join(root,'node_modules/playwright-core/browsers.json')));
   const pinnedChromium=browserRegistry.browsers.find(x=>x.name==='chromium');
   demand(pinnedChromium?.browserVersion===browserVersion,'Installed Chromium differs from locked Playwright browser version.');
-  const clone=lastJSON(run('npm',['run','test:clone','--','--engine'],'clone.log',240000));
-  demand(clone.passed&&clone.stagedTree===tree&&clone.browserEngine&&clone.browserStorage&&!clone.coreReady,'Actual clean clone engine/storage proof missing.');
+  const clone=lastJSON(run('npm',['run','test:clone','--','--engine','--c30'],'clone.log',420000));
+  demand(clone.passed&&clone.stagedTree===tree&&clone.browserEngine&&clone.browserStorage&&clone.referenceCandidate&&!clone.coreReady,'Actual clean clone engine/storage proof missing.');
   const performance=lastJSON(run('bash',['scripts/benchmark-target.sh'],'performance.json',180000));
   demand(performance.scope==='C28 measured local workload'&&performance.passed===true&&performance.target_qualified===true&&performance.source.commit===head&&performance.source.git_tree===tree&&performance.measurement.oom_events===0&&performance.measurement.oom_kills===0,'C28 constrained performance proof missing or mismatched.');
   const final=lastJSON(run('python3',['scripts/verify_ci_source.py','--output','dist/runtime-ci/source-after.json'],'source-after.log'));

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "license": "Apache-2.0",
+    "contains_real_data": false
+  },
+  "malformed_json": "{",
+  "unknown_boundary": "missing-c30-boundary",
+  "invalid_model_code": "INVALID_JSON",
+  "provider_code": "PROVIDER_UNAVAILABLE",
+  "tamper_code": "INTEGRITY_MISMATCH"
+}

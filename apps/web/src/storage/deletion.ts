@@ -3,7 +3,7 @@ import {deletionPhrase} from '../../../../packages/domain/src/history.ts';
 import {openDatabase,normalize} from './adapter';
 import {ResetFence,resetKey} from './reset-fence';
 type Snapshot={keys:IDBValidKey[];values:unknown[]};
-export type DeletionPreview={id:string;records:number;revisions:number;reviews:boolean;controls:boolean;phrase:string};
+export type DeletionPreview={id:string;records:number;revisions:number;reviews:boolean;controls:boolean;archive:boolean;phrase:string};
 export class ScopedDeletion{
  private pending=new WeakMap<Session,{id:string;bytes:string}>();
  constructor(private scope:Scope,private authority:LocalAuthority,private fence:ResetFence){}
@@ -18,11 +18,11 @@ export class ScopedDeletion{
    tx.onabort=()=>fail(failure??tx.error??new DOMException('Aborted','AbortError'));
    tx.oncomplete=()=>{if(!settled){if(failure||!result){fail(failure);return;}settled=true;clearTimeout(timer);resolve(result);}};
    try{
-    const store=tx.objectStore('workspace'),range=IDBKeyRange.bound([this.scope.owner,this.scope.project],[this.scope.owner,this.scope.project,[]],true,true),keys=store.getAllKeys(range,70),values=store.getAll(range,70);let n=0;
+    const store=tx.objectStore('workspace'),range=IDBKeyRange.bound([this.scope.owner,this.scope.project],[this.scope.owner,this.scope.project,[]],true,true),keys=store.getAllKeys(range,71),values=store.getAll(range,71);let n=0;
     const ready=()=>{if(settled||++n!==2)return;try{
      this.authority.check(session,this.scope);
-     const k=keys.result,v=values.result;demand(k.length===v.length&&k.length<70,'INTEGRITY_MISMATCH','Scope inventory exceeds supported deletion limit.');
-     for(const key of k)demand(Array.isArray(key)&&key[0]===this.scope.owner&&key[1]===this.scope.project&&(key.length===3&&['head','ledger','triage-v1','controls-v1','reset-v1'].includes(String(key[2]))||key.length===4&&key[2]==='revision'&&Number.isSafeInteger(key[3])&&Number(key[3])>0),'INTEGRITY_MISMATCH','Unknown scoped record; deletion refused.');
+     const k=keys.result,v=values.result;demand(k.length===v.length&&k.length<71,'INTEGRITY_MISMATCH','Scope inventory exceeds supported deletion limit.');
+     for(const key of k)demand(Array.isArray(key)&&key[0]===this.scope.owner&&key[1]===this.scope.project&&(key.length===3&&['head','ledger','triage-v1','controls-v1','reset-v1','restored-archive-v1'].includes(String(key[2]))||key.length===4&&key[2]==='revision'&&Number.isSafeInteger(key[3])&&Number(key[3])>0),'INTEGRITY_MISMATCH','Unknown scoped record; deletion refused.');
      const marker=k.findIndex(key=>indexedDB.cmp(key,resetKey(this.scope))===0);this.fence.check(session,marker<0?undefined:v[marker]);
      result={keys:k,values:v};apply?.(result,store);
     }catch(e){failure=e;try{tx.abort();}catch{fail(e);}}};keys.onsuccess=ready;values.onsuccess=ready;
@@ -33,7 +33,7 @@ export class ScopedDeletion{
   this.authority.check(session,this.scope);this.pending.delete(session);const s=await this.transaction(session);this.authority.check(session,this.scope);
   const id=crypto.randomUUID(),k=s.keys.filter(x=>Array.isArray(x)&&x[2]!=='reset-v1');demand(k.length>0,'INVALID_OPERATION','No persisted project data to delete.');
   this.pending.set(session,{id,bytes:JSON.stringify(s)});
-  return {id,records:k.length,revisions:k.filter(x=>Array.isArray(x)&&x[2]==='revision').length,reviews:k.some(x=>Array.isArray(x)&&x[2]==='triage-v1'),controls:k.some(x=>Array.isArray(x)&&x[2]==='controls-v1'),phrase:deletionPhrase(this.scope)};
+  return {id,records:k.length,revisions:k.filter(x=>Array.isArray(x)&&x[2]==='revision').length,reviews:k.some(x=>Array.isArray(x)&&x[2]==='triage-v1'),controls:k.some(x=>Array.isArray(x)&&x[2]==='controls-v1'),archive:k.some(x=>Array.isArray(x)&&x[2]==='restored-archive-v1'),phrase:deletionPhrase(this.scope)};
  }
  cancel(session:Session,id:string):void{
   this.authority.check(session,this.scope);if(this.pending.get(session)?.id===id)this.pending.delete(session);
