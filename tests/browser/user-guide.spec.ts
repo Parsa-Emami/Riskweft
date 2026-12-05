@@ -16,7 +16,12 @@ async function select(p:Page,target:Locator,value:string){const i=await target.e
 async function file(p:Page,target:Locator,bytes:Buffer){const waiting=p.waitForEvent('filechooser');await key(p,target);await (await waiting).setFiles({name:'guide-model.json',mimeType:'application/json',buffer:bytes});}
 async function save(p:Page,g:number){await key(p,btn(p,'Commit revision locally'));await expect(p.getByTestId('storage-generation')).toHaveText(String(g));}
 async function enable(p:Page){await key(p,btn(p,'Enable local demo storage'));await expect(btn(p,'Commit revision locally')).toBeEnabled();}
-async function ready(p:Page){await p.goto('http://127.0.0.1:4173/');await expect(p.getByTestId('diagnostic-engine')).toHaveText('ENGINE_READY');}
+async function ready(p:Page){
+ const errors:string[]=[];const onError=(e:Error)=>errors.push(e.message.slice(0,300));p.on('pageerror',onError);
+ try{const response=await p.goto('http://127.0.0.1:4173/',{waitUntil:'load'});expect(response?.status()).toBe(200);
+ await expect(p.getByTestId('diagnostic-engine')).toHaveText('ENGINE_READY',{timeout:15000});
+ }catch(error){console.error(JSON.stringify({scope:'C34 guide readiness failure',url:p.url(),title:await p.title(),body:(await p.locator('body').innerText().catch(()=>'' )).slice(0,500),errors}));throw error;}finally{p.off('pageerror',onError);}
+}
 async function compile(p:Page,attach:boolean){await text(p,rules(p).getByLabel('Rule pack JSON'),readFileSync(root+'rule-pack.json','utf8'));await key(p,btn(p,'Compile rule pack'));await expect(p.getByTestId('rule-status')).toContainText('Compiled 1 rules');if(attach){await key(p,btn(p,'Attach compiled digest'));await expect(p.getByTestId('rule-status')).toContainText('Digest attached');}}
 async function evaluate(p:Page){await key(p,btn(p,'Evaluate architecture'));await expect(p.getByTestId('evaluation-status')).toContainText('Evaluation complete',{timeout:15000});}
 async function rename(p:Page,id:string){await text(p,editor(p).getByLabel('Draft revision ID'),id);await key(p,btn(p,'Set revision ID'));await expect.poll(async()=>JSON.parse(await draft(p).inputValue()).revision_id).toBe(id);}

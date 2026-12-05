@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-05",
-  "base_commit": "4f83bba19eed392b066b6d8c8b581a96e0a4179c",
-  "scope": "C36 candidate stacked on C35 acceptance; separate clean runner and actual guide workflow/restart",
+  "base_commit": "7ba0bcf6fdd9b3c18593f56e8486956e9e8b9f6c",
+  "scope": "C36 restore frozen C01 fixture identity, preserve separate onboarding contract and failure diagnostics",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -288,24 +288,22 @@
     }
   ],
   "changed_paths": [
-    "tests/fixtures/riskweft/C36/positive.json",
-    "tests/fixtures/riskweft/C36/negative.json",
-    "tests/fixtures/riskweft/C36/README.md",
-    "tests/browser/onboarding.spec.ts",
+    "tests/scenarios/onboarding-c36.json",
     "scripts/onboarding-smoke.mjs",
-    "scripts/clone-smoke.mjs",
-    "tests/scenarios/clone-to-value.json",
-    "package.json",
-    "scripts/runtime-discovery.mjs",
+    "tests/browser/user-guide.spec.ts",
+    "tests/browser/onboarding.spec.ts",
     ".github/workflows/runtime.yml",
+    ".github/workflows/web.yml",
     "scripts/verify-runtime.mjs",
     "docs/product/ONBOARDING_RESULTS.md",
     "docs/evidence/C36.json",
+    "tests/scenarios/clone-to-value.json",
     "docs/agents/SESSION_HANDOFF.json"
   ],
   "blockers": [
-    "C35 acceptance PR #40 runtime retry and web retry pending.",
-    "C36 separate clean-environment job and cumulative CI pending; do not mark verified until C35 merged."
+    "C35 final acceptance on main",
+    "Fresh checksum/resource verification, separate clean-environment job and cumulative CI",
+    "Source-bound final evidence and acceptance merge"
   ],
   "next_task": "C35",
   "core_ready": true,

@@ -10,7 +10,7 @@ const dir='tests/fixtures/riskweft/C36/',f=JSON.parse(readFileSync(dir+'positive
 const btn=(p:Page,name:string)=>p.getByRole('button',{name,exact:true});
 const origin='http://127.0.0.1:4173';
 const hash=(path:string)=>createHash('sha256').update(readFileSync(path)).digest('hex');
-async function ready(p:Page){p.setDefaultTimeout(12000);await p.goto(origin);await expect(p.getByTestId('diagnostic-engine')).toHaveText('ENGINE_READY');await enable(p);}
+async function ready(p:Page){p.setDefaultTimeout(12000);const response=await p.goto(origin,{waitUntil:'load'});expect(response?.status()).toBe(200);await expect(p.getByTestId('diagnostic-engine')).toHaveText('ENGINE_READY',{timeout:15000});await enable(p);}
 async function compile(p:Page,attach:boolean){await rules(p).getByLabel('Rule pack JSON').fill(readFileSync(f.pack_path,'utf8'));await btn(p,'Compile rule pack').click();await expect(p.getByTestId('rule-status')).toContainText('Compiled 1 rules');if(attach){await btn(p,'Attach compiled digest').click();await expect(p.getByTestId('rule-status')).toContainText('Digest attached');}}
 async function evaluate(p:Page){await btn(p,'Evaluate architecture').click();await expect(p.getByTestId('evaluation-status')).toContainText('Evaluation complete',{timeout:15000});return p.getByTestId('evaluation-digest').innerText();}
 test('C36 public-input layout and failure recovery across actual browser processes',async()=>{

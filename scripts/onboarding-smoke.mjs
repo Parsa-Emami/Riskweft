@@ -1,6 +1,6 @@
 import {spawnSync} from 'node:child_process';
 import {readFile,mkdtemp,mkdir,rm,writeFile} from 'node:fs/promises';
-import {existsSync} from 'node:fs';
+import {existsSync,writeFileSync} from 'node:fs';
 import {tmpdir,platform,arch,release,totalmem,availableParallelism} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -10,13 +10,14 @@ const temp=await mkdtemp(join(tmpdir(),'riskweft-c36-')),checkout=join(temp,'Ris
 const env={...process.env,npm_config_cache:join(temp,'npm-cache'),PLAYWRIGHT_BROWSERS_PATH:join(temp,'browsers')};
 for(const name of ['WEB_TEST_CHROMIUM','PLAYWRIGHT_JSON_OUTPUT_FILE','PLAYWRIGHT_JSON_OUTPUT_NAME','PLAYWRIGHT_JSON_OUTPUT_DIR'])delete env[name];
 const commands=[],failures=[];
+ await mkdir(reportDir,{recursive:true});
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 function demand(condition,message){if(!condition)throw Error(message);}
 function run(command,args,cwd,{timeout=180000,expectedFailure=false,contains}={}){
  const t=performance.now(),r=spawnSync(command,args,{cwd,env,encoding:'utf8',maxBuffer:32*1024*1024,timeout}),output=(r.stdout??'')+(r.stderr??'');
  commands.push({command:[command,...args].join(' ').replaceAll(temp,'<isolated>'),exit_code:r.status,elapsed_ms:Math.round(performance.now()-t),expected_failure:expectedFailure});
  const ok=!r.error&&(expectedFailure?r.status===1&&output.includes(contains):r.status===0);
- if(!ok){failures.push({stage:commands.at(-1).command,exit_code:r.status,error:r.error?.message??'unexpected outcome'});console.error(output.slice(-12000));throw Error('C36 command failed: '+commands.at(-1).command);}
+ if(!ok){if(args.includes('--reporter=json')&&r.stdout){try{JSON.parse(r.stdout);writeFileSync(join(reportDir,'browser-failure.json'),r.stdout);}catch{}}failures.push({stage:commands.at(-1).command,exit_code:r.status,error:r.error?.message??'unexpected outcome'});console.error(output.slice(-12000));throw Error('C36 command failed: '+commands.at(-1).command);}
  return r.stdout.trim();
 }
 function observations(report){
@@ -32,8 +33,8 @@ try{
  const source=run('git',['rev-parse','HEAD'],root),tree=run('git',['rev-parse','HEAD^{tree}'],root);
  demand(!process.env.GITHUB_SHA||process.env.GITHUB_SHA===source,'Checked-out source mismatch');
  demand(run('git',['status','--porcelain','--untracked-files=normal'],root)==='','C36 needs committed clean source');
- const scenario=JSON.parse(await readFile(join(root,'tests/scenarios/clone-to-value.json'),'utf8'));
- const spec=scenario.onboarding_C36;
+ const spec=JSON.parse(await readFile(join(root,'tests/scenarios/onboarding-c36.json'),'utf8'));
+ demand(spec.reference_spec==='tests/scenarios/clone-to-value.json'&&spec.provenance?.license==='Apache-2.0'&&spec.provenance?.contains_real_data===false,'Invalid C36 fixture provenance');
  demand(spec?.schema_version===1&&spec.guide==='docs/release/USER_GUIDE.md','Missing onboarding contract');
  // Transport clone of the exact CI candidate, rather than a remote default branch that could move.
  // --no-local prevents hard-link copying; retain full history and independently check the tree.
@@ -46,11 +47,13 @@ try{
  const node=run('node',['--version'],checkout),npm=run('npm',['--version'],checkout);
  // The public guide's exact setup command; no parent build/node_modules/cache.
  run('npm',['run','setup'],checkout,{timeout:240000});
+ run('node',['scripts/verify-resources.mjs','--online'],checkout,{timeout:240000});
  // Browser installation is infrastructure for the automated observer, not an app prerequisite or user-guide action.
  run('npx',['--no-install','playwright','install','--with-deps','chromium'],checkout,{timeout:240000});
  const negative=JSON.parse(await readFile(join(checkout,'tests/fixtures/riskweft/C36/negative.json'),'utf8'));
  run('npm',['start','--','--root',negative.missing_root],checkout,{expectedFailure:true,contains:negative.expected.missing_root,timeout:15000});
  // The repository's Playwright config launches exactly npm start from the clone. No dev server or synthetic readiness.
+ demand(JSON.stringify(spec.browser_tests)===JSON.stringify(['tests/browser/user-guide.spec.ts','tests/browser/onboarding.spec.ts']),'Unexpected onboarding test collection');
  const report=JSON.parse(run('npm',['run','--silent','test:browser','--',...spec.browser_tests,'--workers=1','--retries=0','--reporter=json'],checkout,{timeout:300000}));
  const tests=observations(report),messages=tests.flatMap(x=>x.messages);
  demand(tests.length===3&&report.stats.expected===3&&report.stats.unexpected===0&&report.stats.flaky===0&&report.stats.skipped===0,'Incomplete onboarding scenarios');

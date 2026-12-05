@@ -138,22 +138,5 @@
     "import_max_mib": 10,
     "rule_deadline_seconds": 5
   },
-  "domain_contract": "C01 fixture specification; final typed wire contracts are C04",
-  "onboarding_C36": {
-    "schema_version": 1,
-    "guide": "docs/release/USER_GUIDE.md",
-    "fixture_directory": "tests/fixtures/riskweft/C36/",
-    "browser_tests": [
-      "tests/browser/user-guide.spec.ts",
-      "tests/browser/onboarding.spec.ts"
-    ],
-    "environment": "separate clean runner, exact committed transport clone, isolated caches",
-    "expected_observations": [
-      "public guide ten-step workflow",
-      "malformed input/provider failure",
-      "actual process restart",
-      "Canvas is a projection",
-      "measured command and browser effort"
-    ]
-  }
+  "domain_contract": "C01 fixture specification; final typed wire contracts are C04"
 }

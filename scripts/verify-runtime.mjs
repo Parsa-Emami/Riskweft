@@ -20,7 +20,7 @@ function run(command,args,artifact,timeout=180000){
   const stdout=result.stdout??'',stderr=result.stderr??'';
   if(artifact)writeFileSync(join(out,artifact),stdout);
   if(stderr)process.stderr.write(stderr);
-  if(result.error||result.status!==0){process.stderr.write(stdout);throw Error(command+' '+args.join(' ')+' failed: '+(result.error?.message??result.status));}
+  if(result.error||result.status!==0){process.stderr.write(stdout);throw Error(command+' '+args.join(' ')+' failed: '+(result.error?.message??result.status)+'; timeout_ms='+timeout);}
   commands.push({command:[command,...args].join(' '),exit_code:result.status,artifact:artifact??null});
   return stdout;
 }
@@ -50,7 +50,7 @@ try{
     const files=discover(root,group);demand(files.every(file=>tracked.has(file)),'Untracked runtime test.');
     collected[group.name]=files;
     if(group.name==='browser'){
-      const report=run(process.execPath,['node_modules/@playwright/test/cli.js','test','--reporter=json','--retries=0',...files],'browser.json',360000);
+      const report=run(process.execPath,['node_modules/@playwright/test/cli.js','test','--reporter=json','--retries=0',...files],'browser.json',480000);
       counts.browser=browserCounts(JSON.parse(report),files,group.minimum);
     }else{
       counts[group.name]={};

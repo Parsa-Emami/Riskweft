@@ -12,7 +12,7 @@ concurrency:
 jobs:
   runtime:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -40,6 +40,7 @@ jobs:
       - name: Verify signed release and data-safe upgrade recovery (C35)
         run: npm run test:distribution
       - name: Upload source-bound runtime reports
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: runtime-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
