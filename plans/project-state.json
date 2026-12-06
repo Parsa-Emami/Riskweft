@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "9d361b07f143d5ac896727be1e4b51b20c1c15b0",
+  "reviewed_commit": "3bb3756bff09cbfe41509585c3b44b5dbbd93b2e",
   "readiness": "LOCAL_USABLE",
   "core_ready": true,
   "implemented": [
@@ -47,11 +47,12 @@
     "verified C33 full keyboard/table reference workflow at 360/1440 CSS pixels, native failure recovery and actual previous C32 source-generated data/report/archive compatibility",
     "verified C34 public local install/usage, contribution, licenses, privacy, recovery, support and owner-confirmed private reporting",
     "verified C35 actual signed package verification against independently supplied Ed25519 trust policy, C34-to-current native upgrade, compatible reader rollback preserving newer revision/review state and mandatory CR-07 internal cumulative review",
-    "verified C36 separate clean hosted environment, exact-source transport clone, isolated caches, public guide workflow and native process restart preserving accepted bytes"
+    "verified C36 separate clean hosted environment, exact-source transport clone, isolated caches, public guide workflow and native process restart preserving accepted bytes",
+    "verified C37 actual observed installation/workflow blocker regression, accurate entry asset diagnostics and native accepted-byte recovery"
   ],
-  "engine": "C36 independent automated onboarding verified; C37 next",
-  "next_task": "C37",
+  "engine": "C37 installation/workflow blocker resolution verified; C38 next",
+  "next_task": "C38",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C36_CLEAN_ONBOARDING_VERIFIED"
+  "local_engine_status": "C37_BLOCKERS_VERIFIED"
 }
