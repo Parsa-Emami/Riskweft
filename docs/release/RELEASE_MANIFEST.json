@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "product": "RiskWeft",
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "repository": "Parsa-Emami/Riskweft",
+  "license": "Apache-2.0",
+  "profile": "Linux x64 glibc, browser-local demo",
+  "assets": [
+    "SHA256SUMS.txt",
+    "THIRD_PARTY_NOTICES.md",
+    "build-sbom.cdx.json",
+    "manifest.json",
+    "provenance.json",
+    "resource-inventory.json",
+    "riskweft-runtime.tar.gz",
+    "riskweft-source.tar.gz",
+    "runtime-sbom.cdx.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "provenance": {"license": "Apache-2.0", "origin": "RiskWeft synthetic acceptance fixtures"},
+  "cases": {
+    "wrong_commit": "Wrong release identity",
+    "wrong_tree": "Packaged Git tree differs from the release tag",
+    "wrong_gate_digest": "Downloaded payload differs from the verified build",
+    "changed_payload": "Checksum or exact file inventory mismatch",
+    "staged_writer_killed": "Preserve the prior complete release",
+    "published_ack_lost": "Replay identical bytes without a duplicate release",
+    "native_file_size_limit": "Preserve the prior complete release",
+    "layout_only": "Preserve semantic identity"
+  }
+}

@@ -2566,7 +2566,7 @@
     "https://playwright.dev/docs/intro",
     "https://packagist.org/"
   ],
-  "lockfile_sha256": "a62806232817ad629993ff04763559c637d67025f7d21b8ae5acf55ca39f79d4",
+  "lockfile_sha256": "811d819071aa02b5e4a325371a0f7d265959d9b8e51b65125e557c244cab5b44",
   "composer_lock_sha256": "2e6f1afa85eb56c5724e5ce99a9997d61990de0c084ba49c552a0e2e3e8dc1e4",
   "c02_fixture": {
     "path": "tests/fixtures/riskweft/C02/invalid.json",

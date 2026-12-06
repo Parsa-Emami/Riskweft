@@ -1,0 +1,181 @@
+name: Publish RiskWeft v1.0.0
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Full reviewed main commit SHA to publish as v1.0.0
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: riskweft-v1.0.0-publication
+  cancel-in-progress: false
+env:
+  RELEASE_TAG: v1.0.0
+  SOURCE_COMMIT: ${{ inputs.source_commit }}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      tree: ${{ steps.bundle.outputs.tree }}
+      manifest: ${{ steps.bundle.outputs.manifest }}
+      checksums: ${{ steps.bundle.outputs.checksums }}
+    steps:
+      - name: Require explicit authorization for the exact main commit
+        env:
+          BRANCH: ${{ github.ref }}
+        run: |
+          [[ "${GITHUB_REPOSITORY,,}" == 'parsa-emami/riskweft' && "$BRANCH" == 'refs/heads/main' ]]
+          [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$SOURCE_COMMIT" ]]
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+      - name: Validate C39 acceptance and the release version
+        run: node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; const read = file => JSON.parse(readFileSync(file)); assert.equal(read("plans/progress.json").commits.find(phase => phase.id === "C39")?.status, "verified"); assert.equal("v" + read("package.json").version, process.env.RELEASE_TAG);'
+      - run: npm ci --ignore-scripts --cache "${{ runner.temp }}/riskweft-release-npm"
+      - run: npx --no-install playwright install --with-deps chromium firefox
+      - run: npm run release:check
+      - name: Bind the package to the passing release gate
+        id: bundle
+        run: |
+          tree=$(git rev-parse HEAD^{tree})
+          report=dist/release-gate/report.json
+          jq -e --arg commit "$SOURCE_COMMIT" --arg tree "$tree" '.passed and .commit == $commit and .git_tree == $tree' "$report"
+          manifest=$(jq -er '.proof.artifact.digest' "$report")
+          checksums=$(jq -er '.proof.artifact.checksums' "$report")
+          {
+            echo "tree=$tree"
+            echo "manifest=$manifest"
+            echo "checksums=$checksums"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: riskweft-v1.0.0-package
+          path: dist/releases/${{ github.sha }}/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: riskweft-v1.0.0-gate
+          path: dist/release-gate/
+          if-no-files-found: ignore
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the reviewed ref and download its verified artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_MANIFEST: ${{ needs.build.outputs.manifest }}
+          EXPECTED_CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        run: |
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          [[ "$SOURCE_COMMIT" == "$main" ]]
+          gh run download "$GITHUB_RUN_ID" --name riskweft-v1.0.0-package --dir "$RUNNER_TEMP/package"
+          cd "$RUNNER_TEMP/package"
+          printf '%s  %s\n' "$EXPECTED_MANIFEST" manifest.json "$EXPECTED_CHECKSUMS" SHA256SUMS.txt | sha256sum --check --strict
+          sha256sum --check --strict SHA256SUMS.txt
+          diff -u <(jq -r '.assets[]' "$GITHUB_WORKSPACE/docs/release/RELEASE_MANIFEST.json") <(ls -1 | LC_ALL=C sort)
+      - name: Stage and verify all assets before making the release public
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_MANIFEST: ${{ needs.build.outputs.manifest }}
+          EXPECTED_CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        run: |
+          tag_commit=$(git ls-remote origin "refs/tags/$RELEASE_TAG" | cut -f1)
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name == "v1.0.0") | .id')
+          if [[ -z "$releases" ]]; then
+            [[ -z "$tag_commit" ]]
+            notes="$RUNNER_TEMP/notes.md"
+            cp docs/release/V1.0.0.md "$notes"
+            printf '\nSource commit: `%s`\n\nSHA256SUMS.txt SHA-256: `%s`\n\n[Release validation run](https://github.com/%s/actions/runs/%s)\n' "$SOURCE_COMMIT" "$EXPECTED_CHECKSUMS" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$notes"
+            gh release create "$RELEASE_TAG" "$RUNNER_TEMP"/package/* --draft --target "$SOURCE_COMMIT" --title "RiskWeft $RELEASE_TAG" --notes-file "$notes"
+          fi
+          release=$(gh release view "$RELEASE_TAG" --json isDraft,isPrerelease,targetCommitish)
+          jq -e --arg commit "$SOURCE_COMMIT" '.targetCommitish == $commit and (.isPrerelease | not)' <<< "$release"
+          mkdir "$RUNNER_TEMP/staged"
+          gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/staged" --pattern '*'
+          diff -qr "$RUNNER_TEMP/package" "$RUNNER_TEMP/staged"
+          printf '%s  %s\n' "$EXPECTED_MANIFEST" "$RUNNER_TEMP/staged/manifest.json" | sha256sum --check --strict
+          if jq -e '.isDraft' <<< "$release"; then
+            [[ -z "$tag_commit" || "$tag_commit" == "$SOURCE_COMMIT" ]]
+            gh release edit "$RELEASE_TAG" --draft=false --latest
+          else
+            [[ "$tag_commit" == "$SOURCE_COMMIT" ]]
+          fi
+
+  install-public:
+    needs: [build, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+      - name: Download the public assets anonymously and verify the tag and digests
+        env:
+          EXPECTED_TREE: ${{ needs.build.outputs.tree }}
+          EXPECTED_MANIFEST: ${{ needs.build.outputs.manifest }}
+          EXPECTED_CHECKSUMS: ${{ needs.build.outputs.checksums }}
+          ASSET_DIR: ${{ runner.temp }}/riskweft-public-assets
+        run: |
+          git fetch --no-tags origin "refs/tags/$RELEASE_TAG"
+          [[ "$(git rev-parse 'FETCH_HEAD^{commit}')" == "$SOURCE_COMMIT" ]]
+          [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$EXPECTED_TREE" ]]
+          mkdir -p "$ASSET_DIR" dist/c40
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG"
+          while IFS= read -r asset; do
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 60 "$base/$asset" --output "$ASSET_DIR/$asset"
+          done < <(jq -er '.assets[]' docs/release/RELEASE_MANIFEST.json)
+          node --input-type=module <<'EOF' > dist/c40/assets.json
+          import {verifyPublicRelease} from './scripts/verify-public-release.mjs';
+          const {ASSET_DIR, SOURCE_COMMIT, EXPECTED_TREE, EXPECTED_MANIFEST, EXPECTED_CHECKSUMS} = process.env;
+          const result = await verifyPublicRelease(ASSET_DIR, {
+            commit: SOURCE_COMMIT, tree: EXPECTED_TREE, manifest: EXPECTED_MANIFEST, checksums: EXPECTED_CHECKSUMS,
+          });
+          console.log(JSON.stringify(result, null, 2));
+          EOF
+      - name: Install the downloaded runtime on this clean runner
+        env:
+          INSTALL_DIR: ${{ runner.temp }}/riskweft-install
+        run: |
+          mkdir "$INSTALL_DIR"
+          tar -xzf "$RUNNER_TEMP/riskweft-public-assets/riskweft-runtime.tar.gz" -C "$INSTALL_DIR"
+          cd "$INSTALL_DIR/riskweft-runtime"
+          sha256sum --check --strict SHA256SUMS.txt
+      - run: npm ci --ignore-scripts --cache "${{ runner.temp }}/riskweft-install-npm"
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Execute the reference workflow against the downloaded runtime
+        env:
+          RISKWEFT_RELEASE_RUNTIME: ${{ runner.temp }}/riskweft-install/riskweft-runtime
+          PLAYWRIGHT_JSON_OUTPUT_FILE: dist/c40/browser.json
+        run: |
+          npx --no-install playwright test --config=playwright.release.config.ts --reporter=list,json
+          node --version > dist/c40/toolchain.txt
+          npm --version >> dist/c40/toolchain.txt
+          npx --no-install playwright --version >> dist/c40/toolchain.txt
+          uname -srvmo >> dist/c40/toolchain.txt
+          sha256sum tests/fixtures/riskweft/C40/* tests/fixtures/riskweft/C30/* tests/scenarios/clone-to-value.json > dist/c40/fixtures.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: riskweft-v1.0.0-public-install
+          path: dist/c40/
+          if-no-files-found: ignore

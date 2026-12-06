@@ -1,151 +1,27 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-06",
-  "base_commit": "8bf510036ee63b3b340aea969c91d1a4e1f4f38a",
-  "scope": "C39 source-bound acceptance and C40 handoff; repair summary evidence completeness",
-  "core_tasks_verified": [
-    "C01",
-    "C02",
-    "C03",
-    "C04",
-    "C05",
-    "C06",
-    "C07",
-    "C08",
-    "C09",
-    "C10",
-    "C11",
-    "C12",
-    "C13",
-    "C14",
-    "C15",
-    "C16",
-    "C17",
-    "C18",
-    "C19",
-    "C20",
-    "C21",
-    "C22",
-    "C23",
-    "C24",
-    "C25",
-    "C26",
-    "C27",
-    "C28",
-    "C29",
-    "C30",
-    "C31",
-    "C32",
-    "C33",
-    "C34",
-    "C35",
-    "C36",
-    "C37",
-    "C38",
-    "C39"
+  "base_commit": "fb4902999b3d6daa666c7ef9940ce21495d99ad7",
+  "scope": "C40 candidate publication and clean installation workflow",
+  "last_verified_phase": "C39",
+  "changed_paths": [
+    ".github/workflows/release.yml",
+    "docs/engineering/toolchain-lock.json",
+    "docs/release/RELEASE_MANIFEST.json",
+    "docs/release/V1.0.0.md",
+    "package-lock.json",
+    "package.json",
+    "scripts/verify-public-release.mjs",
+    "tests/contracts/public-release.test.mjs",
+    "tests/fixtures/riskweft/C40/"
   ],
   "commands": [
-    {
-      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-before.json",
-      "exit_code": 0,
-      "artifact": "source-before.log"
-    },
-    {
-      "command": "python3 scripts/verify_runtime_prerequisites.py",
-      "exit_code": 0,
-      "artifact": "history.log"
-    },
-    {
-      "command": "node scripts/verify-resources.mjs --online",
-      "exit_code": 0,
-      "artifact": "resources.log"
-    },
-    {
-      "command": "npm run build",
-      "exit_code": 0,
-      "artifact": "build.log"
-    },
-    {
-      "command": "npm test",
-      "exit_code": 0,
-      "artifact": "web-unit.log"
-    },
-    {
-      "command": "npm run test:runtime",
-      "exit_code": 0,
-      "artifact": "runtime.log"
-    },
-    {
-      "command": "node --test tests/web/network-boundaries.test.mjs",
-      "exit_code": 0,
-      "artifact": "network.log"
-    },
-    {
-      "command": "npm run test:blockers",
-      "exit_code": 0,
-      "artifact": "blockers.log"
-    },
-    {
-      "command": "npm run test:policy",
-      "exit_code": 0,
-      "artifact": "privacy.log"
-    },
-    {
-      "command": "npm run test:release",
-      "exit_code": 0,
-      "artifact": "packaging.log"
-    },
-    {
-      "command": "npm run test:distribution",
-      "exit_code": 0,
-      "artifact": "distribution.log"
-    },
-    {
-      "command": "npm run package:release",
-      "exit_code": 0,
-      "artifact": "package.log"
-    },
-    {
-      "command": "npm run test:onboarding",
-      "exit_code": 0,
-      "artifact": "onboarding.log"
-    },
-    {
-      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-after.json",
-      "exit_code": 0,
-      "artifact": "source-after.log"
-    }
-  ],
-  "changed_paths": [
-    "plans/progress.json",
-    "plans/project-state.json",
-    "docs/agents/SESSION_HANDOFF.json",
-    "plans/release-gates.json",
-    "docs/evidence/C39.json",
-    "docs/evidence/v1-gate.json"
+    {"command": "npm run validate:plan", "exit_code": 0},
+    {"command": "npm run plan -- next", "exit_code": 0},
+    {"command": "node --test tests/contracts/public-release.test.mjs", "exit_code": 0}
   ],
   "blockers": [
-    "Fresh acceptance CI after v1-gate.json results correction",
-    "C40 maintainer-authorized publication, CR-08 and actual installed published-artifact acceptance"
+    "C40 remains pending until the exact source passes the release gate, v1.0.0 is published, and the anonymous clean install passes."
   ],
-  "next_task": "C40",
-  "core_ready": true,
-  "candidate_source": "a19ce3a6dcb4eb7408efe435829920d3ef26c530",
-  "verified_git_commit": "8bf510036ee63b3b340aea969c91d1a4e1f4f38a",
-  "verified_git_tree": "035cc74b0c6b4e9d022ee1dad594734242e7ef0c",
-  "source_identity": "sha256:ae1c27486fe5f326d07999a8934118b783b1680fbe09e4bc916e2755c22d2f0f",
-  "tested_pr_merge_commit": "ebd5e1f837c465bd9d90caefb2020404845e5123",
-  "limitations": [
-    "Ephemeral runtime signer is not publisher identity.",
-    "Supported automated local Linux profile; not an independent audit, human adoption or production certification.",
-    "C40 requires maintainer-authorized publication and actual installed published artifact proof.",
-    "Package digests refer to the actual tested PR merge commit, not a newly built package for the later acceptance metadata commit. C40 must freshly verify its own source and release artifacts."
-  ],
-  "acceptance_metadata_correction": {
-    "failed_run": 47624577933,
-    "failed_job": 146003028907,
-    "observed_error": "C39: incomplete evidence",
-    "cause": "v1-gate.json summary listed in progress evidence lacked required results",
-    "resolution": "Populate structured results from already recorded successful exact-source C39 gate; preserve original source identity, commands, fixture hashes, package digests and publication limits. Fresh CI required."
-  }
+  "next_task": "C40"
 }
