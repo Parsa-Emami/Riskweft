@@ -1,0 +1,18 @@
+{
+  "planning_template": false,
+  "commit_id": "C38",
+  "requirement": "N38",
+  "passed": false,
+  "scope": "Local data lifecycle and maintenance policy, actual scoped deletion and cumulative writer termination/replay/quota/upgrade recovery",
+  "fixture_license": "Apache-2.0",
+  "commands": [],
+  "results": [],
+  "pending": [
+    "C37 acceptance on main",
+    "Fresh C38 exact-source checks",
+    "Final acceptance metadata"
+  ],
+  "observed_limitations": [
+    "No independent privacy/legal audit, physical erasure, production hosting, human support SLA or public release certification."
+  ]
+}

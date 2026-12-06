@@ -29,7 +29,7 @@ export async function stageWeb(output,{source=git(['rev-parse','HEAD']),dirty=fa
  const data=inventory??await releaseInventory();
  await mkdir(output,{recursive:true});
  await cp('dist/web',join(output,'web'),{recursive:true,errorOnExist:true,force:false});
- for(const path of ['scripts/serve-web.mjs','apps/web/src/lib/diagnostics.mjs','apps/web/src/lib/runtime-config.mjs','ops/web','LICENSE','NOTICE','THIRD_PARTY_NOTICES.md']){
+ for(const path of ['scripts/serve-web.mjs','apps/web/src/lib/diagnostics.mjs','apps/web/src/lib/runtime-config.mjs','ops/web','LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','docs/release/SERVICE_POLICY.md','docs/release/MAINTENANCE.md']){
   const dest=join(output,path);await mkdir(resolve(dest,'..'),{recursive:true});await cp(path,dest,{recursive:true});
  }
  await cp('docs/engineering/WEB_RUNBOOK.md',join(output,'README.md'));

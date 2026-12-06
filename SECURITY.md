@@ -18,3 +18,5 @@ Do not open a public issue containing vulnerability details, exploit payloads, c
 In a private report, include affected commit/release, environment, impact, reproducible synthetic example, redacted logs, suggested remediation if known, and whether disclosure is coordinated. Minimize data; do not test against other people's systems without authorization. The maintainer should acknowledge, triage, reproduce, coordinate remediation and disclosure, and publish affected versions/fixes. No guaranteed response SLA is asserted.
 
 For ordinary non-sensitive issues see [contributing](CONTRIBUTING.md). Preserve a verified archive and compatible reader before updates. Never clear accepted local history to troubleshoot.
+
+The [local privacy and service policy](docs/release/SERVICE_POLICY.md) and [maintenance policy](docs/release/MAINTENANCE.md) define data retention, recovery, supported profiles, dependency updates and best-effort vulnerability handling. No additional authentication, hosted service or SLA is implied.

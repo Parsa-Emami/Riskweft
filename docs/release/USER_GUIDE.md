@@ -80,3 +80,5 @@ Use the immutable output directory referenced by `dist/releases/current.json`. V
 ## 6. Help, contributions and vulnerability reports
 
 Use the repository [issue tracker](https://github.com/Parsa-Emami/Riskweft/issues) for non-sensitive usability/bug reports and the [contributing guide](../../CONTRIBUTING.md). Include commit SHA, platform, minimal synthetic reproduction, expected/actual result and redacted error code. Never attach real data, tokens, full local storage or sensitive logs. For vulnerabilities follow [SECURITY.md](../../SECURITY.md); private reporting availability is a separate release gate. See [license](../../LICENSE), [upstream notices](../../THIRD_PARTY_NOTICES.md) and [open-source contract](../../OPEN_SOURCE.md).
+
+See [local privacy and service policy](SERVICE_POLICY.md) and [maintenance policy](MAINTENANCE.md) for the complete data-location, deletion, backup and supported-version boundaries. Project deletion retains a reset fence and does not remove downloads, current draft or shell cache.

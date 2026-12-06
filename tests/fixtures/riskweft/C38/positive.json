@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "license": "Apache-2.0",
+    "contains_real_data": false,
+    "origin": "Repository-authored local privacy and maintenance policy regression"
+  },
+  "database": "riskweft-local-c05",
+  "store": "workspace",
+  "scope": [
+    "local-demo",
+    "project-c03"
+  ],
+  "cache_prefix": "riskweft-shell-v1-",
+  "limits": {
+    "operations": 64,
+    "session_ms": 900000,
+    "review": {
+      "decisions": 256,
+      "rationaleBytes": 2048,
+      "journalBytes": 2097152
+    },
+    "archive_bytes": 33554432,
+    "diagnostics": 32
+  },
+  "policy_files": [
+    "docs/release/SERVICE_POLICY.md",
+    "docs/release/MAINTENANCE.md"
+  ],
+  "reference_fixture": "tests/fixtures/riskweft/C24/positive.json",
+  "expected": {
+    "delete_phrase": "DELETE project-c03",
+    "reset_key": "reset-v1",
+    "other_scope": "c38-unrelated",
+    "sentinel": "C38_SYNTHETIC_OTHER_SCOPE",
+    "no_automatic_upload": true
+  }
+}
