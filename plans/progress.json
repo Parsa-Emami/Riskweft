@@ -1,7 +1,7 @@
 {
   "version": "0.0.0",
   "project": "RiskWeft",
-  "readiness": "LOCAL_USABLE",
+  "readiness": "OSS_V1_PUBLISHED",
   "market_validation": "UNVALIDATED",
   "commits": [
     {
@@ -359,10 +359,13 @@
     },
     {
       "id": "C40",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C40.json",
+        "docs/evidence/launch.json"
+      ],
+      "source_identity": "sha256:fe0fd92753dc9836ec70ad94907da81b21259d93b72cd543b54ad9328fd68ae4",
+      "notes": "v1.0.0 published from e23b668; all nine assets verified anonymously and two clean installed browser tests passed. Exact-source rollback and CR-08 recorded."
     }
   ],
   "web_progress": "plans/web-roadmap.json",

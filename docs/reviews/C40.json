@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "commit_id": "C40",
+  "review_id": "CR-08",
+  "passed": true,
+  "source_identity": "sha256:fe0fd92753dc9836ec70ad94907da81b21259d93b72cd543b54ad9328fd68ae4",
+  "reviewed_git_commit": "e23b6683d4c5b883fae25485d10fe49aa4c40911",
+  "critical_high_unresolved": 0,
+  "reviewer_type": "Internal cumulative source review with GitHub Actions verification",
+  "review_scope": "Browser-local core invariants and changes since CR-07, release workflow, exact tagged source, and optional Laravel dependency integrity.",
+  "reviewed_paths": [
+    ".github/workflows/backend.yml",
+    ".github/workflows/release-gate.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/runtime.yml",
+    ".github/workflows/web.yml",
+    "README.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "apps/control-plane/composer.lock",
+    "apps/web/src/pages/History.tsx",
+    "docs/agents/SESSION_HANDOFF.json",
+    "docs/engineering/CLONE_TO_RUN.md",
+    "docs/engineering/WEB_RUNBOOK.md",
+    "docs/engineering/toolchain-lock.json",
+    "docs/evidence/C35.json",
+    "docs/evidence/C36.json",
+    "docs/evidence/C37.json",
+    "docs/evidence/C38.json",
+    "docs/evidence/C39.json",
+    "docs/evidence/release-verification.json",
+    "docs/evidence/v1-gate.json",
+    "docs/product/BETA_FIXES.md",
+    "docs/product/ONBOARDING_RESULTS.md",
+    "docs/release/ARTIFACTS.md",
+    "docs/release/MAINTENANCE.md",
+    "docs/release/RELEASE_MANIFEST.json",
+    "docs/release/SERVICE_POLICY.md",
+    "docs/release/USER_GUIDE.md",
+    "docs/release/V1.0.0.md",
+    "docs/reviews/C35.json",
+    "package-lock.json",
+    "package.json",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "plans/release-gates.json",
+    "scripts/clone-smoke.mjs",
+    "scripts/onboarding-smoke.mjs",
+    "scripts/oss-bootstrap.mjs",
+    "scripts/package-web.mjs",
+    "scripts/release-gate.mjs",
+    "scripts/roadmap.mjs",
+    "scripts/runtime-discovery.mjs",
+    "scripts/serve-web.mjs",
+    "scripts/verify-public-release.mjs",
+    "scripts/verify-runtime.mjs",
+    "tests/browser/blocker-recovery.spec.ts",
+    "tests/browser/onboarding.spec.ts",
+    "tests/browser/privacy-policy.spec.ts",
+    "tests/browser/user-guide.spec.ts",
+    "tests/contracts/public-release.test.mjs",
+    "tests/contracts/release-gate.test.mjs",
+    "tests/contracts/service-policy.test.mjs",
+    "tests/fixtures/riskweft/C36/README.md",
+    "tests/fixtures/riskweft/C36/negative.json",
+    "tests/fixtures/riskweft/C36/positive.json",
+    "tests/fixtures/riskweft/C37/README.md",
+    "tests/fixtures/riskweft/C37/negative.json",
+    "tests/fixtures/riskweft/C37/positive.json",
+    "tests/fixtures/riskweft/C38/README.md",
+    "tests/fixtures/riskweft/C38/negative.json",
+    "tests/fixtures/riskweft/C38/positive.json",
+    "tests/fixtures/riskweft/C39/README.md",
+    "tests/fixtures/riskweft/C39/negative.json",
+    "tests/fixtures/riskweft/C39/positive.json",
+    "tests/fixtures/riskweft/C40/README.md",
+    "tests/fixtures/riskweft/C40/negative.json",
+    "tests/fixtures/riskweft/C40/positive.json",
+    "tests/release/c31-package.test.mjs",
+    "tests/scenarios/onboarding-c36.json",
+    "tests/web/foundation.test.mjs",
+    "tests/web/local-launch.test.mjs",
+    "tests/web/network-boundaries.test.mjs"
+  ],
+  "areas": {
+    "architecture": "The browser-local Worker and IndexedDB authority continue behind a loopback-only runtime. Package creation and public distribution run in separate jobs.",
+    "correctness": "The release workflow pins the authorized main SHA, validates the gate source/tree and both digests, verifies draft bytes, and then tests the published runtime from a clean runner.",
+    "security": "Scoped workflow tokens, no persisted checkout credentials, anonymous post-publication retrieval, and no known advisories in the audited dependency locks. The source archive includes the patched optional API lock.",
+    "dependency_integrity": "Pinned toolchain, official npm inventory verification, exact lock and optional Composer inventory, SBOMs and upstream license notices.",
+    "tests": "Passing release gate, clean browser workflow and negative storage/integrity cases, plus the PHP control-plane CI and native rollback tests.",
+    "performance": "C39 gate reproduced the constrained exact-source benchmark within its required test envelope.",
+    "accessibility": "Exact-source runtime checked native keyboard/table workflows at the reference viewport widths.",
+    "documentation": "Release notes describe checksum verification, extraction, loopback launch, supported profile and recovery.",
+    "rollback_recovery": "Staged-writer termination, lost acknowledgement replay, bounded file-size failure, compatible-reader rollback and forward recovery all passed."
+  },
+  "findings": [
+    {
+      "id": "C40-01",
+      "severity": "high",
+      "status": "resolved",
+      "description": "The optional API lock contained affected Laravel and Symfony versions.",
+      "resolution_evidence": "Laravel 13.45.0 and compatible patched Symfony HTTP/routing packages were locked. Composer audit and PHP CI passed.",
+      "references": [
+        "https://github.com/advisories/GHSA-c25c-x5r7-2v5m",
+        "https://github.com/advisories/GHSA-8h64-cpq2-9h2g",
+        "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316229"
+      ]
+    },
+    {
+      "id": "C40-02",
+      "severity": "medium",
+      "status": "accepted_residual",
+      "description": "The distribution uses GitHub Release and a source-bound checksum rather than a maintainer-managed offline release signature.",
+      "residual_risk": "Consumers rely on the authenticated GitHub publication channel and the release run to obtain expected digests."
+    }
+  ],
+  "commands": [
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "history.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "artifact": "resources.log"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "artifact": "build.log"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "artifact": "web-unit.log"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "artifact": "runtime.log"
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "artifact": "network.log"
+    },
+    {
+      "command": "npm run test:blockers",
+      "exit_code": 0,
+      "artifact": "blockers.log"
+    },
+    {
+      "command": "npm run test:policy",
+      "exit_code": 0,
+      "artifact": "privacy.log"
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "artifact": "packaging.log"
+    },
+    {
+      "command": "npm run test:distribution",
+      "exit_code": 0,
+      "artifact": "distribution.log"
+    },
+    {
+      "command": "npm run package:release",
+      "exit_code": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "npm run test:onboarding",
+      "exit_code": 0,
+      "artifact": "onboarding.log"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "npm audit --audit-level=high",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146122642295"
+    },
+    {
+      "command": "composer audit --locked --no-interaction",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316229"
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316252"
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316252"
+    },
+    {
+      "command": "Verify staged GitHub Release assets and publish v1.0.0",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124109936"
+    },
+    {
+      "command": "Anonymous GitHub Release download, Git tag/tree and package digest verification",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    },
+    {
+      "command": "sha256sum --check --strict SHA256SUMS.txt in the extracted runtime",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    },
+    {
+      "command": "npx --no-install playwright test --config=playwright.release.config.ts --reporter=list,json",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    }
+  ]
+}

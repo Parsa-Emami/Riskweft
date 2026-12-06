@@ -6,6 +6,8 @@ RiskWeft is an Apache-2.0 browser-local architecture and threat-modeling workspa
 
 ## Quick start
 
+Download the [official v1.0.0 release](https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0) for verified runtime and source archives, checksums and SBOMs. The release page contains the install commands.
+
 Use Linux x86_64 (glibc), Git and Node 24.19.0 with npm 11.17.0 for the pinned reference profile. Setup may download open-source dependencies; no paid account, cloud, database, public domain or provider daemon is required.
 
 ```sh
@@ -24,7 +26,7 @@ Open http://127.0.0.1:4173. Follow the [step-by-step user guide](docs/release/US
 - Explicit IndexedDB commit and retained immutable revision history, semantic comparison, read-only detached reports, archive restoration into empty storage, and offline shell.
 - Local build and reproducible source/runtime archives with SBOM and notices; unsigned hashes are integrity checks, not authenticated publisher signatures.
 
-C30 established the first locally usable reference workflow. C31 established reproducible local packaging and C32 local network boundaries. C33 records keyboard/table accessibility and prior-milestone compatibility on the locked Chromium profile. See [C30 evidence](docs/evidence/C30.json), [C32 evidence](docs/evidence/C32.json), [C33 evidence](docs/evidence/C33.json), [reference scenario](tests/scenarios/clone-to-value.json), [threat model](docs/security/THREAT_MODEL.md) and [runtime resources](ops/runtime-requirements.json). Check [current verified progress](plans/progress.json), not the existence of a plan or badge, for later acceptance. C40 is the published OSS v1 gate; there is no claim of an official supported release, production security, WCAG certification or market validation.
+C30 established the first locally usable reference workflow. C31 established reproducible local packaging and C32 local network boundaries. C33 records keyboard/table accessibility and prior-milestone compatibility on the locked Chromium profile. See [C30 evidence](docs/evidence/C30.json), [C32 evidence](docs/evidence/C32.json), [C33 evidence](docs/evidence/C33.json), [reference scenario](tests/scenarios/clone-to-value.json), [threat model](docs/security/THREAT_MODEL.md) and [runtime resources](ops/runtime-requirements.json). C40 verified the public v1.0.0 release and the full reference workflow from the installed package on a clean Linux runner. See [verified progress](plans/progress.json) and [C40 evidence](docs/evidence/C40.json).
 
 ## Help and development
 
@@ -43,4 +45,4 @@ Use the [commit roadmap](plans/COMMIT_ROADMAP.md), [agent entry point](AGENTS.md
 
 ## Release readiness
 
-`npm run release:check` fails closed until C01–C38 are verified. With the pinned Linux toolchain, installed dependencies and locked browsers, it reruns source integrity, upstream licenses/resources, full runtime, native recovery, clean onboarding, reproducible package and signed upgrade checks on the exact checkout. See `dist/release-gate/report.json` and `docs/evidence/v1-gate.json`. A passing gate is readiness evidence only, not permission to publish; C40 requires authorized public release and clean installed-artifact proof.
+`npm run release:check` fails closed until C01–C38 are verified. With the pinned Linux toolchain, installed dependencies and locked browsers, it reruns source integrity, upstream licenses/resources, full runtime, native recovery, clean onboarding, reproducible package and signed upgrade checks on the exact checkout. See `dist/release-gate/report.json` and `docs/evidence/v1-gate.json`. See the [C40 launch record](docs/evidence/launch.json) for the authorized public release, exact artifact digests and clean installation results.

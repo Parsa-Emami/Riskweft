@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "commit_id": "C40",
+  "passed": true,
+  "planning_template": false,
+  "verified_git_commit": "e23b6683d4c5b883fae25485d10fe49aa4c40911",
+  "verified_git_tree": "cf55abcfa69fe75d637fa206991c170b009ef9a1",
+  "source_identity": "sha256:fe0fd92753dc9836ec70ad94907da81b21259d93b72cd543b54ad9328fd68ae4",
+  "fixture_license": "Apache-2.0",
+  "fixture_sha256": {
+    "tests/fixtures/riskweft/C30/README.md": "2b65670371f01184d83a111c1168bac4226e411d8fa2437ee2608dfc4b5bb029",
+    "tests/fixtures/riskweft/C30/negative.json": "3cfbace18c7f3c1c4ffd21aafacf93cf8b742326a0a21943ccbe043963ad5b10",
+    "tests/fixtures/riskweft/C30/positive.json": "d2da99f5f50131eff2126128aef600775eb7ecf94136a27df63db108f40edb1c",
+    "tests/fixtures/riskweft/C40/README.md": "9126388087606b0ae4dd7d11533cfae94e2614a68051a2d813e18ed617512e9d",
+    "tests/fixtures/riskweft/C40/negative.json": "d5b9d7d35b8310a9c8b7d2b4151b8c8b2f55200a2ee16d14793acfb4866ce214",
+    "tests/fixtures/riskweft/C40/positive.json": "a7a25cef5c78c6c07bb41d206f8ebe82c0cdca2cb1e3303ebfe22912b7e4ce74",
+    "tests/scenarios/clone-to-value.json": "2f18925b7b1c7e5c81989b533b15f111ee2a8ea7dde21034016b625323ecfae2"
+  },
+  "environment": {
+    "release_gate": {
+      "node": "v24.19.0",
+      "npm": "11.17.0",
+      "typescript": "Version 7.0.2",
+      "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+      "playwright": "Version 1.64.1",
+      "chromium": "156.0.8078.4",
+      "chromium_revision": "1248",
+      "python": "Python 3.12.3",
+      "git": "git version 2.56.1"
+    },
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1018-aws",
+      "available_parallelism": 4,
+      "ram_bytes": 16464277504
+    },
+    "public_install": {
+      "image": "ubuntu-24.04",
+      "architecture": "x64",
+      "node": "v24.19.0",
+      "npm": "11.17.0",
+      "chromium": "156.0.8078.4",
+      "chromium_revision": "1248"
+    }
+  },
+  "commands": [
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "history.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "artifact": "resources.log"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "artifact": "build.log"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "artifact": "web-unit.log"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "artifact": "runtime.log"
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "artifact": "network.log"
+    },
+    {
+      "command": "npm run test:blockers",
+      "exit_code": 0,
+      "artifact": "blockers.log"
+    },
+    {
+      "command": "npm run test:policy",
+      "exit_code": 0,
+      "artifact": "privacy.log"
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "artifact": "packaging.log"
+    },
+    {
+      "command": "npm run test:distribution",
+      "exit_code": 0,
+      "artifact": "distribution.log"
+    },
+    {
+      "command": "npm run package:release",
+      "exit_code": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "npm run test:onboarding",
+      "exit_code": 0,
+      "artifact": "onboarding.log"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "npm audit --audit-level=high",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146122642295"
+    },
+    {
+      "command": "composer audit --locked --no-interaction",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316229"
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316252"
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316252"
+    },
+    {
+      "command": "Verify staged GitHub Release assets and publish v1.0.0",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124109936"
+    },
+    {
+      "command": "Anonymous GitHub Release download, Git tag/tree and package digest verification",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    },
+    {
+      "command": "sha256sum --check --strict SHA256SUMS.txt in the extracted runtime",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    },
+    {
+      "command": "npx --no-install playwright test --config=playwright.release.config.ts --reporter=list,json",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    }
+  ],
+  "results": [
+    {
+      "scope": "fresh exact-source release gate",
+      "passed": true,
+      "runtime_tests": 477,
+      "browser_tests": 169,
+      "official_npm_entries": 70
+    },
+    {
+      "scope": "public GitHub release",
+      "passed": true,
+      "tag": "v1.0.0",
+      "url": "https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0",
+      "asset_count": 9,
+      "release_id": 471267879,
+      "published_at": "2026-12-06T14:46:47Z"
+    },
+    {
+      "scope": "clean published runtime installation and core workflow",
+      "passed": true,
+      "tests_passed": 2,
+      "run_url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481",
+      "job_url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898",
+      "build_job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146122642295",
+      "publish_job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124109936",
+      "backend_run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316229",
+      "web_run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316252",
+      "environment": {
+        "image": "ubuntu-24.04",
+        "architecture": "x64",
+        "node": "v24.19.0",
+        "npm": "11.17.0",
+        "chromium": "156.0.8078.4",
+        "chromium_revision": "1248"
+      },
+      "public_artifact": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/artifacts/15992633045",
+      "reference_observation": {
+        "scope": "C30 candidate; detached full revision archive and local recovery",
+        "archiveDigest": "eb31464374e67cadf8f992b503baf6bc93941914c70a4a36a207c5b06dcf6110",
+        "fingerprint": "c2b5cb3a661232df57ad88d886a8c02828d8ab8350b7c1c07c4e6e2afd4dfabe",
+        "diff": "00f3d31b92ba08643a4ec22c1fdc87e16cb366023f9a67f172385b127e79a7aa",
+        "semantic_hash": "ba8aa8ef3b87861aeb8b9b65b9793e23a9b7e661297cb3b117ee85d94b327ee2",
+        "fixture_sha256": {
+          "positive.json": "d2da99f5f50131eff2126128aef600775eb7ecf94136a27df63db108f40edb1c",
+          "negative.json": "3cfbace18c7f3c1c4ffd21aafacf93cf8b742326a0a21943ccbe043963ad5b10"
+        }
+      },
+      "case_results": [
+        "C30 candidate: continuous native workflow, detached transfer and local restore (4.8s)",
+        "C30 candidate: malformed import and unavailable native storage leave accepted bytes unchanged (354ms)"
+      ]
+    },
+    {
+      "scope": "native publication fault recovery",
+      "passed": true,
+      "cases": [
+        "staged_writer_killed",
+        "published_ack_lost",
+        "native_file_size_limit",
+        "tampered_payload",
+        "extra_file",
+        "immutable_version_conflict"
+      ],
+      "prior_pointer_preserved": true,
+      "replay_idempotent": true
+    },
+    {
+      "scope": "signed compatible-reader rollback and forward recovery on the release source",
+      "passed": true,
+      "reader_rollback_preserved": true,
+      "forward_recovery_preserved": true,
+      "layout_invariant": true
+    }
+  ],
+  "release_run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "sha256": "58da0eae16ce2afca8a735c10d921a808b47b491c2c679f633c2d9594568f30a",
+      "bytes": 694,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/SHA256SUMS.txt"
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "sha256": "4568b77dcafd3922c99179bba3f7be04bb603d15c3e3100f665ab48a8dc83798",
+      "bytes": 12054,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "name": "build-sbom.cdx.json",
+      "sha256": "174137424bcf940b5b4c766f7c6123422e52ee85d93b5f52c59304f90bf313bf",
+      "bytes": 65779,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/build-sbom.cdx.json"
+    },
+    {
+      "name": "manifest.json",
+      "sha256": "b527d2717d73d79b64812aa9d199df6fd4d33f54ed0f76e8f214691d9ce9db2a",
+      "bytes": 1264,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/manifest.json"
+    },
+    {
+      "name": "provenance.json",
+      "sha256": "bc027f1956b8f6bd59052bc4dc1f9ee72de394433057befdcd62dc5de95fdd26",
+      "bytes": 1743,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/provenance.json"
+    },
+    {
+      "name": "resource-inventory.json",
+      "sha256": "0f810ec77c90bded754467e6354166b362ab09b78f3213933a932d7366e8aa6f",
+      "bytes": 88594,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/resource-inventory.json"
+    },
+    {
+      "name": "riskweft-runtime.tar.gz",
+      "sha256": "66d2d4054b1d1034818d3b9f4fe1b07bfda4a29dabfd2d127607e999a78a3cc2",
+      "bytes": 209896,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/riskweft-runtime.tar.gz"
+    },
+    {
+      "name": "riskweft-source.tar.gz",
+      "sha256": "cd73d9e72b2d9778063be760485639f5953f88c6a11904a9b3898d962e726f65",
+      "bytes": 920100,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/riskweft-source.tar.gz"
+    },
+    {
+      "name": "runtime-sbom.cdx.json",
+      "sha256": "f17f38e27356f63b6188f0f7592692f2c8ef4be7981ad0a1c791f2a0e29c007a",
+      "bytes": 2986,
+      "download_url": "https://github.com/Parsa-Emami/Riskweft/releases/download/v1.0.0/runtime-sbom.cdx.json"
+    }
+  ],
+  "rollback_or_recovery_observation": "A real release writer was terminated at both package publication boundaries. The gate observed preserved authority on file-size exhaustion and idempotent replay after a lost acknowledgement. The exact-source compatible reader and forward recovery preserved accepted state.",
+  "limitations": [
+    "Distribution authenticity depends on GitHub and the verified release run. The rollback suite uses an ephemeral test signer.",
+    "Automated Linux x64 and locked Chromium evidence applies to the browser-local profile and synthetic workflow."
+  ]
+}

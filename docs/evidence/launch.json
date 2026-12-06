@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "commit_id": "C40",
+  "passed": true,
+  "planning_template": false,
+  "version": "1.0.0",
+  "verified_git_commit": "e23b6683d4c5b883fae25485d10fe49aa4c40911",
+  "verified_git_tree": "cf55abcfa69fe75d637fa206991c170b009ef9a1",
+  "source_identity": "sha256:fe0fd92753dc9836ec70ad94907da81b21259d93b72cd543b54ad9328fd68ae4",
+  "publication_authorized": true,
+  "public_release_published": true,
+  "release_url": "https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0",
+  "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481",
+  "evidence": "docs/evidence/C40.json",
+  "checksums_sha256": "58da0eae16ce2afca8a735c10d921a808b47b491c2c679f633c2d9594568f30a",
+  "manifest_sha256": "b527d2717d73d79b64812aa9d199df6fd4d33f54ed0f76e8f214691d9ce9db2a",
+  "commands": [
+    {
+      "command": "Verify staged GitHub Release assets and publish v1.0.0",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124109936"
+    },
+    {
+      "command": "Anonymous GitHub Release download, Git tag/tree and package digest verification",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    },
+    {
+      "command": "sha256sum --check --strict SHA256SUMS.txt in the extracted runtime",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    },
+    {
+      "command": "npx --no-install playwright test --config=playwright.release.config.ts --reporter=list,json",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    }
+  ],
+  "results": [
+    {
+      "scope": "public GitHub release",
+      "passed": true,
+      "tag": "v1.0.0",
+      "url": "https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0",
+      "asset_count": 9,
+      "release_id": 471267879,
+      "published_at": "2026-12-06T14:46:47Z"
+    },
+    {
+      "scope": "clean published runtime installation and core workflow",
+      "passed": true,
+      "tests_passed": 2,
+      "run_url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481",
+      "job_url": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898",
+      "build_job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146122642295",
+      "publish_job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124109936",
+      "backend_run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316229",
+      "web_run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316252",
+      "environment": {
+        "image": "ubuntu-24.04",
+        "architecture": "x64",
+        "node": "v24.19.0",
+        "npm": "11.17.0",
+        "chromium": "156.0.8078.4",
+        "chromium_revision": "1248"
+      },
+      "public_artifact": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/artifacts/15992633045",
+      "reference_observation": {
+        "scope": "C30 candidate; detached full revision archive and local recovery",
+        "archiveDigest": "eb31464374e67cadf8f992b503baf6bc93941914c70a4a36a207c5b06dcf6110",
+        "fingerprint": "c2b5cb3a661232df57ad88d886a8c02828d8ab8350b7c1c07c4e6e2afd4dfabe",
+        "diff": "00f3d31b92ba08643a4ec22c1fdc87e16cb366023f9a67f172385b127e79a7aa",
+        "semantic_hash": "ba8aa8ef3b87861aeb8b9b65b9793e23a9b7e661297cb3b117ee85d94b327ee2",
+        "fixture_sha256": {
+          "positive.json": "d2da99f5f50131eff2126128aef600775eb7ecf94136a27df63db108f40edb1c",
+          "negative.json": "3cfbace18c7f3c1c4ffd21aafacf93cf8b742326a0a21943ccbe043963ad5b10"
+        }
+      },
+      "case_results": [
+        "C30 candidate: continuous native workflow, detached transfer and local restore (4.8s)",
+        "C30 candidate: malformed import and unavailable native storage leave accepted bytes unchanged (354ms)"
+      ]
+    }
+  ]
+}
