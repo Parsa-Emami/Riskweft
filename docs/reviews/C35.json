@@ -1,10 +1,10 @@
 {
   "review_id": "CR-07",
   "commit_id": "C35",
-  "status": "in_progress",
-  "passed": false,
-  "reviewer_type": "Internal focused source review; not independent audit",
-  "review_scope": "C31-C35 changed-path inventory against C30; focused initial source review of signed verification, release integrity, package source/build, native browser upgrade and review/archive session boundaries, service-worker and loopback rules; final cumulative review and actual passing retests pending.",
+  "status": "verified",
+  "passed": true,
+  "reviewer_type": "Internal assistant focused cumulative source review and source-bound GitHub CI; not independent external security audit",
+  "review_scope": "C31-C35 changed-path inventory from verified C30 implementation, focused source inspection of release construction, exact integrity and signer policy, static/network/offline boundaries, real browser workflow, native authority/rollback, docs and regression evidence. Prior accepted milestone evidence retained; not exhaustive line-by-line review of unrelated code.",
   "changed_since_CR06": [
     ".github/ISSUE_TEMPLATE/independent-evaluation.yml",
     ".github/workflows/runtime.yml",
@@ -99,35 +99,348 @@
     "packages/domain/src/export.ts",
     "tests/release/upgrade-recovery.mjs",
     "docs/release/ARTIFACTS.md",
-    "docs/engineering/UX_ACCEPTANCE.md"
+    "docs/engineering/UX_ACCEPTANCE.md",
+    "apps/web/src/pages/Offline.tsx",
+    "tests/browser/offline.spec.ts",
+    "scripts/build-offline-shell.mjs",
+    "docs/engineering/WEB_RUNBOOK.md",
+    "ops/web/nginx.conf.template",
+    "ops/web/service.systemd",
+    "infra/deployment.md",
+    ".github/workflows/web.yml",
+    ".github/workflows/runtime.yml",
+    "scripts/package.sh",
+    "docs/release/USER_GUIDE.md",
+    "SECURITY.md",
+    "OPEN_SOURCE.md",
+    "CONTRIBUTING.md",
+    "plans/release-gates.json",
+    "tests/contracts/user-guide.test.mjs",
+    "tests/web/network-boundaries.test.mjs",
+    "tests/browser/network-boundaries.spec.ts",
+    "tests/release/c31-package.test.mjs",
+    "tests/browser/full-workflow-accessibility.spec.ts",
+    "tests/browser/clone-to-value.spec.ts",
+    "tests/fixtures/riskweft/C35/positive.json",
+    "tests/fixtures/riskweft/C35/negative.json",
+    "docs/engineering/CODE_REVIEW_GATES.md",
+    "scripts/verify-review-gates.mjs",
+    "docs/reviews/C30.json",
+    "plans/commits/C35.md"
   ],
   "findings": [
     {
       "id": "CR07-01",
       "severity": "high",
-      "status": "fix_pending_retest",
       "description": "C35 run 47500843220 failed awaiting upgraded archive download. Restarted browser had no enabled review session; ProjectArchivePanel requires active review authority and current proof.",
-      "resolution": "Explicitly re-enable and verify retained review sequence, assert export button/status and actual download; retain all archive and native-state assertions."
+      "status": "resolved",
+      "resolution_evidence": "b6815a6 + 5430171 explicitly restore review session, select retained decision, assert archive UI status and real downloaded bytes; run 47504468498 job 145625609035 passed actual upgrade with review, archive and rollback."
     },
     {
       "id": "CR07-02",
       "severity": "medium",
-      "status": "fix_pending_retest",
       "description": "Exact key matcher compared comma-joined key names; strict cardinality and own-key membership more robust against ambiguous key names.",
-      "resolution": "Use exact own-key count and membership."
+      "status": "resolved",
+      "resolution_evidence": "b6815a6 replaces comma-joined exact matcher with own-key membership/cardinality; actual signed positive and negative checks passed in run 47504468498. No claim of exhaustive malformed JSON fuzzing."
     },
     {
       "id": "CR07-03",
       "severity": "medium",
-      "status": "fix_pending_retest",
       "description": "Native snapshot helper lacked explicit blocked/timeout/error cleanup; report download diagnostics were opaque.",
-      "resolution": "Bounded native read-only snapshot; report explicit archive status and download completion."
+      "status": "resolved",
+      "resolution_evidence": "b6815a6 bounds native snapshot and asserts export completion; actual persistent-profile upgrade, stale/replay/expiry and reader rollback completed in run 47504468498."
+    },
+    {
+      "id": "CR07-04",
+      "severity": "medium",
+      "description": "Release signature authentication cannot establish its own trust anchor or protect operator policy/clock.",
+      "status": "accepted_residual",
+      "residual_risk": "Independent authenticated public key/source/sequence and protected policy, trusted clock and non-concurrent trusted directory required. Test signer ephemeral; C40 authorized actual publication separate."
+    },
+    {
+      "id": "CR07-05",
+      "severity": "medium",
+      "description": "Upgrade/rollback proof is scoped to actual C34/C35 online profile rather than arbitrary old readers or all installed PWA versions.",
+      "status": "accepted_residual",
+      "residual_risk": "Two actual package versions and persistent locked Chromium/Linux origin observed; C25 synthetic installed shell update separate. No physical device, full WCAG, production deployment or arbitrary historical schema promise."
+    },
+    {
+      "id": "CR07-06",
+      "severity": "low",
+      "description": "Historical WEB_RUNBOOK sentences predate offline and portable archive acceptance.",
+      "status": "accepted_residual",
+      "residual_risk": "Acceptance metadata updates historical wording; prior tested implementation tree remains unchanged and new metadata CI required. Current C34 guide and C35 artifact runbook are authoritative for procedures."
     }
   ],
-  "commands": [],
-  "pending": [
-    "Actual full distribution CI retest",
-    "Complete cumulative architecture/correctness/security/dependency/test/performance/accessibility/documentation/recovery review and bind exact source evidence",
-    "No production signer or independent human review claimed"
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git rev-parse HEAD^{tree}",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "prerequisites.json"
+    },
+    {
+      "command": "node scripts/roadmap.mjs validate",
+      "exit_code": 0,
+      "artifact": "plan.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs",
+      "exit_code": 0,
+      "artifact": "resources.json"
+    },
+    {
+      "command": "git ls-files -z",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/benchmark.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_benchmark.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/bootstrap.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_bootstrap.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/diagnostics.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_diagnostics.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/security.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_security.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/domain-contracts.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_domain-contracts.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-discovery.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-discovery.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/user-guide.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_user-guide.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/conflicts.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_conflicts.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/controls.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_controls.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diagram.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diagram.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diff.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diff.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/editor.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_editor.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/hash.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_hash.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/history.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_history.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/import.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_import.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/model.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_model.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/portable.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_portable.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/provenance.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_provenance.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/replay.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_replay.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/report.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_report.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/revisions.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_revisions.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/roundtrip.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_roundtrip.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/rules.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_rules.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/storage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_storage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/stride.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_stride.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/table.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_table.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/triage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/bundle.spec.ts tests/browser/canvas.spec.ts tests/browser/clone-to-value.spec.ts tests/browser/conflicts.spec.ts tests/browser/controls.spec.ts tests/browser/diagnostics.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/full-workflow-accessibility.spec.ts tests/browser/hash.spec.ts tests/browser/history.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/network-boundaries.spec.ts tests/browser/offline.spec.ts tests/browser/portable.spec.ts tests/browser/provenance.spec.ts tests/browser/report.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/security.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/user-guide.spec.ts tests/browser/workspace.spec.ts",
+      "exit_code": 0,
+      "artifact": "browser.json"
+    },
+    {
+      "command": "npm run test:clone -- --engine --c30",
+      "exit_code": 0,
+      "artifact": "clone.log"
+    },
+    {
+      "command": "bash scripts/benchmark-target.sh",
+      "exit_code": 0,
+      "artifact": "performance.json"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "npm run validate:plan && npm run validate:reviews",
+      "exit_code": 0,
+      "run_id": 47504468498
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run_id": 47504468487
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "run_id": 47504468487
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "run_id": 47504468498
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "run_id": 47504468498
+    },
+    {
+      "command": "npm run test:distribution",
+      "exit_code": 0,
+      "run_id": 47504468498
+    }
+  ],
+  "pending": [],
+  "reviewed_git_commit": "f5aae32c938e8a761d729ac5394cdf2d3e18ec72",
+  "reviewed_git_tree": "92a8b8cb6fee969af38d9f960d55751d48b34cf2",
+  "source_identity": "sha256:ba1733796e49872081a6fe0aacb114124426451e72db527907806fde9fa98491",
+  "critical_high_unresolved": 0,
+  "areas": {
+    "architecture": "C31 package and immutable publisher separate from C35 detached verifier and browser domain/storage. C32 loopback HTTP shell does not admit server identity/API; C33 Canvas remains a projection. No schema or migration changes.",
+    "correctness": "Exact source/tree and manifest/checksum binding, Ed25519 detached payload and externally pinned channel/key/sequence, real C34 and current source package build. Native generation 2 and accepted semantic digest retained through compatible previous reader and forward recovery.",
+    "security": "Wrong signer, forged signature, modified byte and rehashed tamper, missing evidence, expired and stale release rejected; native expired/stale/replay revisions and archive overwrite rejected; C32 actual network and C25 cache integrity regression pass. Trusted policy/clock and private directory are prerequisites; no production signer or private identity claim.",
+    "dependency_integrity": "No lockfile/toolchain changes in 71 changed-path inventory since C30. Pinned resources checked online, clean locked install, SBOM and exact license bytes; reproducible package and source rebuild passed.",
+    "tests": "All five CI workflows passed; 469 cumulative runtime tests (18 domain, 30 contracts, 255 storage, 166 browser) plus separately executed C31 packaging, real HTTP network checks and C35 distribution integration. All 34 prerequisite phase checks passed. Clean clone staged tree equals tested merge tree.",
+    "performance": "C28 constrained workload target qualified under 2 CPU/4 GiB cgroup; ten evaluation samples p95 282.061 ms, cgroup peak 568291328 bytes, no OOM. Not a measurement of all packaging workloads or all hosts.",
+    "accessibility": "C33 keyboard/table 360/1440 and C34 guide 360 CSS px regressions passed; actual C35 persistent upgrade started at 360 CSS px; no physical device, assistive tech or WCAG conformance claim.",
+    "documentation": "C31 reproducible/source path, C32 local network scope, C33/C34 guide and C35 trust-policy/upgrade limits reviewed. Private reporting owner-confirmed. Historical WEB_RUNBOOK wording about offline and portable backup corrected in acceptance metadata; no production deployment claim.",
+    "rollback_recovery": "Native IndexedDB read-only snapshots compare actual accepted bytes. C31 killed writer and quota fault recovery, C35 retained review/semantic state across old→new→compatible old→new and refused older archive over nonempty history. C25 installed-shell version transition separately regressed; no manual storage deletion."
+  },
+  "observed_limitations": [
+    "Repository-owned ephemeral Ed25519 signer and independently supplied test policy only; no production signing key, key custody/rotation, public release or external attestation.",
+    "Verifier requires operator-authenticated trust policy and expected source/tree/sequence, protected external minimum sequence and trustworthy clock. No automatic persistent anti-rollback database or filesystem isolation against concurrent untrusted writers.",
+    "Actual C34 accepted build and C35 tested build, Linux x64/glibc and locked Chromium persistent profile at identical loopback origin. Offline shell not enabled in C35 two-package scenario; installed service-worker lifecycle separately exercised by C25 cumulative regression. No arbitrary legacy reader, other operating system, physical phone, Safari, or private deployment certification.",
+    "Revision expiry uses controlled page clock advancement with real session enforcement and native IndexedDB. Portable report/archive remains unsigned and detached, not authenticated reviewer authority.",
+    "Local resource benchmark limited to measured synthetic 200-component/500-flow/200-boundary workload; not worst-case performance or all-host guarantee.",
+    "C34 private reporting was owner-attested, not independently API verified. Internal review is not independent audit; market validation remains UNVALIDATED."
   ]
 }
