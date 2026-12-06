@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {assertPrerequisites,assertFreshProof} from '../../scripts/release-gate.mjs';
+const f=JSON.parse(readFileSync('tests/fixtures/riskweft/C39/positive.json')),n=JSON.parse(readFileSync('tests/fixtures/riskweft/C39/negative.json'));
+const phases=Array.from({length:f.required_phases},(_,i)=>'C'+String(i+1).padStart(2,'0'));
+const expected={commit:'a'.repeat(40),git_tree:'b'.repeat(40),source_identity:'sha256:'+'c'.repeat(64),lockfile_sha256:'d'.repeat(64)};
+const inputs=()=>({progress:{current_core_ready:true,commits:phases.map(id=>({id,status:'verified',source_identity:expected.source_identity}))},gates:{core_ready:true,release_prerequisites:phases},history:{passed:true,phases:phases.map(id=>({id,commit:expected.commit,tree:expected.git_tree,source_identity:expected.source_identity,fixtures:1})),reviews:Array.from({length:f.required_reviews},(_,i)=>'CR-0'+(i+1))}});
+function proof(){
+ const bound={passed:true,commit:expected.commit,git_tree:expected.git_tree};
+ const counts={tests:1,passed:1,failed:0,skipped:0,cancelled:0,todo:0};
+ const files=Object.fromEntries(['revisions','storage','history','canvas','offline','full-workflow-accessibility','blocker-recovery','privacy-policy','onboarding','user-guide','security'].map(x=>['tests/browser/'+x+'.spec.ts',1]));
+ const manifest='e'.repeat(64),checksums='f'.repeat(64);
+ return {runtime:{...bound,source_identity:expected.source_identity,clone:{passed:true,stagedTree:expected.git_tree,browserEngine:true,browserStorage:true,referenceCandidate:true},performance:{passed:true,target_qualified:true,source:bound,measurement:{oom_events:0,oom_kills:0}},counts:{browser:{tests:169,passed:169,files},domain:{a:counts},contracts:{b:counts},storage:{c:counts}}},resources:{status:'locked',lockfile_sha256:expected.lockfile_sha256,npm_packages:1,upstream:{node_binary_matches_official_archive:true,npm_archive_checksum_verified:true,official_registry_entries:1}},onboarding:{...bound,clean_transport_clone:true,isolated_npm_cache:true,isolated_browser_install:true,public_guide_workflow:true,unexpected_failures:[],observations:[{messages:[{scope:'C36 native restart and failure recovery',passed:true,process_restart:true,layout_invariant:true,accepted_bytes_preserved:true}]},{},{}]},packaging:{passed:true,source_commit:expected.commit,source_tree:expected.git_tree,manifest_sha256:manifest,checksums_sha256:checksums,source_rebuild_equal:true,extracted_runtime_c30:true,prior_pointer_preserved:true,replay_idempotent:true,negative_cases:['staged_writer_killed','published_ack_lost','native_file_size_limit','tampered_payload','extra_file','immutable_version_conflict']},distribution:{passed:true,current_commit:expected.commit,current_tree:expected.git_tree,manifest_sha256:manifest,checksums_sha256:checksums,reader_rollback_preserved:true,forward_recovery_preserved:true,old_archive_rejected:true,layout_invariant:true,upgrade_generation:2,negative_cases:Object.fromEntries(['modified_byte','wrong_signer','forged_signature','expired_signature','stale_release','replay_revision','stale_revision','archive_replay'].map(x=>[x,'synthetic rejection']))},network:{passed:true},privacy:{passed:true,reset_fence_retained:true,other_scope_preserved:true,stale_writer_rejected:true},blockers:{passed:true,accepted_bytes_preserved:true,layout_invariant:true},artifact:{manifest:{source_commit:expected.commit,source_tree:expected.git_tree},digest:manifest,checksums}};
+}
+test('C39 exact prerequisite predicate rejects incomplete and wrong-source metadata',()=>{
+ assert.equal(f.provenance.license,'Apache-2.0');assert.equal(n.provenance.license,'Apache-2.0');const a=inputs();assert.doesNotThrow(()=>assertPrerequisites(a.progress,a.gates,a.history));
+ for(const mutate of [x=>x.progress.commits[37].status='planned',x=>x.history.phases.pop(),x=>x.history.phases[0].source_identity='wrong',x=>x.history.reviews.pop()]){const x=inputs();mutate(x);assert.throws(()=>assertPrerequisites(x.progress,x.gates,x.history),e=>['GATE_HISTORY','GATE_PREREQUISITES'].includes(e.code));}
+});
+test('C39 synthetic acceptance predicate rejects missing or wrong fresh evidence',()=>{
+ assert.doesNotThrow(()=>assertFreshProof(proof(),expected));
+ const cases=[[p=>p.runtime.commit='wrong','GATE_SOURCE'],[p=>delete p.runtime.clone,'GATE_RUNTIME'],[p=>p.resources.upstream=null,'GATE_LICENSE'],[p=>p.onboarding.observations.pop(),'GATE_ONBOARDING'],[p=>p.packaging.negative_cases.pop(),'GATE_PACKAGING'],[p=>p.distribution.forward_recovery_preserved=false,'GATE_DISTRIBUTION'],[p=>p.privacy.stale_writer_rejected=false,'GATE_RECOVERY'],[p=>p.artifact.digest='wrong','GATE_ARTIFACT']];
+ for(const [mutate,code] of cases){const p=proof();mutate(p);assert.throws(()=>assertFreshProof(p,expected),e=>e.code===code);}
+});

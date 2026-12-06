@@ -1,0 +1,15 @@
+{
+  "planning_template": false,
+  "commit_id": "C39",
+  "requirement": "N39",
+  "passed": false,
+  "scope": "Source-bound OSS release gate with fresh native, resource, onboarding, packaging and signed recovery tests",
+  "fixture_license": "Apache-2.0",
+  "commands": [],
+  "results": [],
+  "pending": [
+    "C38 acceptance PR #47 merge",
+    "Fresh exact-source gate and cumulative CI",
+    "Final C39 acceptance"
+  ]
+}
