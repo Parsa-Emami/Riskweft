@@ -1,0 +1,8 @@
+{
+  "provenance": {"license": "Apache-2.0", "origin": "RiskWeft synthetic acceptance fixtures"},
+  "version": "v1.0.0",
+  "reference_scenario": "tests/scenarios/clone-to-value.json",
+  "browser_spec": "tests/browser/clone-to-value.spec.ts",
+  "download": "anonymous GitHub Release download",
+  "runtime": "fresh extraction with a separate Chromium profile"
+}

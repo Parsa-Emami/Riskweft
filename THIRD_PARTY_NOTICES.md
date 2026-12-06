@@ -1,6 +1,6 @@
 # Third-party inventory
 
-Updated 2026-12-02. The complete npm and optional Composer inventories are machine-readable in docs/engineering/toolchain-lock.json. Existing declarations come from committed lockfiles. C31 generates a CycloneDX runtime SBOM, full locked build inventory and exact upstream license/notice bytes for bundled runtime dependencies. Build tools and optional Composer packages are inventoried but not vendored or distributed as binaries. The source archive includes locks and build recipes. See docs/release/ARTIFACTS.md; this is not legal compliance certification.
+Updated 2026-12-06. The complete npm and optional Composer inventories are machine-readable in docs/engineering/toolchain-lock.json. Existing declarations come from committed lockfiles. C31 generates a CycloneDX runtime SBOM, full locked build inventory and exact upstream license/notice bytes for bundled runtime dependencies. Build tools and optional Composer packages are inventoried but not vendored or distributed as binaries. The source archive includes locks and build recipes. See docs/release/ARTIFACTS.md; this is not legal compliance certification.
 
 | Resource | Version | Declared license |
 |---|---|---|
@@ -101,7 +101,7 @@ The Composer lock records the exact versions, source references and license decl
 | guzzlehttp/promises | 3.0.2 | MIT | packages |
 | guzzlehttp/psr7 | 3.1.0 | MIT | packages |
 | guzzlehttp/uri-template | v2.0.1 | MIT | packages |
-| laravel/framework | v13.37.0 | MIT | packages |
+| laravel/framework | v13.45.0 | MIT | packages |
 | laravel/prompts | v0.3.26 | MIT | packages |
 | laravel/sanctum | v4.3.3 | MIT | packages |
 | laravel/serializable-closure | v2.1.0 | MIT | packages |
@@ -139,10 +139,10 @@ The Composer lock records the exact versions, source references and license decl
 | symfony/event-dispatcher | v7.4.17 | MIT | packages |
 | symfony/event-dispatcher-contracts | v3.7.1 | MIT | packages |
 | symfony/finder | v7.4.20 | MIT | packages |
-| symfony/http-foundation | v7.4.21 | MIT | packages |
-| symfony/http-kernel | v7.4.21 | MIT | packages |
-| symfony/mailer | v7.4.19 | MIT | packages |
-| symfony/mime | v7.4.19 | MIT | packages |
+| symfony/http-foundation | v7.4.25 | MIT | packages |
+| symfony/http-kernel | v7.4.25 | MIT | packages |
+| symfony/mailer | v7.4.24 | MIT | packages |
+| symfony/mime | v7.4.24 | MIT | packages |
 | symfony/polyfill-ctype | v1.37.0 | MIT | packages |
 | symfony/polyfill-intl-grapheme | v1.43.0 | MIT | packages |
 | symfony/polyfill-intl-idn | v1.43.0 | MIT | packages |
@@ -156,7 +156,7 @@ The Composer lock records the exact versions, source references and license decl
 | symfony/polyfill-php86 | v1.43.0 | MIT | packages |
 | symfony/polyfill-uuid | v1.43.0 | MIT | packages |
 | symfony/process | v7.4.21 | MIT | packages |
-| symfony/routing | v7.4.21 | MIT | packages |
+| symfony/routing | v7.4.24 | MIT | packages |
 | symfony/service-contracts | v3.7.3 | MIT | packages |
 | symfony/string | v7.4.21 | MIT | packages |
 | symfony/translation | v7.4.17 | MIT | packages |
