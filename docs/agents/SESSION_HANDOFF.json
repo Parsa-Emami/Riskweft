@@ -1,27 +1,134 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-06",
-  "base_commit": "fb4902999b3d6daa666c7ef9940ce21495d99ad7",
-  "scope": "C40 candidate publication and clean installation workflow",
-  "last_verified_phase": "C39",
+  "base_commit": "e23b6683d4c5b883fae25485d10fe49aa4c40911",
+  "scope": "Verified C40 v1.0.0 release and installed-package acceptance",
+  "last_verified_phase": "C40",
+  "release": "https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0",
+  "release_run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481",
+  "evidence": "docs/evidence/C40.json",
+  "review": "docs/reviews/C40.json",
   "changed_paths": [
-    ".github/workflows/release.yml",
-    "docs/engineering/toolchain-lock.json",
-    "docs/release/RELEASE_MANIFEST.json",
-    "docs/release/V1.0.0.md",
-    "package-lock.json",
-    "package.json",
-    "scripts/verify-public-release.mjs",
-    "tests/contracts/public-release.test.mjs",
-    "tests/fixtures/riskweft/C40/"
+    "README.md",
+    "docs/agents/SESSION_HANDOFF.json",
+    "docs/evidence/C40.json",
+    "docs/evidence/launch.json",
+    "docs/reviews/C40.json",
+    "plans/progress.json",
+    "plans/project-state.json"
   ],
   "commands": [
-    {"command": "npm run validate:plan", "exit_code": 0},
-    {"command": "npm run plan -- next", "exit_code": 0},
-    {"command": "node --test tests/contracts/public-release.test.mjs", "exit_code": 0}
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "history.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "artifact": "resources.log"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "artifact": "build.log"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "artifact": "web-unit.log"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "artifact": "runtime.log"
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "artifact": "network.log"
+    },
+    {
+      "command": "npm run test:blockers",
+      "exit_code": 0,
+      "artifact": "blockers.log"
+    },
+    {
+      "command": "npm run test:policy",
+      "exit_code": 0,
+      "artifact": "privacy.log"
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "artifact": "packaging.log"
+    },
+    {
+      "command": "npm run test:distribution",
+      "exit_code": 0,
+      "artifact": "distribution.log"
+    },
+    {
+      "command": "npm run package:release",
+      "exit_code": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "npm run test:onboarding",
+      "exit_code": 0,
+      "artifact": "onboarding.log"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "npm audit --audit-level=high",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146122642295"
+    },
+    {
+      "command": "composer audit --locked --no-interaction",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316229"
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316252"
+    },
+    {
+      "command": "npm run test:domain",
+      "exit_code": 0,
+      "run": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662316252"
+    },
+    {
+      "command": "Verify staged GitHub Release assets and publish v1.0.0",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124109936"
+    },
+    {
+      "command": "Anonymous GitHub Release download, Git tag/tree and package digest verification",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    },
+    {
+      "command": "sha256sum --check --strict SHA256SUMS.txt in the extracted runtime",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    },
+    {
+      "command": "npx --no-install playwright test --config=playwright.release.config.ts --reporter=list,json",
+      "exit_code": 0,
+      "job": "https://github.com/Parsa-Emami/Riskweft/actions/runs/47662390481/job/146124186898"
+    }
   ],
-  "blockers": [
-    "C40 remains pending until the exact source passes the release gate, v1.0.0 is published, and the anonymous clean install passes."
-  ],
-  "next_task": "C40"
+  "blockers": [],
+  "next_task": null
 }

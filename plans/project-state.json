@@ -1,7 +1,7 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "8bf510036ee63b3b340aea969c91d1a4e1f4f38a",
-  "readiness": "LOCAL_USABLE",
+  "reviewed_commit": "e23b6683d4c5b883fae25485d10fe49aa4c40911",
+  "readiness": "OSS_V1_PUBLISHED",
   "core_ready": true,
   "implemented": [
     "responsive web shell",
@@ -50,11 +50,12 @@
     "verified C36 separate clean hosted environment, exact-source transport clone, isolated caches, public guide workflow and native process restart preserving accepted bytes",
     "verified C37 actual observed installation/workflow blocker regression, accurate entry asset diagnostics and native accepted-byte recovery",
     "verified C38 local privacy and maintenance policy, real scoped deletion/reset fence, actual policy bounds and byte-identical policies in extracted packages",
-    "verified C39 fail-closed release readiness gate with C01-C38 Git-bound evidence, seven reviews, fresh native runtime, pinned upstream resources, reproducible artifacts, clean onboarding and signed upgrade/rollback"
+    "verified C39 fail-closed release readiness gate with C01-C38 Git-bound evidence, seven reviews, fresh native runtime, pinned upstream resources, reproducible artifacts, clean onboarding and signed upgrade/rollback",
+    "verified C40 maintainer-authorized v1.0.0 publication, full nine-asset integrity, clean anonymous installation, reference workflow, rollback and CR-08"
   ],
-  "engine": "C39 evidence-backed release readiness verified; C40 authorized publication and installed artifact proof next",
-  "next_task": "C40",
-  "next_command": "npm run plan -- next",
+  "engine": "C40 verified GitHub publication and clean installation of the public v1.0.0 runtime",
+  "next_task": null,
+  "next_command": "npm run plan -- status",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C39_RELEASE_GATE_VERIFIED"
+  "local_engine_status": "C40_PUBLISHED_INSTALL_VERIFIED"
 }
