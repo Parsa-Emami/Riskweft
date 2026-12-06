@@ -1,6 +1,6 @@
 # C37 — installation and workflow blocker resolution
 
-Status: implementation candidate; fresh CI and C36 final acceptance required. No invented user feedback.
+Status: exact implementation tree passed all five checks and was merged; formal acceptance metadata pending merge. No invented user feedback.
 
 | Observed issue | Actual correction / retained regression | Fresh acceptance check |
 |---|---|---|
@@ -16,4 +16,8 @@ C36 implementation merged at 9d361b07f143d5ac896727be1e4b51b20c1c15b0. Its separ
 
 Run `npm run test:blockers` after setup and locked browser installation. Runtime CI repeats C30-C36 including signed distribution and independent clean onboarding. C37 additionally checks malformed import, controlled native IndexedDB unavailability, semantic layout invariance, same-origin reload recovery, and exact accepted-byte preservation. No data clearing, disabled tests, or artificial success. The doctor only verifies entry-file presence, not all transitive chunks, runtime health, or publisher authenticity. Full built asset and browser checks remain separate.
 
-Unresolved: fresh C37 source-bound CI and C36 acceptance merge; supported Linux/Chromium automated scope only. No human feedback, physical device, production, market validation or independent audit claim.
+Unresolved: formal C37 acceptance metadata merge; supported Linux/Chromium automated scope only. No human feedback, physical device, production, market validation or independent audit claim.
+
+## Actual successful repeat
+
+Runtime run 47621872024 and all four other workflows passed on e0b80940daa3e40e5ae22c1c34ba814b17c92062. Actual merge 3bb3756bff09cbfe41509585c3b44b5dbbd93b2e has identical tree 889c63eaddc61c57472ac283b143e1e32b254d1b. 471 cumulative runtime tests (168 browser); C37 targeted checks, C36 independent onboarding (zero unexpected failures), C31 packaging and C35 signed upgrade all passed. See `docs/evidence/C37.json` for actual hashes, commands and observed recovery.

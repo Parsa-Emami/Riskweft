@@ -331,10 +331,12 @@
     },
     {
       "id": "C37",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C37.json"
+      ],
+      "source_identity": "sha256:43e6a8d578dd9a2c0e1374389b04859197c58a941fa7f19fa790f8266ae37172",
+      "notes": "471 cumulative tests, 168 browser; targeted doctor/network/native recovery, C36 clean onboarding and C35 signed distribution passed. Exact tested merge tree; historical blocker corrections retained. C38 next."
     },
     {
       "id": "C38",
