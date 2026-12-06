@@ -30,7 +30,7 @@ C30 established the first locally usable reference workflow. C31 established rep
 
 Independent evaluations are welcome using the [synthetic evaluation issue template](https://github.com/Parsa-Emami/Riskweft/issues/new?template=independent-evaluation.yml). Repository-owned CI is not an independent security audit. Do not include sensitive data or undisclosed vulnerabilities.
 
-[User guide](docs/release/USER_GUIDE.md) · [Open-source contract](OPEN_SOURCE.md) · [Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Engine tests](docs/engineering/ENGINE_TESTS.md) · [CI integrity](docs/engineering/CI_SOURCE_INTEGRITY.md).
+[Local privacy and service policy](docs/release/SERVICE_POLICY.md) · [Maintenance policy](docs/release/MAINTENANCE.md) · [User guide](docs/release/USER_GUIDE.md) · [Open-source contract](OPEN_SOURCE.md) · [Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Engine tests](docs/engineering/ENGINE_TESTS.md) · [CI integrity](docs/engineering/CI_SOURCE_INTEGRITY.md).
 
 ```sh
 npm run plan -- status

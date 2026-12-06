@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "license": "Apache-2.0",
+    "contains_real_data": false,
+    "origin": "Repository-authored negative policy and atomic recovery contract"
+  },
+  "wrong_phrase": "DELETE wrong",
+  "expected": {
+    "stale": "STALE_GENERATION",
+    "interrupted": "INTERRUPTED",
+    "quota": "QUOTA_EXCEEDED",
+    "replay": "Replayed receipt"
+  },
+  "required_cumulative": [
+    "tests/browser/revisions.spec.ts",
+    "tests/browser/storage.spec.ts",
+    "tests/browser/history.spec.ts",
+    "tests/browser/offline.spec.ts",
+    "tests/browser/canvas.spec.ts",
+    "tests/release/c31-package.test.mjs",
+    "tests/release/upgrade-recovery.mjs"
+  ],
+  "invariant": "Canvas is a projection; interrupted/replayed operations expose only complete authoritative state."
+}

@@ -37,6 +37,8 @@ jobs:
         run: node --test tests/web/network-boundaries.test.mjs
       - name: Verify C37 targeted installation and workflow blockers
         run: npm run test:blockers
+      - name: Verify C38 local privacy and maintenance policy
+        run: npm run test:policy
       - name: Verify reproducible complete release and native recovery
         run: npm run test:release
       - name: Verify signed release and data-safe upgrade recovery (C35)
