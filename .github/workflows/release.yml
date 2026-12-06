@@ -39,6 +39,7 @@ jobs:
       - name: Validate C39 acceptance and the release version
         run: node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; const read = file => JSON.parse(readFileSync(file)); assert.equal(read("plans/progress.json").commits.find(phase => phase.id === "C39")?.status, "verified"); assert.equal("v" + read("package.json").version, process.env.RELEASE_TAG);'
       - run: npm ci --ignore-scripts --cache "${{ runner.temp }}/riskweft-release-npm"
+      - run: npm audit --audit-level=high
       - run: npx --no-install playwright install --with-deps chromium firefox
       - run: npm run release:check
       - name: Bind the package to the passing release gate

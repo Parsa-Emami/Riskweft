@@ -1305,14 +1305,14 @@
       },
       {
         "name": "laravel/framework",
-        "version": "v13.37.0",
+        "version": "v13.45.0",
         "scope": "packages",
         "licenses": [
           "MIT"
         ],
         "source": "https://github.com/laravel/framework.git",
-        "reference": "685f8d6c2ab4547287500bc80ccdf2ca12635109",
-        "dist": "https://api.github.com/repos/laravel/framework/zipball/685f8d6c2ab4547287500bc80ccdf2ca12635109",
+        "reference": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
+        "dist": "https://api.github.com/repos/laravel/framework/zipball/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
         "dist_sha1": null
       },
       {
@@ -1765,50 +1765,50 @@
       },
       {
         "name": "symfony/http-foundation",
-        "version": "v7.4.21",
+        "version": "v7.4.25",
         "scope": "packages",
         "licenses": [
           "MIT"
         ],
         "source": "https://github.com/symfony/http-foundation.git",
-        "reference": "58c89144c7a36dd89c3d01917e9fa3a72d8aaf31",
-        "dist": "https://api.github.com/repos/symfony/http-foundation/zipball/58c89144c7a36dd89c3d01917e9fa3a72d8aaf31",
+        "reference": "1ebfef402856383ce114ff009d4fc961bf290743",
+        "dist": "https://api.github.com/repos/symfony/http-foundation/zipball/1ebfef402856383ce114ff009d4fc961bf290743",
         "dist_sha1": null
       },
       {
         "name": "symfony/http-kernel",
-        "version": "v7.4.21",
+        "version": "v7.4.25",
         "scope": "packages",
         "licenses": [
           "MIT"
         ],
         "source": "https://github.com/symfony/http-kernel.git",
-        "reference": "4779fce7dedacb8801b2b61c703ef99159502331",
-        "dist": "https://api.github.com/repos/symfony/http-kernel/zipball/4779fce7dedacb8801b2b61c703ef99159502331",
+        "reference": "b510604a58547c9c28a599a16ad7ab0d8df64076",
+        "dist": "https://api.github.com/repos/symfony/http-kernel/zipball/b510604a58547c9c28a599a16ad7ab0d8df64076",
         "dist_sha1": null
       },
       {
         "name": "symfony/mailer",
-        "version": "v7.4.19",
+        "version": "v7.4.24",
         "scope": "packages",
         "licenses": [
           "MIT"
         ],
         "source": "https://github.com/symfony/mailer.git",
-        "reference": "6f6f2441bef07a42d2617b9b3aadf04a321aa514",
-        "dist": "https://api.github.com/repos/symfony/mailer/zipball/6f6f2441bef07a42d2617b9b3aadf04a321aa514",
+        "reference": "19470de2526c9d5cdb136c5574e504024f523882",
+        "dist": "https://api.github.com/repos/symfony/mailer/zipball/19470de2526c9d5cdb136c5574e504024f523882",
         "dist_sha1": null
       },
       {
         "name": "symfony/mime",
-        "version": "v7.4.19",
+        "version": "v7.4.24",
         "scope": "packages",
         "licenses": [
           "MIT"
         ],
         "source": "https://github.com/symfony/mime.git",
-        "reference": "f8ac7d0a800bcabbcd1f7de56594cf05e6cd5693",
-        "dist": "https://api.github.com/repos/symfony/mime/zipball/f8ac7d0a800bcabbcd1f7de56594cf05e6cd5693",
+        "reference": "de952f839520f9945b337eeab67e49c68b24ea6b",
+        "dist": "https://api.github.com/repos/symfony/mime/zipball/de952f839520f9945b337eeab67e49c68b24ea6b",
         "dist_sha1": null
       },
       {
@@ -1969,14 +1969,14 @@
       },
       {
         "name": "symfony/routing",
-        "version": "v7.4.21",
+        "version": "v7.4.24",
         "scope": "packages",
         "licenses": [
           "MIT"
         ],
         "source": "https://github.com/symfony/routing.git",
-        "reference": "7a344cf871532d081875bfdd18f3dff8dca36c5b",
-        "dist": "https://api.github.com/repos/symfony/routing/zipball/7a344cf871532d081875bfdd18f3dff8dca36c5b",
+        "reference": "63fd985c6afe7ac69f89fb90a72715ca20cddc08",
+        "dist": "https://api.github.com/repos/symfony/routing/zipball/63fd985c6afe7ac69f89fb90a72715ca20cddc08",
         "dist_sha1": null
       },
       {
@@ -2567,7 +2567,7 @@
     "https://packagist.org/"
   ],
   "lockfile_sha256": "811d819071aa02b5e4a325371a0f7d265959d9b8e51b65125e557c244cab5b44",
-  "composer_lock_sha256": "2e6f1afa85eb56c5724e5ce99a9997d61990de0c084ba49c552a0e2e3e8dc1e4",
+  "composer_lock_sha256": "2f9b8e600ec6036c30c8139ac05e9f85f74cc0605f66baac30bb1b3a5c1dea40",
   "c02_fixture": {
     "path": "tests/fixtures/riskweft/C02/invalid.json",
     "license": "Apache-2.0",
