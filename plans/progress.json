@@ -322,10 +322,12 @@
     },
     {
       "id": "C36",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C36.json"
+      ],
+      "source_identity": "sha256:351457d512b3e8c8ffafe94f3baca24c87a9791cb1885c455d25005db65e0d8f",
+      "notes": "Verified actual merge 9d361b0 identical tree to tested 5d613f1; all five workflows, 470 cumulative runtime tests and separate clean clone public guide three scenarios, native restart and recovery, zero unexpected failures. Automated, not human validation. C37 next."
     },
     {
       "id": "C37",
