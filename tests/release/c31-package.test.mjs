@@ -29,6 +29,12 @@ test('C31 reproducible complete release, extracted actual engine and native publ
   run('tar',['-xzf',join(first.path,'riskweft-source.tar.gz'),'-C',extract]);
   const runtime=join(extract,'riskweft-runtime'),source=join(extract,'riskweft-source');
   await verifyChecksums(runtime);
+  // C38 policy must ship byte-identically in both runtime and source archives.
+  for(const name of ['SERVICE_POLICY.md','MAINTENANCE.md']){
+   const path='docs/release/'+name,expected=await readFile(path);
+   assert.deepEqual(await readFile(join(runtime,path)),expected);
+   assert.deepEqual(await readFile(join(source,path)),expected);
+  }
   const sbom=JSON.parse(await readFile(join(runtime,'SBOM.cdx.json'),'utf8'));
   assert.equal(sbom.bomFormat,'CycloneDX');assert.ok(sbom.components.some(x=>x.name==='react'));
   const notices=JSON.parse(await readFile(join(runtime,'licenses/inventory.json'),'utf8'));
