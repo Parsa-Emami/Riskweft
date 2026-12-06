@@ -34,6 +34,8 @@ test('C36 public-input layout and failure recovery across actual browser process
   context=await chromium.launchPersistentContext(profile,options);p=await context.newPage();await ready(p);
   await expect(p.getByTestId('storage-generation')).toHaveText('1');await expect(p.getByTestId('accepted-semantic-hash')).toHaveText(head);expect(await snapshot(p)).toEqual(initial);await compile(p,false);expect(await evaluate(p)).toBe(digest);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  console.log(JSON.stringify({scope:'C36 native restart and failure recovery',passed:true,accepted_semantic_hash:head,evaluation_digest:digest,accepted_generation:1,layout_invariant:true,malformed_rejected:true,provider_unavailable_rejected:true,process_restart:true,accepted_bytes_preserved:true,elapsed_ms:Math.round(performance.now()-start),fixture_sha256:Object.fromEntries(['positive.json','negative.json','README.md'].map(name=>[dir+name,hash(dir+name)]))}));
+  const browserVersion=(await p.evaluate(()=>navigator.userAgent)).match(/(?:HeadlessChrome|Chrome)\/([\d.]+)/)?.[1];expect(browserVersion).toBeTruthy();
+  const cdp=await context.newCDPSession(p);const actual=await cdp.send('Browser.getVersion');await cdp.detach();const chromiumVersion=actual.product.split('/').at(-1);expect(chromiumVersion).toBeTruthy();
+  console.log(JSON.stringify({scope:'C36 native restart and failure recovery',passed:true,chromium:chromiumVersion,accepted_semantic_hash:head,evaluation_digest:digest,accepted_generation:1,layout_invariant:true,malformed_rejected:true,provider_unavailable_rejected:true,process_restart:true,accepted_bytes_preserved:true,elapsed_ms:Math.round(performance.now()-start),fixture_sha256:Object.fromEntries(['positive.json','negative.json','README.md'].map(name=>[dir+name,hash(dir+name)]))}));
  }finally{if(context)await context.close();await rm(profile,{recursive:true,force:true});}
 });

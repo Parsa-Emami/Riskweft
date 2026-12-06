@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, rm, symlink, readFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, rm, symlink, readFile, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
@@ -69,4 +69,23 @@ test('generated project and runtime identity agree with exactly forty original p
   validateRuntimeConfig(actual, product.slug);
   assert.equal(product.tasks.length, 40); assert.equal(new Set(product.tasks.map(task => task.id)).size, 40);
   assert.equal(product.webTasks.length, 8);
+});
+
+test('C35 every actual compiled JS and CSS asset is served byte-for-byte', async t => {
+  const root = new URL('../../dist/web/', import.meta.url);
+  const runtime = JSON.parse(await readFile(new URL('../../ops/web/runtime-config.json', import.meta.url), 'utf8'));
+  const server = createWebServer({ root: (await import('node:url')).fileURLToPath(root), config: runtime, projectId: runtime.projectId });
+  server.listen(0, '127.0.0.1'); await once(server, 'listening');
+  t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const assets = await readdir(new URL('assets/', root));
+  assert.ok(assets.some(name => name.startsWith('index-') && name.endsWith('.js')));
+  assert.ok(assets.some(name => name.endsWith('.css')));
+  for (const name of assets) {
+    assert.match(name, /\.(js|css)$/);
+    const response = await fetch(base + '/assets/' + name);
+    assert.equal(response.status, 200, name);
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=31536000, immutable', name);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(new URL('assets/' + name, root)), name);
+  }
 });

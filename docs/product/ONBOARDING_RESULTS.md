@@ -13,3 +13,7 @@ Final source-bound measurements will be added only after the actual clean-enviro
 ## Observed first attempt failures
 
 Run 47509363153 and runtime job 145640844610 failed the resource checksum gate because C36 had modified the immutable C01 scenario. Restore the original Git blob and keep the new scenario in a separate file. Job 145640844355 successfully ran setup, installed Chromium and rejected missing shell root, but all three browser scenarios failed (C34 engine readiness missing). Preserve the actual browser JSON on failure; verify HTTP success, allow a bounded readiness observation and log synthetic page/startup diagnostics. The precise cause of browser readiness failure is not yet established. Fresh CI required; no provider or outcome is assumed successful.
+
+## C35 prerequisite closed — 2026-12-06
+
+C35 acceptance merged at `1fe52a3d35a3c1b20e590c3a1ffcb30155bea83a` after all five PR checks passed. The C36 run 47514257929 had an empty rendered body after successful public setup, matching the C35 fingerprinted JavaScript regression. Integrate the accepted server correction and actual-built-asset tests; preserve the C01 frozen scenario. New reports retain exact source/tree and stage even on failure, reject preexisting browser caches, and compare the observed Chromium process version with the locked registry. Fresh C36 evidence remains pending.
