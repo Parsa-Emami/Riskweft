@@ -2,7 +2,7 @@
   "project": "RiskWeft",
   "date": "2026-12-06",
   "base_commit": "8bf510036ee63b3b340aea969c91d1a4e1f4f38a",
-  "scope": "C39 source-bound acceptance and C40 handoff",
+  "scope": "C39 source-bound acceptance and C40 handoff; repair summary evidence completeness",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -125,6 +125,7 @@
     "docs/evidence/v1-gate.json"
   ],
   "blockers": [
+    "Fresh acceptance CI after v1-gate.json results correction",
     "C40 maintainer-authorized publication, CR-08 and actual installed published-artifact acceptance"
   ],
   "next_task": "C40",
@@ -139,5 +140,12 @@
     "Supported automated local Linux profile; not an independent audit, human adoption or production certification.",
     "C40 requires maintainer-authorized publication and actual installed published artifact proof.",
     "Package digests refer to the actual tested PR merge commit, not a newly built package for the later acceptance metadata commit. C40 must freshly verify its own source and release artifacts."
-  ]
+  ],
+  "acceptance_metadata_correction": {
+    "failed_run": 47624577933,
+    "failed_job": 146003028907,
+    "observed_error": "C39: incomplete evidence",
+    "cause": "v1-gate.json summary listed in progress evidence lacked required results",
+    "resolution": "Populate structured results from already recorded successful exact-source C39 gate; preserve original source identity, commands, fixture hashes, package digests and publication limits. Fresh CI required."
+  }
 }

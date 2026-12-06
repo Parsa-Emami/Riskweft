@@ -450,5 +450,78 @@
     "Supported automated local Linux profile; not an independent audit, human adoption or production certification.",
     "C40 requires maintainer-authorized publication and actual installed published artifact proof.",
     "Package digests refer to the actual tested PR merge commit, not a newly built package for the later acceptance metadata commit. C40 must freshly verify its own source and release artifacts."
-  ]
+  ],
+  "results": [
+    {
+      "scope": "historical Git-bound prerequisites",
+      "passed": true,
+      "phase_count": 38,
+      "reviews": [
+        "CR-01",
+        "CR-02",
+        "CR-03",
+        "CR-04",
+        "CR-05",
+        "CR-06",
+        "CR-07"
+      ]
+    },
+    {
+      "scope": "fresh exact-source release gate",
+      "passed": true,
+      "counts": {
+        "runtime_total": 476,
+        "browser": 169,
+        "official_npm_entries": 70
+      },
+      "run_integrity": {
+        "passed": true,
+        "scope": "C06 runtime CI",
+        "signer": "4c2b6ff408ac7b9a8a0b6c3906841d61717e32aab3f2f381c8b4e6b85e380b5a",
+        "artifacts": 40
+      },
+      "artifact_manifest_sha256": "5459b866691cf745562bd1af4520bce1c6f7fe1dd8285e4dbd725c4e5130a2c2",
+      "artifact_checksums_sha256": "f86bbb7f4a58425cf6834bae841afe6acd525331b1ed68dce9394cacf974e401"
+    },
+    {
+      "scope": "six exact PR workflows",
+      "passed": true,
+      "runs": [
+        47623588456,
+        47623588432,
+        47623588445,
+        47623588431,
+        47623588532,
+        47623588502
+      ]
+    }
+  ],
+  "environment": {
+    "versions": {
+      "node": "v24.19.0",
+      "npm": "11.17.0",
+      "typescript": "Version 7.0.2",
+      "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+      "playwright": "Version 1.64.1",
+      "chromium": "156.0.8078.4",
+      "chromium_revision": "1248",
+      "python": "Python 3.12.3",
+      "git": "git version 2.56.1"
+    },
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1018-aws",
+      "available_parallelism": 4,
+      "ram_bytes": 16464277504
+    }
+  },
+  "rollback_or_recovery_observation": "Fresh exact-source gate passed native runtime and clean clone, C31 actual writer termination at staged/publication boundaries and native file-size limit, idempotent replay, C35 signed upgrade/compatible reader rollback and forward recovery, C37 accepted bytes/layout preservation and C38 scoped deletion/reset fence. No public release performed.",
+  "acceptance_metadata_correction": {
+    "failed_run": 47624577933,
+    "failed_job": 146003028907,
+    "observed_error": "C39: incomplete evidence",
+    "cause": "v1-gate.json summary listed in progress evidence lacked required results",
+    "resolution": "Populate structured results from already recorded successful exact-source C39 gate; preserve original source identity, commands, fixture hashes, package digests and publication limits. Fresh CI required."
+  }
 }
