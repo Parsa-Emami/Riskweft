@@ -2,53 +2,453 @@
   "schema_version": 1,
   "commit_id": "C39",
   "planning_template": false,
-  "passed": false,
-  "scope": "Evidence-backed OSS v1 readiness; not publication",
-  "required_phases": [
-    "C01",
-    "C02",
-    "C03",
-    "C04",
-    "C05",
-    "C06",
-    "C07",
-    "C08",
-    "C09",
-    "C10",
-    "C11",
-    "C12",
-    "C13",
-    "C14",
-    "C15",
-    "C16",
-    "C17",
-    "C18",
-    "C19",
-    "C20",
-    "C21",
-    "C22",
-    "C23",
-    "C24",
-    "C25",
-    "C26",
-    "C27",
-    "C28",
-    "C29",
-    "C30",
-    "C31",
-    "C32",
-    "C33",
-    "C34",
-    "C35",
-    "C36",
-    "C37",
-    "C38"
+  "passed": true,
+  "scope": "C39 exact-source OSS release readiness",
+  "verified_git_commit": "8bf510036ee63b3b340aea969c91d1a4e1f4f38a",
+  "verified_git_tree": "035cc74b0c6b4e9d022ee1dad594734242e7ef0c",
+  "tested_pr_merge_commit": "ebd5e1f837c465bd9d90caefb2020404845e5123",
+  "source_identity": "sha256:ae1c27486fe5f326d07999a8934118b783b1680fbe09e4bc916e2755c22d2f0f",
+  "fixture_license": "Apache-2.0",
+  "fixture_sha256": {
+    "tests/fixtures/riskweft/C39/positive.json": "90757087155020ec7b956d4e166f3d42eb659934134a7a85876f088fa14d8e7e",
+    "tests/fixtures/riskweft/C39/negative.json": "b21a91f41188c75e55b2714ca5c5dbf3209133f21c11fd2fc30d8b4f91f02c4f",
+    "tests/fixtures/riskweft/C39/README.md": "8843397fdcb900432246a8efab2ca13c3361680a84898df0fe322a02dcf49275"
+  },
+  "commands": [
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "history.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "artifact": "resources.log"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "artifact": "build.log"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "artifact": "web-unit.log"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "artifact": "runtime.log"
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "artifact": "network.log"
+    },
+    {
+      "command": "npm run test:blockers",
+      "exit_code": 0,
+      "artifact": "blockers.log"
+    },
+    {
+      "command": "npm run test:policy",
+      "exit_code": 0,
+      "artifact": "privacy.log"
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "artifact": "packaging.log"
+    },
+    {
+      "command": "npm run test:distribution",
+      "exit_code": 0,
+      "artifact": "distribution.log"
+    },
+    {
+      "command": "npm run package:release",
+      "exit_code": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "npm run test:onboarding",
+      "exit_code": 0,
+      "artifact": "onboarding.log"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    }
   ],
-  "pending": [
-    "C38 acceptance PR #47 merge",
-    "Fresh exact-source gate and cumulative CI",
-    "Final C39 acceptance"
+  "history": {
+    "scope": "Historical prerequisite source binding",
+    "passed": true,
+    "phases": [
+      {
+        "id": "C01",
+        "commit": "14226ab9b6eea0432b4f92e4bb93bd178bb50c24",
+        "tree": "2a104ebb0fb4844fa0bde3dcaee758c389f56ad8",
+        "source_identity": "sha256:55257f2b7d3d9815bbb437fbae8df127341e39be871bc93b3ac376564d857bac",
+        "fixtures": 5
+      },
+      {
+        "id": "C02",
+        "commit": "5fb67f6dc4d415b091e99386c1ae7ef56f2dabeb",
+        "tree": "8d4b5ae6967257f9015643907c927c2ff383ddf1",
+        "source_identity": "sha256:242d46b8aa2b7909d604ca988f6ee850df403a05246400d46d2e980652b26e21",
+        "fixtures": 1
+      },
+      {
+        "id": "C03",
+        "commit": "9b7d5b110a7992a609b869cb9003337c8e65d29a",
+        "tree": "649278c0b0a312db4b8b2274953e1210444f6ae2",
+        "source_identity": "sha256:04d5524697fb2c5fb6bcb645776623966c8daa5a6b297e325727fcb1cd1e0145",
+        "fixtures": 4
+      },
+      {
+        "id": "C04",
+        "commit": "99228691399059716bca8f019f01b4efc1b667bd",
+        "tree": "6d64e2f4c4c44494b9032574f78f81b760fb4527",
+        "source_identity": "sha256:13b3a6381d691aadba7bb84a3ae02fad3c54f2509882f4ceb552da9871d6e50d",
+        "fixtures": 4
+      },
+      {
+        "id": "C05",
+        "commit": "10b5cade6df095bfc6157e054e60767dc225d601",
+        "tree": "8a6a170c321ab1bb4ebd9190e827ef3f1234e0ec",
+        "source_identity": "sha256:6ab657e8c599f0396eb56d882ae596b771210ecf51855531350f7ed01d087b01",
+        "fixtures": 3
+      },
+      {
+        "id": "C06",
+        "commit": "ac966f1821b02c96f7203d2e85f0d817b04b8631",
+        "tree": "8d559a5ad4ded1043be7fc4d0bcb64a81619d04a",
+        "source_identity": "sha256:6445fc567d8598eff42055d82c8c48ae8103ff166a456fba5cfbfc1e71e5c15b",
+        "fixtures": 3
+      },
+      {
+        "id": "C07",
+        "commit": "006a7111e29da3a94ac251be14820ad34f829eec",
+        "tree": "f25baf254c2a6f4ddaa51e10bafd3c5774ba4b78",
+        "source_identity": "sha256:be88981bcff4c13bf410da7073f64c8a857484b1f7b9b6b417bcce41c9719819",
+        "fixtures": 4
+      },
+      {
+        "id": "C08",
+        "commit": "40d29b3943c3789cc1c419c09118d6b8be8c54c0",
+        "tree": "291f46183e120381314d3899371157b68e5167ba",
+        "source_identity": "sha256:5adef7592049d357998fd77b32a3967422deea07c353d2ea319df1db36528f5b",
+        "fixtures": 4
+      },
+      {
+        "id": "C09",
+        "commit": "c6981d8a63324f63758929ce619de75d1df53861",
+        "tree": "0d2b2e160bb823c655996f06cc53858bb77ba08a",
+        "source_identity": "sha256:7311711a5f71d0f05dc54dc1f8e0adfb8f37e2bd27bc69295cd65534091b8c12",
+        "fixtures": 3
+      },
+      {
+        "id": "C10",
+        "commit": "7a1d97695251a1ad5f4ffa38e48ac056a1f8a840",
+        "tree": "55eaae0f14c996e4e48e4a95fe08628a417caa37",
+        "source_identity": "sha256:bfcce897dc174d07cee95b0d01d4a8606b545d1f4cf8eb99cad3c64107414cf5",
+        "fixtures": 3
+      },
+      {
+        "id": "C11",
+        "commit": "7f07d75256600c0f72aebcc59dc4eb6c62e259aa",
+        "tree": "7872ce3119a759e919f236bb47321dcff70a4176",
+        "source_identity": "sha256:0ce7c6615e8bd0cd60f79c1003ed1e9bf280ed2dfaa006dd1f3324dcfe83f452",
+        "fixtures": 3
+      },
+      {
+        "id": "C12",
+        "commit": "ed08d05f38a9d3e2a387a1eaa009d06e214b48d2",
+        "tree": "54ea4e25520f8c7d0df569a2d2818511d2df3752",
+        "source_identity": "sha256:53557768fefaf804886fe388877d7c078af12f0d810d7e490ed995552778e021",
+        "fixtures": 3
+      },
+      {
+        "id": "C13",
+        "commit": "62e53421f1bf36a67c1edc5134dfa7f1df222aa3",
+        "tree": "09f1d1d4613a756a5952bbfda2237d9b4ca9d3a4",
+        "source_identity": "sha256:d81615045c9b87d697d75667d892edb7e3a86d9f6efcddbefb9809174b8ba094",
+        "fixtures": 3
+      },
+      {
+        "id": "C14",
+        "commit": "5a54ce17c07c62761a4ca8247bc1f211c3d868f4",
+        "tree": "fdf24133c5d304116b089bdda180d798b69b4c00",
+        "source_identity": "sha256:5e1ace4e3eb70fb60dd12fef2685c313a17b04c39e627b87497c770281ac7808",
+        "fixtures": 3
+      },
+      {
+        "id": "C15",
+        "commit": "8133066ad4043e17481b9c2a6c515ba873672fd4",
+        "tree": "e2849502535a663ef7298737daac8e77fa5e7bcf",
+        "source_identity": "sha256:54762f927f5d721c2beb16f5d5d99bd5e0bd81e8428461c36c27024ab3c6ee0a",
+        "fixtures": 3
+      },
+      {
+        "id": "C16",
+        "commit": "5481c650d51c9bb934d13738fb86446c2c3faf17",
+        "tree": "c504f40dc63d65c666a084dee8d3f0347d8e0407",
+        "source_identity": "sha256:f4671bc2b8f28d5207e19cb9be50a52cb15a7c3a35c150d4dc5cc1b07fa4ed5e",
+        "fixtures": 3
+      },
+      {
+        "id": "C17",
+        "commit": "47be7d40370346476a088f209cff2668a0aef3ad",
+        "tree": "a8d003d31b1e8101f2a981fc3b36b9a09202e0ec",
+        "source_identity": "sha256:a6b02821d1ea5265f5aee4b6d4b7862093d5f70b89155a92757a056adc1a25ed",
+        "fixtures": 3
+      },
+      {
+        "id": "C18",
+        "commit": "85cefe534bd9176e137120297f946f909d80308b",
+        "tree": "0c69bd4f4cf05530d7c3e4d7e5821c29706cda13",
+        "source_identity": "sha256:a3c9e9a3a7485f710e5403a602d473b463cf688c2542164796a1d42b7b76c0e8",
+        "fixtures": 3
+      },
+      {
+        "id": "C19",
+        "commit": "918a3a4b44622a72521add52c1bcc3e4b58dccdc",
+        "tree": "1ccbb3269c8c822f30809aba75fe9b0ef108424e",
+        "source_identity": "sha256:7421f131e22e9d6a4720d202b2e0bb69e4cd1ff27fb88c9599f8630cc2ee3324",
+        "fixtures": 3
+      },
+      {
+        "id": "C20",
+        "commit": "725add53ca8162f81cda739b7ad113f88e7e2043",
+        "tree": "6ad93a62332088d8c36946558f7e8ff95ad22519",
+        "source_identity": "sha256:d49cfdcec27f944a3c766e788525515a075b408470062a0c72a97f61ea47612a",
+        "fixtures": 3
+      },
+      {
+        "id": "C21",
+        "commit": "983d3acabeb6171ab2d390ad6e4a8ca185bd9454",
+        "tree": "0bd2d7dea2aacfa5d14efd05962bd1d821e415b8",
+        "source_identity": "sha256:75a2abda4e3519a51cec0e18289952b4d03674fc96655f039980decd37d55f7e",
+        "fixtures": 3
+      },
+      {
+        "id": "C22",
+        "commit": "ffc3a16e605a8623c12839e01b2902c1a31e2634",
+        "tree": "d9f146040d604ee1972fec4f09a29afa3f123ba8",
+        "source_identity": "sha256:bddc6f4e6e0bebe720d9e8e059386ff5ff0db81dba7b2b7f9b51bada1a0b5903",
+        "fixtures": 3
+      },
+      {
+        "id": "C23",
+        "commit": "f2db33ac6729bb33b598b4079b40b20687bb5d11",
+        "tree": "961cc0d1c99ad6b851c845e8fb548496241b5f8b",
+        "source_identity": "sha256:ae5894fc81f0afa3be5c0f4df4a1afd4989fb58b68e6914a3496d79eabb5cbd3",
+        "fixtures": 3
+      },
+      {
+        "id": "C24",
+        "commit": "7e57718aa91db671ea0b8c43380367352efc0e9d",
+        "tree": "6d67e5b5ee34446d72391295a337f9eeb68cfd54",
+        "source_identity": "sha256:57aa26d3de9fdca9436233ad1fc9c36417b540be7c097d1b2f6804924aa93841",
+        "fixtures": 3
+      },
+      {
+        "id": "C25",
+        "commit": "9dda4b8556134ac8623aa52d90161386c7606905",
+        "tree": "bafdb8437f9ecb6f8223022fde1febe1cb196ed0",
+        "source_identity": "sha256:9ddebc5c12bf2844627a1b44a4d7a3efe8f1b6997f1215c69fd7b59355721a33",
+        "fixtures": 3
+      },
+      {
+        "id": "C26",
+        "commit": "015779349b7bdd130e7ace14379f616400ba5c47",
+        "tree": "3b6805b3815f446050f4aef4b37474076d75af5c",
+        "source_identity": "sha256:b7346cabd4274fe171194c3ec412de51d3983441150d1716292d477c2d93cb81",
+        "fixtures": 3
+      },
+      {
+        "id": "C27",
+        "commit": "b33ded43a0b146b9581bea36b2f333bd624325a6",
+        "tree": "b44c039a00da0b4bf73e279d59bf31fbc8535572",
+        "source_identity": "sha256:e352ca4c9eed7530a5a934ebba97571f25ce26c71924d696e9dbe0ea6c982f3a",
+        "fixtures": 5
+      },
+      {
+        "id": "C28",
+        "commit": "1754728053c60f091e636fa3fd0bd9fa405fad74",
+        "tree": "d39dcd3ab61e5729e27e79149926cf036724ab14",
+        "source_identity": "sha256:d068a5dee2a4e9398699cf01512a7ea2f13c1b42ccc73d51584d28923c8b45a9",
+        "fixtures": 4
+      },
+      {
+        "id": "C29",
+        "commit": "9df6fa09d5fc19d23df5a5bc46f2484151073031",
+        "tree": "bd6e6931bd3fa91fb6a2985b81f9cd6c544791e7",
+        "source_identity": "sha256:f1228e249cb793ea617f3d03701399d640c8936abb3c4d62ba0f43c3f0c20fae",
+        "fixtures": 3
+      },
+      {
+        "id": "C30",
+        "commit": "8ea21e08ca1efcd9a4050a56fde8df0e3572ef26",
+        "tree": "fef3523553eff74f5de2ceb65638682ba4c7e3b7",
+        "source_identity": "sha256:60d6e34c62552eb42c6e431c2d0b29f5da6d326a5cd147a7dcaf218fbbaac281",
+        "fixtures": 2
+      },
+      {
+        "id": "C31",
+        "commit": "b9eb59021197f6442a4535750181acccfd8ef210",
+        "tree": "dd4c50e60d289e1a20417c0d3cbf60fa1edffa46",
+        "source_identity": "sha256:080dcdcbda0dfff38277a71e49f75927e500ac8c2f1aa9a09e74123031bb4d19",
+        "fixtures": 3
+      },
+      {
+        "id": "C32",
+        "commit": "2dee3209580b85c2ef96e98c019a21d221d82dbd",
+        "tree": "13710d3b01f30a5f9ae7fbfa5a10ca137f8bf638",
+        "source_identity": "sha256:02bc2d91ab19f540d7fdee4bbe5312a584da4405ac814bad78badbcd75509c44",
+        "fixtures": 3
+      },
+      {
+        "id": "C33",
+        "commit": "fbf191f3e543f220f678876db874ed3102607ed6",
+        "tree": "43e5a95f6e4d7f70be372449119de40aa98c522a",
+        "source_identity": "sha256:504951fb50e4c41fe73c37388ab66f2d6a474dae717ef74ace8e225efd2cd924",
+        "fixtures": 3
+      },
+      {
+        "id": "C34",
+        "commit": "8bc6715f9e849eca667337e79515585a965515de",
+        "tree": "31b346317767a59f58f6ce2a1a9df162ae9d6e5d",
+        "source_identity": "sha256:95437ef2a56ece317a3befaf040562c81805199e281df8921ebe65f93aebfc6c",
+        "fixtures": 5
+      },
+      {
+        "id": "C35",
+        "commit": "f5aae32c938e8a761d729ac5394cdf2d3e18ec72",
+        "tree": "92a8b8cb6fee969af38d9f960d55751d48b34cf2",
+        "source_identity": "sha256:ba1733796e49872081a6fe0aacb114124426451e72db527907806fde9fa98491",
+        "fixtures": 3
+      },
+      {
+        "id": "C36",
+        "commit": "9d361b07f143d5ac896727be1e4b51b20c1c15b0",
+        "tree": "9cfc28bf0a501492122093801c47ffc7ce1adcef",
+        "source_identity": "sha256:351457d512b3e8c8ffafe94f3baca24c87a9791cb1885c455d25005db65e0d8f",
+        "fixtures": 3
+      },
+      {
+        "id": "C37",
+        "commit": "3bb3756bff09cbfe41509585c3b44b5dbbd93b2e",
+        "tree": "889c63eaddc61c57472ac283b143e1e32b254d1b",
+        "source_identity": "sha256:43e6a8d578dd9a2c0e1374389b04859197c58a941fa7f19fa790f8266ae37172",
+        "fixtures": 3
+      },
+      {
+        "id": "C38",
+        "commit": "5b9f03d0d1c08fa4a2370bfebe80cd76caf22333",
+        "tree": "54285989384321bb06fb01353834e46bca083a1e",
+        "source_identity": "sha256:4a3d98de0e60601aea35b822fab5765cf746843250c39e3c2aa31fa19fb58605",
+        "fixtures": 3
+      }
+    ],
+    "review": "CR-07",
+    "reviews": [
+      "CR-01",
+      "CR-02",
+      "CR-03",
+      "CR-04",
+      "CR-05",
+      "CR-06",
+      "CR-07"
+    ]
+  },
+  "counts": {
+    "runtime_total": 476,
+    "browser": 169,
+    "official_npm_entries": 70
+  },
+  "artifact": {
+    "manifest": {
+      "schema_version": 1,
+      "source_commit": "ebd5e1f837c465bd9d90caefb2020404845e5123",
+      "source_tree": "035cc74b0c6b4e9d022ee1dad594734242e7ef0c",
+      "files": [
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "bytes": 12054,
+          "sha256": "a3fd83fe935e48b20c6c271a6b7dba91c3211206c9653a705e3ddc030b5bde1a"
+        },
+        {
+          "path": "build-sbom.cdx.json",
+          "bytes": 65779,
+          "sha256": "085b51e3e36afaf066b3403dfdfb00de8c4f4ec71888b16001e175f51d1b3a39"
+        },
+        {
+          "path": "provenance.json",
+          "bytes": 1743,
+          "sha256": "0208a3fe96bd5c67aafc3656953af561273c0fe0f97718f102f424dd944814fe"
+        },
+        {
+          "path": "resource-inventory.json",
+          "bytes": 88594,
+          "sha256": "f90e4d65b4cc37e5e79d36aa4de6be6f428672cffc737d1d5ba3c19743dbee53"
+        },
+        {
+          "path": "riskweft-runtime.tar.gz",
+          "bytes": 209861,
+          "sha256": "a96b97900511fdf9a5117df5c19ad98754c7c99a28222ddf555ea1d2827b8105"
+        },
+        {
+          "path": "riskweft-source.tar.gz",
+          "bytes": 891296,
+          "sha256": "815725ab844ffafce42f4115862ad9b9a88d4d231773e3adb86fc7bdb77a3279"
+        },
+        {
+          "path": "runtime-sbom.cdx.json",
+          "bytes": 2986,
+          "sha256": "897c16248a292af370ca6f6e868812f7cdfe2ec0b40a31a23ed89720629b61e0"
+        }
+      ]
+    },
+    "digest": "5459b866691cf745562bd1af4520bce1c6f7fe1dd8285e4dbd725c4e5130a2c2",
+    "checksums": "f86bbb7f4a58425cf6834bae841afe6acd525331b1ed68dce9394cacf974e401"
+  },
+  "run_integrity": {
+    "passed": true,
+    "scope": "C06 runtime CI",
+    "signer": "4c2b6ff408ac7b9a8a0b6c3906841d61717e32aab3f2f381c8b4e6b85e380b5a",
+    "artifacts": 40
+  },
+  "workflows": [
+    47623588456,
+    47623588432,
+    47623588445,
+    47623588431,
+    47623588532,
+    47623588502
   ],
+  "runtime_artifacts": [
+    {
+      "id": 15976452570,
+      "name": "oss-release-gate-ebd5e1f837c465bd9d90caefb2020404845e5123-47623588532-1",
+      "digest": "sha256:9ffc24f2c6e26a71ff8f92631af42f4d9eade037f51ed5bd9a26590b04913828",
+      "expires_at": "2026-12-20T07:39:25Z",
+      "run_id": 47623588532
+    }
+  ],
+  "evidence": "docs/evidence/C39.json",
   "publication_authorized": false,
-  "public_release_published": false
+  "public_release_published": false,
+  "limitations": [
+    "Ephemeral runtime signer is not publisher identity.",
+    "Supported automated local Linux profile; not an independent audit, human adoption or production certification.",
+    "C40 requires maintainer-authorized publication and actual installed published artifact proof.",
+    "Package digests refer to the actual tested PR merge commit, not a newly built package for the later acceptance metadata commit. C40 must freshly verify its own source and release artifacts."
+  ]
 }

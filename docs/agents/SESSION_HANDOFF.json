@@ -1,8 +1,8 @@
 {
   "project": "RiskWeft",
   "date": "2026-12-06",
-  "base_commit": "48c9156d95a5003c564ea5f235ad96464a2269a2",
-  "scope": "C39 release gate candidate; fail-closed real historical and fresh proof; C38 acceptance recorded in stacked parent",
+  "base_commit": "8bf510036ee63b3b340aea969c91d1a4e1f4f38a",
+  "scope": "C39 source-bound acceptance and C40 handoff",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -41,38 +41,103 @@
     "C35",
     "C36",
     "C37",
-    "C38"
+    "C38",
+    "C39"
   ],
-  "commands": [],
+  "commands": [
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "history.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs --online",
+      "exit_code": 0,
+      "artifact": "resources.log"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "artifact": "build.log"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "artifact": "web-unit.log"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "artifact": "runtime.log"
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "artifact": "network.log"
+    },
+    {
+      "command": "npm run test:blockers",
+      "exit_code": 0,
+      "artifact": "blockers.log"
+    },
+    {
+      "command": "npm run test:policy",
+      "exit_code": 0,
+      "artifact": "privacy.log"
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "artifact": "packaging.log"
+    },
+    {
+      "command": "npm run test:distribution",
+      "exit_code": 0,
+      "artifact": "distribution.log"
+    },
+    {
+      "command": "npm run package:release",
+      "exit_code": 0,
+      "artifact": "package.log"
+    },
+    {
+      "command": "npm run test:onboarding",
+      "exit_code": 0,
+      "artifact": "onboarding.log"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/release-gate/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    }
+  ],
   "changed_paths": [
-    ".github/workflows/release-gate.yml",
-    "README.md",
+    "plans/progress.json",
+    "plans/project-state.json",
     "docs/agents/SESSION_HANDOFF.json",
-    "docs/evidence/C39.json",
-    "docs/evidence/v1-gate.json",
-    "package.json",
     "plans/release-gates.json",
-    "scripts/release-gate.mjs",
-    "scripts/roadmap.mjs",
-    "scripts/runtime-discovery.mjs",
-    "tests/contracts/release-gate.test.mjs",
-    "tests/fixtures/riskweft/C39/README.md",
-    "tests/fixtures/riskweft/C39/negative.json",
-    "tests/fixtures/riskweft/C39/positive.json"
+    "docs/evidence/C39.json",
+    "docs/evidence/v1-gate.json"
   ],
   "blockers": [
-    "C38 acceptance PR #47 merge",
-    "Fresh C39 gate and acceptance"
+    "C40 maintainer-authorized publication, CR-08 and actual installed published-artifact acceptance"
   ],
-  "next_task": "C39",
+  "next_task": "C40",
   "core_ready": true,
-  "candidate_source": "f4e163f27968778a7f57821f11b802d475fbe3ae",
-  "verified_git_commit": "5b9f03d0d1c08fa4a2370bfebe80cd76caf22333",
-  "verified_git_tree": "54285989384321bb06fb01353834e46bca083a1e",
-  "source_identity": "sha256:4a3d98de0e60601aea35b822fab5765cf746843250c39e3c2aa31fa19fb58605",
-  "tested_pr_merge_commit": "131843d510ce0280ddbeba3267f968c74b784b9e",
+  "candidate_source": "a19ce3a6dcb4eb7408efe435829920d3ef26c530",
+  "verified_git_commit": "8bf510036ee63b3b340aea969c91d1a4e1f4f38a",
+  "verified_git_tree": "035cc74b0c6b4e9d022ee1dad594734242e7ef0c",
+  "source_identity": "sha256:ae1c27486fe5f326d07999a8934118b783b1680fbe09e4bc916e2755c22d2f0f",
+  "tested_pr_merge_commit": "ebd5e1f837c465bd9d90caefb2020404845e5123",
   "limitations": [
-    "Automated supported Linux/Chromium scope; no physical secure erasure, independent legal/security audit, hosted service, human feedback or production certification.",
-    "Maintenance is best effort, not a guaranteed SLA. User-selected exports remain outside app deletion. No authorized public release."
+    "Ephemeral runtime signer is not publisher identity.",
+    "Supported automated local Linux profile; not an independent audit, human adoption or production certification.",
+    "C40 requires maintainer-authorized publication and actual installed published artifact proof.",
+    "Package digests refer to the actual tested PR merge commit, not a newly built package for the later acceptance metadata commit. C40 must freshly verify its own source and release artifacts."
   ]
 }

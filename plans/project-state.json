@@ -1,6 +1,6 @@
 {
   "project": "RiskWeft",
-  "reviewed_commit": "5b9f03d0d1c08fa4a2370bfebe80cd76caf22333",
+  "reviewed_commit": "8bf510036ee63b3b340aea969c91d1a4e1f4f38a",
   "readiness": "LOCAL_USABLE",
   "core_ready": true,
   "implemented": [
@@ -49,11 +49,12 @@
     "verified C35 actual signed package verification against independently supplied Ed25519 trust policy, C34-to-current native upgrade, compatible reader rollback preserving newer revision/review state and mandatory CR-07 internal cumulative review",
     "verified C36 separate clean hosted environment, exact-source transport clone, isolated caches, public guide workflow and native process restart preserving accepted bytes",
     "verified C37 actual observed installation/workflow blocker regression, accurate entry asset diagnostics and native accepted-byte recovery",
-    "verified C38 local privacy and maintenance policy, real scoped deletion/reset fence, actual policy bounds and byte-identical policies in extracted packages"
+    "verified C38 local privacy and maintenance policy, real scoped deletion/reset fence, actual policy bounds and byte-identical policies in extracted packages",
+    "verified C39 fail-closed release readiness gate with C01-C38 Git-bound evidence, seven reviews, fresh native runtime, pinned upstream resources, reproducible artifacts, clean onboarding and signed upgrade/rollback"
   ],
-  "engine": "C38 privacy and maintenance verified; C39 next",
-  "next_task": "C39",
+  "engine": "C39 evidence-backed release readiness verified; C40 authorized publication and installed artifact proof next",
+  "next_task": "C40",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1",
-  "local_engine_status": "C38_PRIVACY_POLICY_VERIFIED"
+  "local_engine_status": "C39_RELEASE_GATE_VERIFIED"
 }

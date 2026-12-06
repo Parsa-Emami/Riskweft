@@ -349,10 +349,13 @@
     },
     {
       "id": "C39",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C39.json",
+        "docs/evidence/v1-gate.json"
+      ],
+      "source_identity": "sha256:ae1c27486fe5f326d07999a8934118b783b1680fbe09e4bc916e2755c22d2f0f",
+      "notes": "All six workflows passed; fresh gate verified C01-C38 and CR-01..07 against Git history, 476 cumulative tests, 169 browser tests, 14 successful commands, 70 pinned npm artifacts against official inventory, exact package and signed recovery. Tested PR merge tree equals actual merge tree. No publication authorization; C40 next."
     },
     {
       "id": "C40",
