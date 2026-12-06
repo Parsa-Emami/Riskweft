@@ -1,0 +1,60 @@
+{
+  "planning_template": false,
+  "commit_id": "C36",
+  "requirement": "N36",
+  "passed": false,
+  "scope": "Separate clean environment transport clone and public guide workflow; actual native persistent process restart, explicit negative cases and layout invariant; automated effort measurements only",
+  "fixture_license": "Apache-2.0",
+  "commands": [],
+  "results": [],
+  "pending": [
+    "Fresh checksum/resource verification, separate clean-environment job and cumulative CI",
+    "Source-bound final evidence and acceptance merge"
+  ],
+  "observed_limitations": [
+    "No external human contributor or customer pilot; exact candidate transport clone, not live remote default branch."
+  ],
+  "observed_failures": [
+    {
+      "run": 47509363153,
+      "error": "Artifact checksum mismatch",
+      "cause": "C01 frozen scenario modified",
+      "resolution": "restore exact historical blob; separate C36 contract",
+      "status": "fix_pending_retest"
+    },
+    {
+      "run": 47509363167,
+      "job": 145640844610,
+      "error": "Artifact checksum mismatch",
+      "status": "fix_pending_retest"
+    },
+    {
+      "run": 47509363167,
+      "job": 145640844355,
+      "error": "3 browser scenarios failed; diagnostic-engine readiness missing",
+      "status": "diagnostics_and_bounded_readiness_pending_retest",
+      "observed_setup": true,
+      "observed_browser_install": true,
+      "observed_missing_shell_rejection": true
+    },
+    {
+      "run": 47514257929,
+      "job": 145656146983,
+      "error": "Three browser readiness failures; HTML title present, body empty",
+      "resolution": "Integrate C35 base64url fingerprinted asset server fix, retain prior C01 fixture and repeat clean runner",
+      "status": "fix_pending_retest"
+    }
+  ],
+  "entry_prerequisite": {
+    "commit": "1fe52a3d35a3c1b20e590c3a1ffcb30155bea83a",
+    "pr": 40,
+    "status": "verified",
+    "checks": [
+      47620316931,
+      47620316919,
+      47620316924,
+      47620316950,
+      47620316921
+    ]
+  }
+}
