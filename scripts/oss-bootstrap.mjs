@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { resolve, join } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const supportedNode = version => { const [major, minor] = version.replace(/^v/, '').split('.').map(Number); return major === 24 && minor >= 19; };
 export function setup(args = [], run = spawnSync, version = process.version) {
@@ -15,13 +15,33 @@ export function setup(args = [], run = spawnSync, version = process.version) {
   }
   return { executed: !args.includes('--check'), steps, capability: 'browser-local-bootstrap', engineReady: false, workerHealth: 'browser handshake required' };
 }
+// Diagnose built entry files without claiming that a browser or native provider ran.
+export async function inspectBuiltShell(directory) {
+  const web = resolve(directory);
+  const entry = join(web, 'index.html');
+  try {
+    if (await realpath(entry) !== entry || !(await stat(entry)).isFile()) throw Error('Invalid entry');
+    const html = await readFile(entry, 'utf8');
+    const paths = [...new Set([...html.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)].map(m => m[1]))];
+    if (!paths.some(p => p.endsWith('.js')) || !paths.some(p => p.endsWith('.css'))) return { ready: false, code: 'SHELL_ENTRY_REFERENCES_MISSING', missing: [] };
+    const missing = [];
+    for (const path of paths) {
+      if (!/^\/assets\/[-A-Za-z0-9_.]+-[-A-Za-z0-9_]{3,}\.(?:js|css)$/.test(path)) return { ready: false, code: 'SHELL_ASSET_PATH_INVALID', missing: [] };
+      const target = join(web, path.slice(1));
+      try { if (await realpath(target) !== target || !(await stat(target)).isFile() || (await stat(target)).size === 0) missing.push(path); }
+      catch { missing.push(path); }
+    }
+    return { ready: missing.length === 0, code: missing.length ? 'SHELL_ASSET_UNAVAILABLE' : 'SHELL_ENTRY_ASSETS_PRESENT', missing };
+  } catch { return { ready: false, code: 'SHELL_ENTRY_UNAVAILABLE', missing: [] }; }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     if (process.argv[2] === 'doctor') {
-      let built = false; try { await access(new URL('../dist/web/index.html', import.meta.url)); built = true; } catch {}
+      const shell = await inspectBuiltShell(join(root, 'dist/web'));
       const state = JSON.parse(await readFile(new URL('../plans/project-state.json', import.meta.url), 'utf8'));
-      console.log(JSON.stringify({ nodeSupported: supportedNode(process.version), webAssetsBuilt: built, readiness: state.readiness, engineReady: state.core_ready, start: 'npm start', next: 'npm run plan -- next' }, null, 2));
-      if (!built || !supportedNode(process.version)) process.exitCode = 1;
+      console.log(JSON.stringify({ nodeSupported: supportedNode(process.version), webAssetsBuilt: shell.ready, shell, readiness: state.readiness, coreReady: state.core_ready, engineReady: false, workerHealth: 'browser-not-observed', storageHealth: 'browser-not-observed', start: 'npm start', next: 'npm run plan -- next' }, null, 2));
+      if (!shell.ready || !supportedNode(process.version)) process.exitCode = 1;
     } else console.log(JSON.stringify({ ...setup(process.argv.slice(3)), start: 'npm start', note: 'Full product usability requires the C30 workflow; complete OSS v1 requires C40.' }, null, 2));
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

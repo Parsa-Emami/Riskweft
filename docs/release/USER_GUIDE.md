@@ -61,6 +61,7 @@ See [storage](../architecture/REVISION_PERSISTENCE.md), [privacy/security bounda
 | STALE_GENERATION / REPLAY_CONFLICT | Recover current accepted head; compare and stage a new unique revision ID. Never overwrite newer accepted history. |
 | QUOTA_EXCEEDED / INTERRUPTED | Keep previous accepted bytes; free unrelated space or recover provider; retry only after verifying the head. |
 | EADDRINUSE / WEB_UNAVAILABLE | Stop conflicting process or choose a new port only after exporting; a new port is a different browser origin. |
+| Empty workspace after launch / SHELL_ASSET_UNAVAILABLE | Stop the listener, run `npm run doctor`, rebuild using `npm run setup` and restart the same origin. Do not clear browser storage. The doctor checks entry assets, not live Worker or IndexedDB health. |
 | Offline shell unavailable | Reconnect and use Repair or check offline shell; never clear IndexedDB to repair shell cache. |
 
 Enable the offline shell only after a successful online build/load. The shell verifies cached bytes and does not cache user API data. Browser eviction and physical disk failure are outside the guarantee. Do not downgrade to an incompatible reader; retain last compatible source/archive and test forward repair.

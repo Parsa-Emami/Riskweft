@@ -1,0 +1,18 @@
+{
+  "planning_template": false,
+  "commit_id": "C37",
+  "requirement": "N37",
+  "passed": false,
+  "scope": "Observed C30/C33/C35/C36 blocker regression and accurate local installation diagnostics; native browser recovery",
+  "fixture_license": "Apache-2.0",
+  "commands": [],
+  "results": [],
+  "pending": [
+    "C36 final acceptance on main",
+    "Fresh C37 targeted and cumulative CI",
+    "Source-bound evidence and acceptance merge"
+  ],
+  "observed_limitations": [
+    "Automated supported Linux/Chromium scope; not human feedback or production certification"
+  ]
+}
