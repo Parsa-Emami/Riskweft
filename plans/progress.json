@@ -340,10 +340,12 @@
     },
     {
       "id": "C38",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C38.json"
+      ],
+      "source_identity": "sha256:4a3d98de0e60601aea35b822fab5765cf746843250c39e3c2aa31fa19fb58605",
+      "notes": "474 cumulative tests, 169 browser; actual scoped deletion, policy constants, packaged policy byte equality, C31 writer/manifest recovery and C35 signed upgrade passed on exact merge tree. C39 next."
     },
     {
       "id": "C39",
