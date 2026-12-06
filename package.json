@@ -65,7 +65,8 @@
     "test:distribution": "node --test tests/release/upgrade-recovery.mjs",
     "test:onboarding": "node scripts/clone-smoke.mjs --onboarding",
     "test:blockers": "node --test tests/web/local-launch.test.mjs tests/web/network-boundaries.test.mjs tests/web/foundation.test.mjs && playwright test tests/browser/blocker-recovery.spec.ts --workers=1 --retries=0",
-    "test:policy": "node --test tests/contracts/service-policy.test.mjs && playwright test tests/browser/privacy-policy.spec.ts --workers=1 --retries=0"
+    "test:policy": "node --test tests/contracts/service-policy.test.mjs && playwright test tests/browser/privacy-policy.spec.ts --workers=1 --retries=0",
+    "test:release-gate": "node --test tests/contracts/release-gate.test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

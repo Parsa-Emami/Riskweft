@@ -86,5 +86,16 @@
     "sibling clone",
     "customer pilot count",
     "app-store launch"
-  ]
+  ],
+  "evidence_gate": {
+    "schema_version": 1,
+    "phase": "C39",
+    "command": "npm run release:check",
+    "historical_source_binding": true,
+    "fresh_exact_source_runtime": true,
+    "fresh_package_and_signed_recovery": true,
+    "publication_authorized": false,
+    "report": "dist/release-gate/report.json",
+    "acceptance": "docs/evidence/v1-gate.json"
+  }
 }

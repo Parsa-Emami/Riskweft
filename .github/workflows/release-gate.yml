@@ -1,0 +1,38 @@
+name: oss-release-gate
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oss-release-gate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts --cache "${{ runner.temp }}/riskweft-gate-npm-cache"
+      - run: npx --no-install playwright install --with-deps chromium firefox
+      - name: Execute actual evidence-backed release gate
+        run: npm run release:check
+      - name: Preserve current gate reports and command logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: oss-release-gate-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/release-gate/
+            dist/runtime-ci/
+            dist/onboarding-c36/
+          retention-days: 14
+          if-no-files-found: ignore

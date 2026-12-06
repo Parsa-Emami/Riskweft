@@ -66,7 +66,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (!task) throw new Error('No matching/dependency-ready task; inspect blockers.');
     console.log(JSON.stringify({ task, progress: states.get(task.id) }, null, 2));
   } else if (command === 'release-check') {
-    const missing = progress.commits.slice(0, 38).filter(t => t.status !== 'verified').map(t => t.id);
-    if (missing.length || !gates.core_ready) { console.error('NOT RELEASE READY: actual C01-C38 and complete clone-to-value evidence required. Missing: ' + missing.join(', ')); process.exitCode = 2; }
+    const {runReleaseGate}=await import('./release-gate.mjs');
+    try { await runReleaseGate(progress,gates); } catch(error) { console.error('NOT RELEASE READY: '+error.message); process.exitCode=2; }
   } else throw new Error('Usage: npm run plan -- [validate|status|next|show C07|release-check]');
 } catch (error) { console.error(error.message); process.exitCode = 1; }

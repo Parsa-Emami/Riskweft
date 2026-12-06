@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "license": "Apache-2.0",
+    "contains_real_data": false
+  },
+  "required_phases": 38,
+  "required_reviews": 7,
+  "publication_authorized": false,
+  "reference_scenario": "tests/scenarios/clone-to-value.json",
+  "native_fixture": "tests/fixtures/riskweft/C09/positive.json",
+  "packaging_fixture": "tests/fixtures/riskweft/C31/negative.json"
+}

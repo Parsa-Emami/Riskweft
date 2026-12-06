@@ -40,3 +40,7 @@ npm run check
 ```
 
 Use the [commit roadmap](plans/COMMIT_ROADMAP.md), [agent entry point](AGENTS.md) and [execution contract](docs/agents/EXECUTION_CONTRACT.md) for development. No protected DB schema, migration, .env or Dockerfile changes. License: [Apache-2.0](LICENSE). Contributions require [DCO sign-off](DCO.md).
+
+## Release readiness
+
+`npm run release:check` fails closed until C01–C38 are verified. With the pinned Linux toolchain, installed dependencies and locked browsers, it reruns source integrity, upstream licenses/resources, full runtime, native recovery, clean onboarding, reproducible package and signed upgrade checks on the exact checkout. See `dist/release-gate/report.json` and `docs/evidence/v1-gate.json`. A passing gate is readiness evidence only, not permission to publish; C40 requires authorized public release and clean installed-artifact proof.
