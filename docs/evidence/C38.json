@@ -2,17 +2,1173 @@
   "planning_template": false,
   "commit_id": "C38",
   "requirement": "N38",
-  "passed": false,
-  "scope": "Local data lifecycle and maintenance policy, actual scoped deletion and cumulative writer termination/replay/quota/upgrade recovery",
+  "passed": true,
+  "scope": "Local data lifecycle, retention, deletion and maintenance policy with native storage and package recovery",
+  "base_commit": "cd8ea1f0c29ed4b0c60015670ab166c3c5ce51d2",
+  "verified_git_commit": "5b9f03d0d1c08fa4a2370bfebe80cd76caf22333",
+  "verified_git_tree": "54285989384321bb06fb01353834e46bca083a1e",
+  "merged_git_commit": "5b9f03d0d1c08fa4a2370bfebe80cd76caf22333",
+  "tested_pr_merge_commit": "131843d510ce0280ddbeba3267f968c74b784b9e",
+  "candidate_head": "f4e163f27968778a7f57821f11b802d475fbe3ae",
+  "source_identity": "sha256:4a3d98de0e60601aea35b822fab5765cf746843250c39e3c2aa31fa19fb58605",
+  "environment": {
+    "versions": {
+      "node": "v24.19.0",
+      "npm": "11.17.0",
+      "typescript": "Version 7.0.2",
+      "vite": "vite/8.3.4 linux-x64 node-v24.19.0",
+      "playwright": "Version 1.64.1",
+      "chromium": "156.0.8078.4",
+      "chromium_revision": "1248",
+      "python": "Python 3.12.3",
+      "git": "git version 2.56.1"
+    },
+    "hardware": {
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1020-azure",
+      "available_parallelism": 4,
+      "ram_bytes": 16760320000
+    }
+  },
   "fixture_license": "Apache-2.0",
-  "commands": [],
-  "results": [],
-  "pending": [
-    "C37 acceptance on main",
-    "Fresh C38 exact-source checks",
-    "Final acceptance metadata"
+  "fixture_sha256": {
+    "tests/fixtures/riskweft/C38/positive.json": "9f7757d847edaec908cae72b34ccc67714932031a992451b336d8815d0663446",
+    "tests/fixtures/riskweft/C38/negative.json": "87c6d1e61bd94f1ca691c7f59511e3fd0b494eea714c62abd285741a7524edba",
+    "tests/fixtures/riskweft/C38/README.md": "666fa211cdb5b0abe9bb855cfd4f6e2a06188aeda1ca0ce10b781629cb42c3e3"
+  },
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git rev-parse HEAD^{tree}",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-before.json",
+      "exit_code": 0,
+      "artifact": "source-before.log"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_prerequisites.py",
+      "exit_code": 0,
+      "artifact": "prerequisites.json"
+    },
+    {
+      "command": "node scripts/roadmap.mjs validate",
+      "exit_code": 0,
+      "artifact": "plan.log"
+    },
+    {
+      "command": "node scripts/verify-resources.mjs",
+      "exit_code": 0,
+      "artifact": "resources.json"
+    },
+    {
+      "command": "git ls-files -z",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/benchmark.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_benchmark.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/bootstrap.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_bootstrap.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/diagnostics.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_diagnostics.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/domain/security.test.mjs",
+      "exit_code": 0,
+      "artifact": "domain-tests_domain_security.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/domain-contracts.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_domain-contracts.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-discovery.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-discovery.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/runtime-evidence.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_runtime-evidence.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/service-policy.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_service-policy.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap tests/contracts/user-guide.test.mjs",
+      "exit_code": 0,
+      "artifact": "contracts-tests_contracts_user-guide.test.mjs.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/conflicts.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_conflicts.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/controls.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_controls.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diagram.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diagram.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/diff.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_diff.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/editor.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_editor.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/hash.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_hash.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/history.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_history.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/import.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_import.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/model.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_model.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/portable.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_portable.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/provenance.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_provenance.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/replay.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_replay.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/report.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_report.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/revisions.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_revisions.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/roundtrip.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_roundtrip.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/rules.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_rules.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/storage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_storage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/stride.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_stride.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/table.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_table.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node --test --test-reporter=tap packages/domain/tests/triage.test.ts",
+      "exit_code": 0,
+      "artifact": "storage-packages_domain_tests_triage.test.ts.tap"
+    },
+    {
+      "command": "/opt/hostedtoolcache/node/24.19.0/x64/bin/node node_modules/@playwright/test/cli.js test --reporter=json --retries=0 tests/browser/blocker-recovery.spec.ts tests/browser/bundle.spec.ts tests/browser/canvas.spec.ts tests/browser/clone-to-value.spec.ts tests/browser/conflicts.spec.ts tests/browser/controls.spec.ts tests/browser/diagnostics.spec.ts tests/browser/diff.spec.ts tests/browser/editor.spec.ts tests/browser/engine.spec.ts tests/browser/evaluation.spec.ts tests/browser/full-workflow-accessibility.spec.ts tests/browser/hash.spec.ts tests/browser/history.spec.ts tests/browser/import.spec.ts tests/browser/keyboard.spec.ts tests/browser/model.spec.ts tests/browser/network-boundaries.spec.ts tests/browser/offline.spec.ts tests/browser/onboarding.spec.ts tests/browser/portable.spec.ts tests/browser/privacy-policy.spec.ts tests/browser/provenance.spec.ts tests/browser/report.spec.ts tests/browser/review03.spec.ts tests/browser/revisions.spec.ts tests/browser/rules.spec.ts tests/browser/runtime-integration.spec.ts tests/browser/security.spec.ts tests/browser/storage.spec.ts tests/browser/stride.spec.ts tests/browser/triage.spec.ts tests/browser/user-guide.spec.ts tests/browser/workspace.spec.ts",
+      "exit_code": 0,
+      "artifact": "browser.json"
+    },
+    {
+      "command": "npm run test:clone -- --engine --c30",
+      "exit_code": 0,
+      "artifact": "clone.log"
+    },
+    {
+      "command": "bash scripts/benchmark-target.sh",
+      "exit_code": 0,
+      "artifact": "performance.json"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py --output dist/runtime-ci/source-after.json",
+      "exit_code": 0,
+      "artifact": "source-after.log"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=normal",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "git --version",
+      "exit_code": 0,
+      "artifact": null
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "run_id": 47622865095
+    },
+    {
+      "command": "npm run test:blockers",
+      "exit_code": 0,
+      "run_id": 47622865095
+    },
+    {
+      "command": "npm run test:policy",
+      "exit_code": 0,
+      "run_id": 47622865095
+    },
+    {
+      "command": "npm run test:release",
+      "exit_code": 0,
+      "run_id": 47622865095
+    },
+    {
+      "command": "npm run test:distribution",
+      "exit_code": 0,
+      "run_id": 47622865095
+    },
+    {
+      "command": "npm run test:onboarding",
+      "exit_code": 0,
+      "run_id": 47622865095
+    }
+  ],
+  "results": [
+    {
+      "scope": "cumulative runtime",
+      "passed": true,
+      "counts": {
+        "domain": {
+          "tests/domain/benchmark.test.mjs": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/domain/bootstrap.test.mjs": {
+            "tests": 12,
+            "passed": 12,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/domain/diagnostics.test.mjs": {
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/domain/security.test.mjs": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "contracts": {
+          "tests/contracts/domain-contracts.test.mjs": {
+            "tests": 20,
+            "passed": 20,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/contracts/runtime-discovery.test.mjs": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/contracts/runtime-evidence.test.mjs": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/contracts/service-policy.test.mjs": {
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "tests/contracts/user-guide.test.mjs": {
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "storage": {
+          "packages/domain/tests/conflicts.test.ts": {
+            "tests": 13,
+            "passed": 13,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/controls.test.ts": {
+            "tests": 11,
+            "passed": 11,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/diagram.test.ts": {
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/diff.test.ts": {
+            "tests": 9,
+            "passed": 9,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/editor.test.ts": {
+            "tests": 19,
+            "passed": 19,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/hash.test.ts": {
+            "tests": 15,
+            "passed": 15,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/history.test.ts": {
+            "tests": 4,
+            "passed": 4,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/import.test.ts": {
+            "tests": 20,
+            "passed": 20,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/model.test.ts": {
+            "tests": 18,
+            "passed": 18,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/portable.test.ts": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/provenance.test.ts": {
+            "tests": 15,
+            "passed": 15,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/replay.test.ts": {
+            "tests": 16,
+            "passed": 16,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/report.test.ts": {
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/revisions.test.ts": {
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/roundtrip.test.ts": {
+            "tests": 13,
+            "passed": 13,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/rules.test.ts": {
+            "tests": 19,
+            "passed": 19,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/storage.test.ts": {
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/stride.test.ts": {
+            "tests": 24,
+            "passed": 24,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/table.test.ts": {
+            "tests": 10,
+            "passed": 10,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "packages/domain/tests/triage.test.ts": {
+            "tests": 11,
+            "passed": 11,
+            "failed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "browser": {
+          "tests": 169,
+          "passed": 169,
+          "files": {
+            "tests/browser/blocker-recovery.spec.ts": 1,
+            "tests/browser/bundle.spec.ts": 5,
+            "tests/browser/canvas.spec.ts": 10,
+            "tests/browser/clone-to-value.spec.ts": 2,
+            "tests/browser/conflicts.spec.ts": 9,
+            "tests/browser/controls.spec.ts": 7,
+            "tests/browser/diagnostics.spec.ts": 3,
+            "tests/browser/diff.spec.ts": 7,
+            "tests/browser/editor.spec.ts": 9,
+            "tests/browser/engine.spec.ts": 6,
+            "tests/browser/evaluation.spec.ts": 8,
+            "tests/browser/full-workflow-accessibility.spec.ts": 4,
+            "tests/browser/hash.spec.ts": 6,
+            "tests/browser/history.spec.ts": 6,
+            "tests/browser/import.spec.ts": 7,
+            "tests/browser/keyboard.spec.ts": 8,
+            "tests/browser/model.spec.ts": 2,
+            "tests/browser/network-boundaries.spec.ts": 1,
+            "tests/browser/offline.spec.ts": 5,
+            "tests/browser/onboarding.spec.ts": 1,
+            "tests/browser/portable.spec.ts": 2,
+            "tests/browser/privacy-policy.spec.ts": 1,
+            "tests/browser/provenance.spec.ts": 5,
+            "tests/browser/report.spec.ts": 6,
+            "tests/browser/review03.spec.ts": 2,
+            "tests/browser/revisions.spec.ts": 7,
+            "tests/browser/rules.spec.ts": 7,
+            "tests/browser/runtime-integration.spec.ts": 3,
+            "tests/browser/security.spec.ts": 3,
+            "tests/browser/storage.spec.ts": 7,
+            "tests/browser/stride.spec.ts": 5,
+            "tests/browser/triage.spec.ts": 10,
+            "tests/browser/user-guide.spec.ts": 2,
+            "tests/browser/workspace.spec.ts": 2
+          }
+        }
+      },
+      "clone": {
+        "passed": true,
+        "stagedTree": "54285989384321bb06fb01353834e46bca083a1e",
+        "browserEngine": true,
+        "browserStorage": true,
+        "referenceCandidate": true,
+        "proof": "real git clone -> npm run setup -> web startup",
+        "coreReady": false
+      },
+      "performance": {
+        "scope": "C28 measured local workload",
+        "passed": true,
+        "target_qualified": true,
+        "source": {
+          "commit": "131843d510ce0280ddbeba3267f968c74b784b9e",
+          "git_tree": "54285989384321bb06fb01353834e46bca083a1e"
+        },
+        "fixture_license": "Apache-2.0",
+        "fixture_sha256": {
+          "tests/scenarios/target-workload.json": "84c8487dafe81a6e48122d8f0bc4789c2c6db9490c62320d5f67c6b0cae4fada",
+          "tests/fixtures/riskweft/C28/positive.json": "e678a07e2dcf64769d35c6913d88fdd5a0ca6ec983fa68fb75028519aa32819e",
+          "tests/fixtures/riskweft/C28/negative.json": "b99bdb6f3bbef9e814a96ffec633243d5d1ad6429c1b7e99870a3c29f548ca09",
+          "tests/fixtures/riskweft/C28/README.md": "0914714e3cad2004446a7e01e1b2ebc01d5c60de74c550fe751b5d7790df5644"
+        },
+        "toolchain": {
+          "node": "v24.19.0",
+          "chromium": "156.0.8078.4",
+          "chromium_revision": "1248"
+        },
+        "hardware": {
+          "platform": "linux",
+          "kernel": "7.0.0-1020-azure",
+          "arch": "x64",
+          "host_parallelism": 2,
+          "host_ram_bytes": 16760320000,
+          "cgroup": {
+            "path": "/sys/fs/cgroup/system.slice/run-r778e6c9577df4f6988055590c8154be5.scope",
+            "cpu_quota": 2,
+            "memory_limit": 4294967296,
+            "swap_limit": 0
+          },
+          "free_disk_before_bytes": 89096761344,
+          "free_disk_after_bytes": 89094606848
+        },
+        "measurement": {
+          "cpu_usage_usec": 12964146,
+          "memory_peak_bytes": 571199488,
+          "sampled_sum_rss_peak_bytes": 1092526080,
+          "sampled_processes_max": 8,
+          "sample_count": 148,
+          "oom_events": 0,
+          "oom_kills": 0,
+          "throttled_usec": 504406,
+          "profile_disk": {
+            "logical_bytes": 2445389,
+            "allocated_bytes": 1830912,
+            "files": 73
+          },
+          "web_build_disk": {
+            "logical_bytes": 690228,
+            "allocated_bytes": 745472,
+            "files": 18
+          },
+          "storage_estimate": {
+            "quota": 10737450740,
+            "usage": 32500,
+            "usageDetails": {
+              "indexedDB": 32500
+            }
+          }
+        },
+        "workload": {
+          "components": 200,
+          "flows": 500,
+          "boundaries": 200,
+          "matched_flows": 100,
+          "expected_findings": 100,
+          "expected_pairs": 4000,
+          "input_bytes": 110289,
+          "input_sha256": "6cccc3bd5683a766b181a4e34e7e45cabcc1bbbe4c5e47656b43b002cb5fca7e",
+          "rule_digest": "f59015e1204393e1a643308f9fc5991bdeab6de398200afd5516a4e9252eee3d",
+          "semantic_digest": "0941a8751c8c3ce5a48277a40a0b7748701c866b5dcc72c8334200020c320d38",
+          "evaluation_digest": "cbc151e07fa1eecc4df6502c96aaaad3bbc2f54f95d04e8fc9a20858d309df06",
+          "provenance_digest": "a50d49a041e124e03e34a20640cfd8377eab04fe33861f9005daf72a6546d2b1"
+        },
+        "latency": {
+          "samples_ms": [
+            328.713,
+            326.263,
+            310.69,
+            341.137,
+            349.842,
+            328.508,
+            339.448,
+            317.394,
+            335.075,
+            314.483
+          ],
+          "min_ms": 310.69,
+          "p50_ms": 328.508,
+          "p95_ms": 349.842,
+          "max_ms": 349.842
+        },
+        "overload": {
+          "code": "INVALID_REVISION",
+          "latency_ms": 69.265,
+          "partial_report": false
+        },
+        "dense": {
+          "code": "LIMIT_EXCEEDED",
+          "latency_ms": 581.253,
+          "partial_report": false
+        },
+        "saturation": {
+          "attempted_starts": 3,
+          "worker_instances": 2,
+          "accepted_jobs": 1,
+          "latency_ms": 356.687
+        },
+        "cancellation": {
+          "code": "CANCELLED",
+          "latency_ms": 80.674,
+          "partial_report": false
+        },
+        "timeout": {
+          "code": "DEADLINE_EXCEEDED",
+          "latency_ms": 5074.351,
+          "partial_report": false
+        },
+        "recovered": {
+          "accepted_generation": 1,
+          "semantic_digest": "0941a8751c8c3ce5a48277a40a0b7748701c866b5dcc72c8334200020c320d38",
+          "evaluation_digest": "cbc151e07fa1eecc4df6502c96aaaad3bbc2f54f95d04e8fc9a20858d309df06",
+          "provenance_digest": "a50d49a041e124e03e34a20640cfd8377eab04fe33861f9005daf72a6546d2b1",
+          "storage_unchanged": true,
+          "latency_ms": 303.903
+        },
+        "phases": [
+          {
+            "name": "cold_browser_start",
+            "wall_ms": 330.194,
+            "cpu_usec": 571563,
+            "memory_current_bytes": 184807424,
+            "memory_peak_bytes": 186142720
+          },
+          {
+            "name": "compile_rules",
+            "wall_ms": 131.495,
+            "cpu_usec": 184205,
+            "memory_current_bytes": 211230720,
+            "memory_peak_bytes": 212033536
+          },
+          {
+            "name": "load_target_and_commit",
+            "wall_ms": 495.433,
+            "cpu_usec": 811495,
+            "memory_current_bytes": 310968320,
+            "memory_peak_bytes": 312070144
+          },
+          {
+            "name": "target_repeated_evaluation",
+            "wall_ms": 3534.953,
+            "cpu_usec": 5131187,
+            "memory_current_bytes": 404062208,
+            "memory_peak_bytes": 419344384
+          },
+          {
+            "name": "layout_invariance",
+            "wall_ms": 532.152,
+            "cpu_usec": 763043,
+            "memory_current_bytes": 432734208,
+            "memory_peak_bytes": 445640704
+          },
+          {
+            "name": "over_limit_flows",
+            "wall_ms": 179.775,
+            "cpu_usec": 297269,
+            "memory_current_bytes": 438579200,
+            "memory_peak_bytes": 445640704
+          },
+          {
+            "name": "dense_result_budget",
+            "wall_ms": 797.943,
+            "cpu_usec": 1071198,
+            "memory_current_bytes": 519254016,
+            "memory_peak_bytes": 571199488
+          },
+          {
+            "name": "single_flight_saturation",
+            "wall_ms": 400.626,
+            "cpu_usec": 647821,
+            "memory_current_bytes": 514826240,
+            "memory_peak_bytes": 571199488
+          },
+          {
+            "name": "real_worker_cancellation",
+            "wall_ms": 80.977,
+            "cpu_usec": 112696,
+            "memory_current_bytes": 516751360,
+            "memory_peak_bytes": 571199488
+          },
+          {
+            "name": "nonresponsive_worker_deadline",
+            "wall_ms": 5076.502,
+            "cpu_usec": 373509,
+            "memory_current_bytes": 480137216,
+            "memory_peak_bytes": 571199488
+          },
+          {
+            "name": "retry_after_interruptions",
+            "wall_ms": 345.593,
+            "cpu_usec": 441584,
+            "memory_current_bytes": 485335040,
+            "memory_peak_bytes": 571199488
+          },
+          {
+            "name": "close_browser",
+            "wall_ms": 47.944,
+            "cpu_usec": 90932,
+            "memory_current_bytes": 126373888,
+            "memory_peak_bytes": 571199488
+          },
+          {
+            "name": "fresh_browser_process_recovery",
+            "wall_ms": 1337.365,
+            "cpu_usec": 2124408,
+            "memory_current_bytes": 342618112,
+            "memory_peak_bytes": 571199488
+          }
+        ],
+        "limitations": [
+          "CPU quota and memory cgroup are actual enforced limits, not exclusive physical hardware; profile and build disk sizes are file bytes, free disk is capacity not quota.",
+          "RSS is sampled sum across processes, may double-count shared pages; cgroup memory peak includes cache.",
+          "Ten wall-clock UI samples include automation overhead; not statistical guarantee or exhaustive worst-case.",
+          "Chromium/Linux only; dense risk workload may be rejected within existing limits."
+        ],
+        "core_ready": false
+      }
+    },
+    {
+      "scope": "C38 local privacy scoped native deletion and recovery",
+      "passed": true,
+      "wrong_phrase_rejected": true,
+      "cancel_preserved": true,
+      "reset_fence_retained": true,
+      "other_scope_preserved": true,
+      "draft_preserved": true,
+      "stale_writer_rejected": true,
+      "reload_preserved": true,
+      "fixture_sha256": {
+        "tests/fixtures/riskweft/C38/positive.json": "9f7757d847edaec908cae72b34ccc67714932031a992451b336d8815d0663446",
+        "tests/fixtures/riskweft/C38/negative.json": "87c6d1e61bd94f1ca691c7f59511e3fd0b494eea714c62abd285741a7524edba",
+        "tests/fixtures/riskweft/C38/README.md": "666fa211cdb5b0abe9bb855cfd4f6e2a06188aeda1ca0ce10b781629cb42c3e3"
+      }
+    },
+    {
+      "scope": "C31 reproducible local packaging",
+      "passed": true,
+      "source_commit": "131843d510ce0280ddbeba3267f968c74b784b9e",
+      "source_tree": "54285989384321bb06fb01353834e46bca083a1e",
+      "manifest_sha256": "46f5f47c17e2339d8987b8ec17039e3e4dc76031358c2f2062648526f90e807f",
+      "checksums_sha256": "02d1cf539d5976e42ee104067241e77229aa70db86037cbbba30a9babd9b1925",
+      "artifacts": [
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "bytes": 12054,
+          "sha256": "a3fd83fe935e48b20c6c271a6b7dba91c3211206c9653a705e3ddc030b5bde1a"
+        },
+        {
+          "path": "build-sbom.cdx.json",
+          "bytes": 65779,
+          "sha256": "085b51e3e36afaf066b3403dfdfb00de8c4f4ec71888b16001e175f51d1b3a39"
+        },
+        {
+          "path": "provenance.json",
+          "bytes": 1743,
+          "sha256": "8616b2eb5b7d7ed61b0a5cd3bf96b40986afce3e0ed4de1c1e1aa82a856188cd"
+        },
+        {
+          "path": "resource-inventory.json",
+          "bytes": 88594,
+          "sha256": "f90e4d65b4cc37e5e79d36aa4de6be6f428672cffc737d1d5ba3c19743dbee53"
+        },
+        {
+          "path": "riskweft-runtime.tar.gz",
+          "bytes": 209894,
+          "sha256": "077ee635d68bc579da9ea7f91ea96f15dd1cc2edefe172ee4014d5b45a90654d"
+        },
+        {
+          "path": "riskweft-source.tar.gz",
+          "bytes": 875986,
+          "sha256": "ab5c4657a1a317def88ae7ff52e61af0049ebdace0fadbe84bf549c358352f2d"
+        },
+        {
+          "path": "runtime-sbom.cdx.json",
+          "bytes": 2986,
+          "sha256": "897c16248a292af370ca6f6e868812f7cdfe2ec0b40a31a23ed89720629b61e0"
+        }
+      ],
+      "fixture_sha256": {
+        "tests/fixtures/riskweft/C31/positive.json": "a24f7dc0ab0b4b9f59c6da16e1bdc88707eb337a068a5f8198054053197b6e35",
+        "tests/fixtures/riskweft/C31/negative.json": "69433e8930b8174b669548dbcfacce0baff50e689207da99f238e14e7aa4cbdf",
+        "tests/fixtures/riskweft/C31/README.md": "3a0b5021a5a4aa975d0edc71947d5db417c09d71fa7ba729d857caaae2e91f96"
+      },
+      "runtime_components": 3,
+      "source_rebuild_equal": true,
+      "extracted_runtime_c30": true,
+      "negative_cases": [
+        "staged_writer_killed",
+        "published_ack_lost",
+        "native_file_size_limit",
+        "tampered_payload",
+        "extra_file",
+        "immutable_version_conflict"
+      ],
+      "prior_pointer_preserved": true,
+      "replay_idempotent": true
+    },
+    {
+      "scope": "C35 actual signed distribution and data-safe upgrade",
+      "passed": true,
+      "previous_commit": "6ffc4ec77032d08a13df31590b32258228ba9bb0",
+      "previous_tree": "4a6991b3bd48063a46f24bacdec3e3f7c41a6179",
+      "current_commit": "131843d510ce0280ddbeba3267f968c74b784b9e",
+      "current_tree": "54285989384321bb06fb01353834e46bca083a1e",
+      "manifest_sha256": "46f5f47c17e2339d8987b8ec17039e3e4dc76031358c2f2062648526f90e807f",
+      "checksums_sha256": "02d1cf539d5976e42ee104067241e77229aa70db86037cbbba30a9babd9b1925",
+      "old_manifest_sha256": "148feba60ca341b5bcc1ff075fa5004677f20d25609e079f78232405673bb5b1",
+      "synthetic_signer": "62b2147646aae32da25af010c826b9e6cc142cb78bafc52e46f581ba00ac67d1",
+      "fixture_sha256": {
+        "tests/fixtures/riskweft/C35/positive.json": "697c1cfc123e32b3b4e334a0dc3f837b0e05cf6301625ff6938e765f3d575dae",
+        "tests/fixtures/riskweft/C35/negative.json": "700548b1187c73bb041c19c214629aeffccc412014e02b3ba7577f3b76d6aea1",
+        "tests/fixtures/riskweft/C35/README.md": "e4de82512077ee99a1f1b7228f902aaf39451ffd1f407b56f45f0910918ea1b8"
+      },
+      "negative_cases": {
+        "modified_byte": "Checksum",
+        "missing_evidence": "INVALID_SIGNATURE_EVIDENCE",
+        "wrong_signer": "UNTRUSTED_SIGNER_OR_CHANNEL",
+        "forged_signature": "INVALID_SIGNATURE",
+        "expired_signature": "SIGNATURE_EXPIRED_OR_NOT_YET_VALID",
+        "stale_release": "STALE_OR_UNEXPECTED_RELEASE",
+        "replay_revision": "REPLAY_CONFLICT",
+        "stale_revision": "STALE_GENERATION",
+        "expired_revision": "IDENTITY_EXPIRED",
+        "archive_replay": "STALE_GENERATION"
+      },
+      "layout_invariant": true,
+      "upgrade_generation": 2,
+      "reader_rollback_preserved": true,
+      "forward_recovery_preserved": true,
+      "old_archive_rejected": true,
+      "accepted_semantic_hash": "ba8aa8ef3b87861aeb8b9b65b9793e23a9b7e661297cb3b117ee85d94b327ee2",
+      "archive_sha256": "9bca33e5e8890e8115575742f557c1f443e7b0ccbfefd2bf5f4815a39e7227d2"
+    },
+    {
+      "scope": "C36 separate clean-environment public guide onboarding",
+      "passed": true,
+      "commit": "131843d510ce0280ddbeba3267f968c74b784b9e",
+      "git_tree": "54285989384321bb06fb01353834e46bca083a1e",
+      "guide_sha256": "35df6089034382ae76165e3e76d81a1d0d09e75f530f1042e96e891da3fa5a48",
+      "fixture_license": "Apache-2.0",
+      "fixture_sha256": {
+        "tests/fixtures/riskweft/C36/positive.json": "56357f9d0e9f8a174cf56bb7cb2d35159856550bf0e479d8c5a7e400113e46e0",
+        "tests/fixtures/riskweft/C36/negative.json": "6b3a1c72db83365d500c5ffa3b6c1ffb86cf7a7e188c36960d8bc183f8d92cf6",
+        "tests/fixtures/riskweft/C36/README.md": "394cb460cc21cbf9fd70825ae5633d55dd04549941c5740c50a11d4d05f53a97"
+      },
+      "guide_fixture_sha256": {
+        "tests/fixtures/riskweft/C34/positive.json": "fdb6d4ea4a3f0d4d3a4fdca556644f6f0dce0b54a757179a56bbd7b21f519fe1",
+        "tests/fixtures/riskweft/C34/negative.json": "69337f4097d1d06fa75001053fb41ca1595508f8ed1a3436fc39b064bda5d455",
+        "tests/fixtures/riskweft/C34/model.json": "5166f40099ac9a6b3ad6aab8fe662b5e54f4795e5d50dc2053d37376e67ed8d1",
+        "tests/fixtures/riskweft/C34/rule-pack.json": "801926a4e48c13875a159edc70cb1e9b12df303d0c9696553ac38c505c1e719e",
+        "tests/fixtures/riskweft/C34/README.md": "8bd51d5c4be1e2367be33e441681607aa271fa8fb007b7f790ade5c60b8b7863"
+      },
+      "commands": [
+        {
+          "command": "git rev-parse HEAD",
+          "exit_code": 0,
+          "elapsed_ms": 4,
+          "expected_failure": false
+        },
+        {
+          "command": "git rev-parse HEAD^{tree}",
+          "exit_code": 0,
+          "elapsed_ms": 3,
+          "expected_failure": false
+        },
+        {
+          "command": "git status --porcelain --untracked-files=normal",
+          "exit_code": 0,
+          "elapsed_ms": 43,
+          "expected_failure": false
+        },
+        {
+          "command": "git clone --quiet --no-local /home/runner/work/Riskweft/Riskweft/ <isolated>/Riskweft",
+          "exit_code": 0,
+          "elapsed_ms": 177,
+          "expected_failure": false
+        },
+        {
+          "command": "git checkout --quiet --detach 131843d510ce0280ddbeba3267f968c74b784b9e",
+          "exit_code": 0,
+          "elapsed_ms": 41,
+          "expected_failure": false
+        },
+        {
+          "command": "git rev-parse HEAD^{tree}",
+          "exit_code": 0,
+          "elapsed_ms": 6,
+          "expected_failure": false
+        },
+        {
+          "command": "node --version",
+          "exit_code": 0,
+          "elapsed_ms": 4,
+          "expected_failure": false
+        },
+        {
+          "command": "npm --version",
+          "exit_code": 0,
+          "elapsed_ms": 84,
+          "expected_failure": false
+        },
+        {
+          "command": "npm run setup",
+          "exit_code": 0,
+          "elapsed_ms": 3631,
+          "expected_failure": false
+        },
+        {
+          "command": "node scripts/verify-resources.mjs --online",
+          "exit_code": 0,
+          "elapsed_ms": 4940,
+          "expected_failure": false
+        },
+        {
+          "command": "npx --no-install playwright install --with-deps chromium",
+          "exit_code": 0,
+          "elapsed_ms": 23277,
+          "expected_failure": false
+        },
+        {
+          "command": "npm start -- --root dist/c36-no-such-shell",
+          "exit_code": 1,
+          "elapsed_ms": 162,
+          "expected_failure": true
+        },
+        {
+          "command": "npm run --silent test:browser -- tests/browser/user-guide.spec.ts tests/browser/onboarding.spec.ts --workers=1 --retries=0 --reporter=json",
+          "exit_code": 0,
+          "elapsed_ms": 7392,
+          "expected_failure": false
+        },
+        {
+          "command": "git status --porcelain --untracked-files=normal",
+          "exit_code": 0,
+          "elapsed_ms": 42,
+          "expected_failure": false
+        },
+        {
+          "command": "git rev-parse HEAD^{tree}",
+          "exit_code": 0,
+          "elapsed_ms": 3,
+          "expected_failure": false
+        }
+      ],
+      "unexpected_failures": [],
+      "observations": [
+        {
+          "title": "C36 public-input layout and failure recovery across actual browser processes",
+          "elapsed_ms": 1861,
+          "messages": [
+            {
+              "scope": "C36 native restart and failure recovery",
+              "passed": true,
+              "chromium": "156.0.8078.4",
+              "accepted_semantic_hash": "bbcf43c762fe22997ac72e8d382702ad619a80e47d71fca92f0db1f3245f69e0",
+              "evaluation_digest": "9974bb0c4fd66846e744ea998d6120edfce14ba652351849eeb7a9c686474d88",
+              "accepted_generation": 1,
+              "layout_invariant": true,
+              "malformed_rejected": true,
+              "provider_unavailable_rejected": true,
+              "process_restart": true,
+              "accepted_bytes_preserved": true,
+              "elapsed_ms": 1827,
+              "fixture_sha256": {
+                "tests/fixtures/riskweft/C36/positive.json": "56357f9d0e9f8a174cf56bb7cb2d35159856550bf0e479d8c5a7e400113e46e0",
+                "tests/fixtures/riskweft/C36/negative.json": "6b3a1c72db83365d500c5ffa3b6c1ffb86cf7a7e188c36960d8bc183f8d92cf6",
+                "tests/fixtures/riskweft/C36/README.md": "394cb460cc21cbf9fd70825ae5633d55dd04549941c5740c50a11d4d05f53a97"
+              }
+            }
+          ]
+        },
+        {
+          "title": "C34 public guide synthetic files and keyboard workflow complete from clean profiles",
+          "elapsed_ms": 2795,
+          "messages": [
+            {
+              "scope": "C34 automated public guide walkthrough",
+              "passed": true,
+              "guide_sha256": "35df6089034382ae76165e3e76d81a1d0d09e75f530f1042e96e891da3fa5a48",
+              "fixture_sha256": {
+                "tests/fixtures/riskweft/C34/positive.json": "fdb6d4ea4a3f0d4d3a4fdca556644f6f0dce0b54a757179a56bbd7b21f519fe1",
+                "tests/fixtures/riskweft/C34/negative.json": "69337f4097d1d06fa75001053fb41ca1595508f8ed1a3436fc39b064bda5d455",
+                "tests/fixtures/riskweft/C34/model.json": "5166f40099ac9a6b3ad6aab8fe662b5e54f4795e5d50dc2053d37376e67ed8d1",
+                "tests/fixtures/riskweft/C34/rule-pack.json": "801926a4e48c13875a159edc70cb1e9b12df303d0c9696553ac38c505c1e719e",
+                "tests/fixtures/riskweft/C34/README.md": "8bd51d5c4be1e2367be33e441681607aa271fa8fb007b7f790ade5c60b8b7863"
+              },
+              "viewport": 360,
+              "generations": 4,
+              "portable_restore": true,
+              "keyboard": true
+            }
+          ]
+        },
+        {
+          "title": "C34 guide negative states and inert keyboard/table content at 360px preserve authority",
+          "elapsed_ms": 843,
+          "messages": [
+            {
+              "scope": "C34 guide negative states",
+              "passed": true,
+              "fixture_sha256": {
+                "tests/fixtures/riskweft/C34/positive.json": "fdb6d4ea4a3f0d4d3a4fdca556644f6f0dce0b54a757179a56bbd7b21f519fe1",
+                "tests/fixtures/riskweft/C34/negative.json": "69337f4097d1d06fa75001053fb41ca1595508f8ed1a3436fc39b064bda5d455",
+                "tests/fixtures/riskweft/C34/model.json": "5166f40099ac9a6b3ad6aab8fe662b5e54f4795e5d50dc2053d37376e67ed8d1",
+                "tests/fixtures/riskweft/C34/rule-pack.json": "801926a4e48c13875a159edc70cb1e9b12df303d0c9696553ac38c505c1e719e",
+                "tests/fixtures/riskweft/C34/README.md": "8bd51d5c4be1e2367be33e441681607aa271fa8fb007b7f790ade5c60b8b7863"
+              },
+              "inert": true,
+              "empty": true,
+              "invalid": true,
+              "cancelled": true,
+              "provider_unavailable": true,
+              "engine_stopped": true,
+              "accepted_preserved": true
+            }
+          ]
+        }
+      ],
+      "elapsed_ms": 39819,
+      "environment": {
+        "node": "v24.19.0",
+        "npm": "11.17.0",
+        "chromium": "156.0.8078.4",
+        "chromium_revision": "1248",
+        "platform": "linux",
+        "arch": "x64",
+        "kernel": "7.0.0-1020-azure",
+        "parallelism": 4,
+        "ram_bytes": 16760320000
+      },
+      "clean_transport_clone": true,
+      "isolated_npm_cache": true,
+      "isolated_browser_install": true,
+      "public_guide_workflow": true,
+      "independent_human": false,
+      "market_validation": "UNVALIDATED",
+      "limitations": [
+        "Local transport clone of exact CI candidate, not a live default-branch clone or external contributor.",
+        "Separate clean hosted runner; browser actions automated, timing includes infrastructure and test overhead, not human effort.",
+        "Locked Chromium/Linux, synthetic fixtures; no public artifact publication or customer demand claim."
+      ]
+    },
+    {
+      "scope": "five exact PR workflows",
+      "passed": true,
+      "runs": [
+        47622865150,
+        47622865037,
+        47622865054,
+        47622865095,
+        47622865036
+      ]
+    }
+  ],
+  "runtime_artifacts": [
+    {
+      "id": 15976581238,
+      "name": "c36-onboarding-131843d510ce0280ddbeba3267f968c74b784b9e-47622865095-1",
+      "digest": "sha256:787783ff62f1238183a4753a277c6e3ef9c684980cb3f102c9462a63631526cf",
+      "expires_at": "2026-12-20T07:27:28Z",
+      "run_id": 47622865095
+    },
+    {
+      "id": 15976456497,
+      "name": "runtime-131843d510ce0280ddbeba3267f968c74b784b9e-47622865095-1",
+      "digest": "sha256:43f59af71f1d471f38edb5f5b6ec988b9b1cd1c8e56a4983e393791b13543edc",
+      "expires_at": "2026-12-20T07:30:43Z",
+      "run_id": 47622865095
+    }
   ],
   "observed_limitations": [
-    "No independent privacy/legal audit, physical erasure, production hosting, human support SLA or public release certification."
-  ]
+    "Automated supported Linux/Chromium scope; no physical secure erasure, independent legal/security audit, hosted service, human feedback or production certification.",
+    "Maintenance is best effort, not a guaranteed SLA. User-selected exports remain outside app deletion. No authorized public release."
+  ],
+  "rollback_or_recovery_observation": "Wrong deletion phrase and cancellation preserve native accepted bytes; scoped deletion preserves unrelated data and draft, retains reset fence, rejects stale session and survives reload. C31 actual process termination, file-size limit and replay pass; C35 signed compatible-reader rollback and latest-data recovery pass.",
+  "core_ready": true,
+  "market_validation": "UNVALIDATED"
 }
