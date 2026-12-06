@@ -68,7 +68,9 @@ export function createWebServer({ root, config, projectId }) {
     if (path === '/diagnosticsz') { const ready=await shellReady(); send(ready?200:503,JSON.stringify({schema_version:1,scope:'web-shell',web:ready?'WEB_READY':'WEB_UNAVAILABLE',engine:'browser-not-observed',storage:'browser-not-observed',server_engine_enabled:false,private_identity_enabled:false,core_ready:false,events:diagnostics.snapshot()}));return; }
     if (path === '/api' || path.startsWith('/api/')) { send(503, '{"error":"server_engine_not_enabled"}'); return; }
     if (path === '/runtime-config.json') { send(200, JSON.stringify(valid)); return; }
-    const asset = /^\/assets\/[-A-Za-z0-9_.]+-[A-Za-z0-9_]{3,}\.(?:js|css)$/.test(path);
+    // Vite's base64url content hashes may contain hyphens (including near the end).
+  // Keep the existing static extension, directory, path and realpath restrictions.
+  const asset = /^\/assets\/[-A-Za-z0-9_.]+-[-A-Za-z0-9_]{3,}\.(?:js|css)$/.test(path);
     if (!(asset || ['/', '/index.html', '/icon.svg', '/manifest.webmanifest', '/robots.txt', '/sw.js', '/icon-192.png', '/icon-512.png'].includes(path))) { send(404, '{"error":"not_found"}'); return; }
     try {
       const requested = resolve(publicRoot, '.' + (path === '/' ? '/index.html' : path));

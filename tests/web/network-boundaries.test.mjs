@@ -62,3 +62,23 @@ test('C32 actual wildcard listener is denied; CLI refuses missing or unsafe laun
  const r=launch(['--root',f.dir,'--config',invalid]);assert.equal(r.status,1);assert.match(r.stderr,/WEB_UNAVAILABLE/);
  const occupied=await f.start();const blocked=launch(['--root',f.dir,'--port',String(occupied)]);assert.equal(blocked.status,1);assert.match(blocked.stderr,/EADDRINUSE/);
 });
+
+test('C35 serves base64url Vite hashes without weakening C32 boundaries',async t=>{
+ const f=await fixture(t);
+ const assets=['index-CHDry-mR.js','worker-ab_cd-e.js','style-ab-cd--.css'];
+ for(const name of assets)await writeFile(join(f.dir,'assets',name),'synthetic asset '+name);
+ await writeFile(join(f.dir,'assets','private-a-b.txt'),'PRIVATE_C32_SENTINEL');
+ const port=await f.start();
+ for(const name of assets){
+  const path='/assets/'+name,r=await raw(port,path);
+  assert.equal(r.status,200,path);
+  assert.equal(r.body,'synthetic asset '+name);
+  assert.match(r.headers['content-type'],name.endsWith('.css')?/^text\/css/:/^text\/javascript/);
+  assert.equal(r.headers['cache-control'],positive.cache.immutable);
+  assert.equal((await raw(port,path+'?x=1')).headers['cache-control'],positive.cache.mutable);
+  assert.equal((await raw(port,path,{'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'no-cors','Sec-Fetch-Dest':'script'})).status,403);
+ }
+ for(const path of ['/assets/private-a-b.txt','/assets/secret.js','/assets/%2e%2e/private.txt','/assets/missing-ab-cd.js']){
+  const r=await raw(port,path);assert.ok(r.status>=400,path);assert.doesNotMatch(r.body,/PRIVATE_C32_SENTINEL/);
+ }
+});
