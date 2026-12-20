@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {dirname,resolve,relative,isAbsolute} from 'node:path';
+import {createHash} from 'node:crypto';
 const root=process.cwd(),paths=['README.md','SECURITY.md','OPEN_SOURCE.md','CONTRIBUTING.md','docs/release/USER_GUIDE.md','docs/engineering/CLONE_TO_RUN.md'];
 const read=p=>readFileSync(p,'utf8');
 test('C34 guide local references resolve within repository',()=>{
@@ -23,4 +24,19 @@ test('C34 public instructions and synthetic fixtures agree with supported comman
  assert.ok(policy.includes(reporting.record_url));assert.ok(policy.includes(reporting.intended_url));
  assert.equal(reporting.confirmed,true);assert.equal(reporting.confirmation_method,'repository owner attestation in conversation');assert.equal(reporting.independent_api_verification,false);assert.equal(reporting.test_report_submitted,false);
  assert.ok(policy.includes('Do not open a public issue containing vulnerability details'));
+});
+test('Synthetic before/after trust-boundary review names tested version, fixture, changed finding, and observed versus expected results',()=>{
+ const guide=read('docs/release/USER_GUIDE.md'),pkg=JSON.parse(read('package.json')),dir='tests/fixtures/riskweft/C34/',fixture=JSON.parse(read(dir+'positive.json'));
+ const section=guide.split('### Synthetic before/after trust-boundary review')[1]?.split('## 3. Data, privacy and limits')[0];assert.ok(section,'missing before/after section');
+ assert.ok(guide.indexOf('### Synthetic before/after trust-boundary review')>guide.indexOf('<!-- c34-guide-end -->'),'before/after section must stay outside the 10-step block');
+ const c40=JSON.parse(read('docs/evidence/C40.json')),c34=JSON.parse(read('docs/evidence/C34.json'));
+ assert.equal(c34.passed,true);
+ for(const item of ['v'+pkg.version,c40.verified_git_commit,fixture.expected_rule,fixture.boundary_revision,fixture.fixed_revision,fixture.authentication,'Expected result','Observed result','is not proof of security'])assert.ok(section.includes(item),item);
+ for(const name of ['model.json','rule-pack.json','positive.json']){
+  const digest=createHash('sha256').update(readFileSync(dir+name)).digest('hex');
+  assert.ok(section.includes(dir+name),dir+name);
+  assert.ok(section.includes(digest),dir+name+' sha256 '+digest);
+ }
+ assert.equal(fixture.pack.rules[0].id,fixture.expected_rule);
+ assert.ok(c34.fixture_sha256[dir+'model.json']);assert.ok(section.includes(c34.fixture_sha256[dir+'model.json']));
 });

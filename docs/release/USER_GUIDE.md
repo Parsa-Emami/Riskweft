@@ -34,6 +34,24 @@ The following numbered sequence is the supported beginner walkthrough. Tab/Shift
 
 Do not confuse the JSON structure preview with model import or a draft with accepted history. A report has no signer trust, and historical review declarations are not current control evidence. See [review lifecycle](../architecture/THREAT_TRIAGE.md), [evaluation](../architecture/EVALUATION.md), [revision storage](../architecture/REVISION_PERSISTENCE.md) and [portable model import](../architecture/PORTABLE_MODEL_IMPORT.md).
 
+### Synthetic before/after trust-boundary review
+
+This worked example isolates steps 4 to 7 above. It uses the local workflow only; no application or rule change is made. One flow is changed after a trust boundary is introduced, and the same compiled rule pack is evaluated before and after.
+
+Tested version recorded for the automated walkthrough behind this example: RiskWeft v1.0.0 (`package.json` version 1.0.0, C40 verified commit `e23b6683d4c5b883fae25485d10fe49aa4c40911` in [C40 evidence](../evidence/C40.json)) on the pinned reference environment (Node 24.19.0, npm 11.17.0, Playwright 1.64.1, Chromium 156.0.8078.4 revision 1248, as recorded in [C34 evidence](../evidence/C34.json)). Fixture: synthetic Apache-2.0 model `tests/fixtures/riskweft/C34/model.json` (SHA-256 `5166f40099ac9a6b3ad6aab8fe662b5e54f4795e5d50dc2053d37376e67ed8d1`) and rule pack `tests/fixtures/riskweft/C34/rule-pack.json` (SHA-256 `801926a4e48c13875a159edc70cb1e9b12df303d0c9696553ac38c505c1e719e`), with expected values in `tests/fixtures/riskweft/C34/positive.json` (SHA-256 `fdb6d4ea4a3f0d4d3a4fdca556644f6f0dce0b54a757179a56bbd7b21f519fe1`). Verify those hashes before starting; if a fixture hash differs, stop and treat the rerun as a new, separate observation rather than this example.
+
+The model has `client` (external actor), `api` (process) and `store` (data store), with flows `request` (client to api) and `persist` (api to store). Step 4 creates boundary `service` containing `api` and `store` and leaves `client` outside, so `request` now crosses the boundary. The only later change is in step 6: set `Flow authentication` on flow `request` to `verified-client` in draft revision `c34-authenticated`. Components, boundaries and the rule pack do not change.
+
+Finding that changed: `RW-REF-SPOOF-001` version 1, "Unauthenticated crossing into process" (high, spoofing). It matches when a flow crosses a boundary into a process with no authentication recorded. Its pack mitigation is "Require authenticated requests at the trust boundary."
+
+| Stage | Expected result (fixture and steps above) | Observed result (recorded automated walkthrough) |
+|---|---|---|
+| Before: revision `c34-boundary`, flow `request` crosses into `api` with no authentication | One finding, `RW-REF-SPOOF-001` | One finding with rule `RW-REF-SPOOF-001`; repeat evaluation kept the same finding ID and evaluation digest, and recording the synthetic review gave review sequence 1 |
+| After: revision `c34-authenticated`, only `request` authentication set to `verified-client` | Zero findings from `RW-REF-SPOOF-001`; earlier review history retained | Evaluation summary showed 0 findings from this rule and the review timeline still showed the recorded rationale |
+| Comparison: `c34-boundary` to `c34-authenticated` | Only the authentication change listed; layout changes excluded | Revision comparison listed the `authentication` change to `verified-client` |
+
+"Expected" is what the fixture and step text predict before running. "Observed" summarizes the recorded automated guide walkthrough in [C34 evidence](../evidence/C34.json) (`passed: true`), exercised by `tests/browser/user-guide.spec.ts`. Zero findings from this single synthetic rule is not proof of security.
+
 ## 3. Data, privacy and limits
 
 Model/rule parsing and evaluation run in the local browser; the static loopback server has no enabled engine API or upload endpoint. Setup retrieves dependencies; the browser may still make normal browser/OS requests outside the application. Browser-local data is not an encrypted vault; protect the host/profile and exported files. Do not use confidential production architecture in local-demo. Accepted revisions and local review/control journals are in origin-scoped IndexedDB; drafts and transient results in memory; shell-only offline assets in Cache Storage. Explicit commit is required. Browser clearing/eviction or changing origin can lose access. Export and inspect backups before upgrades or deletion. Imports are validated data, not executable scripts.
