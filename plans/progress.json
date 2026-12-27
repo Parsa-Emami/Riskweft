@@ -375,5 +375,10 @@
     "backend_tests": "not_run_in_this_environment"
   },
   "roadmap_contract": "clone-to-run-oss-v1",
-  "current_core_ready": true
+  "current_core_ready": true,
+  "guide_maintenance": {
+    "issue": 53,
+    "record": "docs/agents/SESSION_HANDOFF.json#guide_maintenance",
+    "scope": "Post-release walkthrough and fixture checks only"
+  }
 }

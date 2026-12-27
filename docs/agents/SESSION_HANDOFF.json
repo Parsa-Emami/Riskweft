@@ -130,5 +130,46 @@
     }
   ],
   "blockers": [],
-  "next_task": null
+  "next_task": null,
+  "guide_maintenance": {
+    "date": "2026-12-27",
+    "scope": "Issue #53, integrating the example from #58 and distinguishing the recorded C34 run from the C40 release.",
+    "base_commit": "09ebaee97925bdb2b5d0f3a7d25f3286eb4f5bf7",
+    "contribution": "cc030ac21114e5849bf2b1036b30a1bf93466501",
+    "tested_tree_before_log_updates": "c6159adccb73bd71a5924397a4ee2cfdd8e8977e",
+    "changed_paths": [
+      "docs/release/USER_GUIDE.md",
+      "tests/contracts/user-guide.test.mjs"
+    ],
+    "environment": {
+      "node": "24.24.0",
+      "npm": "11.21.3",
+      "playwright": "1.64.1",
+      "chromium": "158.0.8127.0"
+    },
+    "commands": [
+      {
+        "command": "npm run check",
+        "exit_code": 0,
+        "result": "Plan and build passed. 65 tests passed."
+      },
+      {
+        "command": "node --test tests/domain/*.test.mjs tests/contracts/*.test.mjs packages/domain/tests/*.test.ts",
+        "exit_code": 0,
+        "result": "309 tests passed, including three guide checks."
+      },
+      {
+        "command": "WEB_TEST_CHROMIUM=/tmp/chromium npm run test:guide",
+        "exit_code": 0,
+        "result": "2 browser checks passed, including keyboard operation and negative cases at 360px."
+      },
+      {
+        "command": "python3 scripts/validate_repo.py",
+        "exit_code": 0,
+        "result": "232 JSON files and repository invariants passed."
+      }
+    ],
+    "limits": "An alternate local Chromium binary was used because the pinned browser download was unavailable. Refer to GitHub Actions for the pinned environment. No release or roadmap status was changed.",
+    "next_task": null
+  }
 }

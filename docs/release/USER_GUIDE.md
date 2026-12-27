@@ -1,6 +1,6 @@
 # RiskWeft user guide — local reference profile
 
-This guide uses only synthetic repository files. RiskWeft is locally usable as established by C30; C31 packages it and C32 verifies local network boundaries. Later milestones are tracked in [progress](../../plans/progress.json). No official public v1 release or private identity is claimed.
+Use the synthetic files in this repository to try the local demo. The [published v1.0.0 release](https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0) and the [walkthrough recorded during development](../evidence/C34.json) have separate source revisions. See [progress](../../plans/progress.json) for the checks behind each milestone.
 
 ## 1. Install and open
 
@@ -33,6 +33,38 @@ The following numbered sequence is the supported beginner walkthrough. Tab/Shift
 <!-- c34-guide-end -->
 
 Do not confuse the JSON structure preview with model import or a draft with accepted history. A report has no signer trust, and historical review declarations are not current control evidence. See [review lifecycle](../architecture/THREAT_TRIAGE.md), [evaluation](../architecture/EVALUATION.md), [revision storage](../architecture/REVISION_PERSISTENCE.md) and [portable model import](../architecture/PORTABLE_MODEL_IMPORT.md).
+
+### Synthetic before/after trust-boundary review
+
+This worked example isolates steps 4 to 7 above. It uses the local workflow only. One flow is changed after a trust boundary is introduced, and the same compiled rule pack is evaluated before and after.
+
+The [C34 walkthrough](../evidence/C34.json) ran on [**0.0.1**](https://github.com/Parsa-Emami/Riskweft/blob/2c72a5e2fb34b3e1ee534b703d87f18f44ecb252/package.json) at test commit `6e4ec28ee2f5ce7760740aa1e67e725322383ec4` (Node 24.19.0, npm 11.17.0, Playwright 1.64.1, Chromium 156.0.8078.4). The later [v1.0.0 release](../evidence/C40.json) used `e23b6683d4c5b883fae25485d10fe49aa4c40911`. The observations below refer to C34.
+
+Check the synthetic Apache-2.0 inputs from the repository root before comparing results.
+
+```sh
+sha256sum tests/fixtures/riskweft/C34/model.json tests/fixtures/riskweft/C34/rule-pack.json tests/fixtures/riskweft/C34/positive.json
+```
+
+| File | Recorded SHA-256 |
+| --- | --- |
+| [model.json](../../tests/fixtures/riskweft/C34/model.json) | `5166f40099ac9a6b3ad6aab8fe662b5e54f4795e5d50dc2053d37376e67ed8d1` |
+| [rule-pack.json](../../tests/fixtures/riskweft/C34/rule-pack.json) | `801926a4e48c13875a159edc70cb1e9b12df303d0c9696553ac38c505c1e719e` |
+| [positive.json](../../tests/fixtures/riskweft/C34/positive.json) | `fdb6d4ea4a3f0d4d3a4fdca556644f6f0dce0b54a757179a56bbd7b21f519fe1` |
+
+If a digest differs, record the new input and result separately. To repeat the automated checks after setup, run `npm run test:guide`.
+
+The model has `client` (external actor), `api` (process) and `store` (data store), with flows `request` (client to api) and `persist` (api to store). Step 4 creates boundary `service` containing `api` and `store` and leaves `client` outside, so `request` now crosses the boundary. In step 6, set `Flow authentication` on flow `request` to `verified-client` in draft revision `c34-authenticated`. Components, boundaries and the rule pack do not change.
+
+The finding that changes is `RW-REF-SPOOF-001` version 1, "Unauthenticated crossing into process" (high, spoofing). It matches when a flow crosses a boundary into a process with no authentication recorded. Its pack mitigation is "Require authenticated requests at the trust boundary."
+
+| Stage | Expected result (fixture and steps above) | Observed result (recorded automated walkthrough) |
+|---|---|---|
+| Before, revision `c34-boundary`, flow `request` crosses into `api` with no authentication | One finding, `RW-REF-SPOOF-001` | One finding with rule `RW-REF-SPOOF-001`. Repeat evaluation kept the same finding ID and evaluation digest, and recording the synthetic review gave review sequence 1 |
+| After, revision `c34-authenticated`, only `request` authentication set to `verified-client` | Zero findings from `RW-REF-SPOOF-001`. Earlier review history retained | Evaluation summary showed 0 findings from this rule and the review timeline still showed the recorded rationale |
+| Compare `c34-boundary` to `c34-authenticated` | Only the authentication change listed. Layout changes excluded | Revision comparison listed the `authentication` change to `verified-client` |
+
+The [browser test](../../tests/browser/user-guide.spec.ts) checks the finding count, review history and revision comparison. Changing the model does not enforce authentication in a running service. Zero findings from this single synthetic rule is not proof of security.
 
 ## 3. Data, privacy and limits
 
