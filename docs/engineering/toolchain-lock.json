@@ -1365,14 +1365,14 @@
       },
       {
         "name": "league/commonmark",
-        "version": "2.10.15",
+        "version": "2.11.5",
         "scope": "packages",
         "licenses": [
           "BSD-3-Clause"
         ],
         "source": "https://github.com/thephpleague/commonmark.git",
-        "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
-        "dist": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
+        "reference": "e2a3df68b1ab87afda1929016432f63f9c429809",
+        "dist": "https://api.github.com/repos/thephpleague/commonmark/zipball/e2a3df68b1ab87afda1929016432f63f9c429809",
         "dist_sha1": null
       },
       {
@@ -1461,14 +1461,14 @@
       },
       {
         "name": "nesbot/carbon",
-        "version": "3.16.0",
+        "version": "3.17.0",
         "scope": "packages",
         "licenses": [
           "MIT"
         ],
         "source": "https://github.com/CarbonPHP/carbon.git",
-        "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
-        "dist": "https://api.github.com/repos/CarbonPHP/carbon/zipball/17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
+        "reference": "05dde16e4a413e72ac500454b4890fb5e4c27057",
+        "dist": "https://api.github.com/repos/CarbonPHP/carbon/zipball/05dde16e4a413e72ac500454b4890fb5e4c27057",
         "dist_sha1": null
       },
       {
@@ -2579,7 +2579,7 @@
     "https://packagist.org/"
   ],
   "lockfile_sha256": "811d819071aa02b5e4a325371a0f7d265959d9b8e51b65125e557c244cab5b44",
-  "composer_lock_sha256": "c1fc93923755ea2f6b43373e14e0f7728779b0afaca06426f7c6239054ab3371",
+  "composer_lock_sha256": "2916d70a4c49fc957bf9503dd47cdaaa9de7d0229fa34130733a963683171071",
   "c02_fixture": {
     "path": "tests/fixtures/riskweft/C02/invalid.json",
     "license": "Apache-2.0",
